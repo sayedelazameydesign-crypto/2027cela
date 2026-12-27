@@ -6,7 +6,7 @@
   "include": [
     "packages/*/src",
     "tools/*/src",
-    "apps/*/src",
+    "apps/cli/src",
     "workflows",
     "tests",
     "vitest.config.ts"

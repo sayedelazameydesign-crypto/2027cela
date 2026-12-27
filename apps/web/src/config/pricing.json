@@ -1,0 +1,14 @@
+{
+  "status": "unconfirmed",
+  "fxRateEgpPerUsd": null,
+  "maxPages": 20,
+  "includedPages": 1,
+  "services": {
+    "landing": { "basePriceUsd": null },
+    "business": { "basePriceUsd": null },
+    "store": { "basePriceUsd": null }
+  },
+  "extraPagePriceUsd": null,
+  "extraLanguagePriceUsd": null,
+  "rushMultiplier": null
+}
