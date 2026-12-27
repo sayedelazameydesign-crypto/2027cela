@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2027cela | مواقع وعروض أسعار للعملاء الدوليين</title>
+    <meta
+      name="description"
+      content="مواقع سريعة ومتوافقة مع الجوال بالعربية والإنجليزية. قدّر سعرك بالحاسبة واطلب عرض سعر."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://YOUR-DOMAIN/ar/" />
+    <link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN/" />
+    <link rel="alternate" hreflang="ar" href="https://YOUR-DOMAIN/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://YOUR-DOMAIN/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="2027cela | مواقع وعروض أسعار" />
+    <meta
+      property="og:description"
+      content="مواقع متوافقة مع الجوال بالعربية والإنجليزية، مع حاسبة أسعار واضحة."
+    />
+    <meta property="og:url" content="https://YOUR-DOMAIN/ar/" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "2027cela",
+        "url": "https://YOUR-DOMAIN/ar/"
+      }
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#calculator">تخطَّ إلى الحاسبة</a>
+    <header>
+      <strong>2027cela</strong>
+      <nav aria-label="القائمة الرئيسية">
+        <a href="#services">الخدمات</a>
+        <a href="#calculator">الحاسبة</a>
+        <a href="#quote">طلب عرض سعر</a>
+        <a href="/" hreflang="en" lang="en">English</a>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <h1>موقع واضح وسعر واضح</h1>
+        <p class="lead">
+          نبني مواقع سريعة ومتوافقة مع الجوال بالعربية والإنجليزية. قدّر تكلفتك بالحاسبة، ثم اطلب عرض
+          سعر مكتوباً.
+        </p>
+        <a class="btn" href="#calculator">قدّر سعري</a>
+      </section>
+
+      <section id="services">
+        <h2>الخدمات</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>صفحة هبوط</h3>
+            <p>صفحة واحدة مركّزة تشرح عرضك وتدعو للتواصل.</p>
+          </article>
+          <article class="card">
+            <h3>موقع تعريفي للشركة</h3>
+            <p>عدة صفحات تعرّف بشركتك وخدماتك وبيانات التواصل.</p>
+          </article>
+          <article class="card">
+            <h3>متجر إلكتروني</h3>
+            <p>كتالوج منتجات مع طريقة واضحة لطلب الشراء.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="calculator">
+        <h2>حاسبة الأسعار</h2>
+        <p class="note">التقدير مبني على قواعد منشورة. يُؤكَّد السعر النهائي كتابةً.</p>
+        <div class="panel grid-form">
+          <label
+            >الخدمة
+            <select id="calc-service">
+              <option value="landing">صفحة هبوط</option>
+              <option value="business">موقع تعريفي للشركة</option>
+              <option value="store">متجر إلكتروني</option>
+            </select>
+          </label>
+          <label
+            >عدد الصفحات
+            <input
+              id="calc-pages"
+              type="number"
+              min="1"
+              max="20"
+              step="1"
+              value="1"
+              inputmode="numeric"
+            />
+          </label>
+          <label
+            >اللغات
+            <select id="calc-languages">
+              <option value="1">لغة واحدة</option>
+              <option value="2">لغتان (العربية والإنجليزية)</option>
+            </select>
+          </label>
+          <label class="check"><input id="calc-rush" type="checkbox" /> تسليم عاجل</label>
+        </div>
+        <p id="calc-result" aria-live="polite"></p>
+      </section>
+
+      <section id="quote">
+        <h2>طلب عرض سعر</h2>
+        <p class="note">
+          لا يحفظ هذا الموقع أي بيانات. تُستخدم بياناتك فقط عندما تختار إرسال العرض بنفسك.
+        </p>
+        <form id="lead-form" class="panel grid-form" novalidate>
+          <label
+            >الاسم
+            <input
+              id="lead-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              minlength="2"
+              maxlength="80"
+            />
+          </label>
+          <label
+            >البريد الإلكتروني أو الهاتف (مع رمز الدولة)
+            <input
+              id="lead-contact"
+              name="contact"
+              type="text"
+              autocomplete="email"
+              inputmode="email"
+              required
+            />
+          </label>
+          <label
+            >ملاحظة (اختياري)
+            <textarea id="lead-message" name="message" maxlength="500"></textarea>
+          </label>
+          <button type="submit">معاينة عرض السعر</button>
+          <p id="lead-errors" role="alert"></p>
+        </form>
+      </section>
+    </main>
+
+    <dialog id="quote-dialog" aria-labelledby="quote-print">
+      <div id="quote-print"></div>
+      <div class="dialog-actions no-print">
+        <button id="btn-print" type="button">طباعة / حفظ كملف PDF</button>
+        <button id="btn-csv" type="button" class="secondary">تنزيل ملف CSV</button>
+        <label class="check"
+          ><input id="consent" type="checkbox" /> أوافق على أن يتواصل معي 2027cela بخصوص هذا العرض،
+          وسأرسل الرسالة بنفسي.</label
+        >
+        <p id="consent-hint" class="small">ضع علامة على خانة الموافقة لتفعيل الإرسال.</p>
+        <a id="btn-whatsapp" class="btn" target="_blank" rel="noopener" hidden
+          >إرسال عبر واتساب (تضغط أنت إرسال)</a
+        >
+        <a id="btn-email" class="btn" hidden>إرسال عبر البريد (تضغط أنت إرسال)</a>
+        <button id="btn-close" type="button" class="secondary">إغلاق</button>
+      </div>
+    </dialog>
+
+    <footer>
+      <p><a href="/ar/privacy.html">الخصوصية</a> · <a href="/">English</a></p>
+      <p>لا يوجد تتبع ولا ملفات تعريف ارتباط في هذا الإصدار.</p>
+    </footer>
+  </body>
+</html>

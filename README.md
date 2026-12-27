@@ -59,3 +59,18 @@ migration steps, are in [docs/adr-001-contract-versioning.md](docs/adr-001-contr
 
 See [docs/ci-and-github-setup.md](docs/ci-and-github-setup.md) for what CI runs and the manual
 GitHub steps (branch protection, secrets).
+
+## Website (`apps/web`)
+
+Bilingual static site (English `/`, Arabic `/ar/`) with a price calculator, a minimal quote form,
+a print/PDF and CSV quote export, and manual WhatsApp/email sending after consent.
+
+```bash
+pnpm web:dev       # dev server on 0.0.0.0:5173
+pnpm build         # type-check + build the site into apps/web/dist
+pnpm web:preview   # serve the built site on 0.0.0.0:4173
+```
+
+Prices stay unconfirmed until `apps/web/src/config/pricing.json` is filled in and its status set to
+`confirmed`. Hosting is not chosen yet. See [docs/web-launch.md](docs/web-launch.md) for free-tier
+limits and the launch checklist.

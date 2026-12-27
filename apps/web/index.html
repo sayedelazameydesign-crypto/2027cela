@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2027cela | Websites and quotes for international clients</title>
+    <meta
+      name="description"
+      content="Fast, mobile-friendly websites in English and Arabic. Estimate your price with the calculator and request a quote."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://YOUR-DOMAIN/" />
+    <link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN/" />
+    <link rel="alternate" hreflang="ar" href="https://YOUR-DOMAIN/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://YOUR-DOMAIN/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="2027cela | Websites and quotes" />
+    <meta
+      property="og:description"
+      content="Mobile-friendly websites in English and Arabic, with a transparent price calculator."
+    />
+    <meta property="og:url" content="https://YOUR-DOMAIN/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "2027cela",
+        "url": "https://YOUR-DOMAIN/"
+      }
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#calculator">Skip to calculator</a>
+    <header>
+      <strong>2027cela</strong>
+      <nav aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#quote">Request a quote</a>
+        <a href="/ar/" hreflang="ar" lang="ar">العربية</a>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <h1>A clear website, a clear price</h1>
+        <p class="lead">
+          We build fast, mobile-friendly websites in English and Arabic. Estimate your cost with the
+          calculator, then request a written quote.
+        </p>
+        <a class="btn" href="#calculator">Estimate my price</a>
+      </section>
+
+      <section id="services">
+        <h2>Services</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Landing page</h3>
+            <p>One focused page that explains your offer and invites contact.</p>
+          </article>
+          <article class="card">
+            <h3>Business website</h3>
+            <p>Several pages for your company, services, and contact details.</p>
+          </article>
+          <article class="card">
+            <h3>Online store</h3>
+            <p>A catalogue of products with a clear order request process.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="calculator">
+        <h2>Price calculator</h2>
+        <p class="note">
+          The estimate follows published rules. The final price is confirmed in writing.
+        </p>
+        <div class="panel grid-form">
+          <label
+            >Service
+            <select id="calc-service">
+              <option value="landing">Landing page</option>
+              <option value="business">Business website</option>
+              <option value="store">Online store</option>
+            </select>
+          </label>
+          <label
+            >Pages
+            <input
+              id="calc-pages"
+              type="number"
+              min="1"
+              max="20"
+              step="1"
+              value="1"
+              inputmode="numeric"
+            />
+          </label>
+          <label
+            >Languages
+            <select id="calc-languages">
+              <option value="1">1 language</option>
+              <option value="2">2 languages (English and Arabic)</option>
+            </select>
+          </label>
+          <label class="check"><input id="calc-rush" type="checkbox" /> Rush delivery</label>
+        </div>
+        <p id="calc-result" aria-live="polite"></p>
+      </section>
+
+      <section id="quote">
+        <h2>Request a quote</h2>
+        <p class="note">
+          We store nothing on this site. Your details are used only when you choose to send the
+          quote yourself.
+        </p>
+        <form id="lead-form" class="panel grid-form" novalidate>
+          <label
+            >Name
+            <input
+              id="lead-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              minlength="2"
+              maxlength="80"
+            />
+          </label>
+          <label
+            >Email or phone (with country code)
+            <input
+              id="lead-contact"
+              name="contact"
+              type="text"
+              autocomplete="email"
+              inputmode="email"
+              required
+            />
+          </label>
+          <label
+            >Note (optional)
+            <textarea id="lead-message" name="message" maxlength="500"></textarea>
+          </label>
+          <button type="submit">Preview quote</button>
+          <p id="lead-errors" role="alert"></p>
+        </form>
+      </section>
+    </main>
+
+    <dialog id="quote-dialog" aria-labelledby="quote-print">
+      <div id="quote-print"></div>
+      <div class="dialog-actions no-print">
+        <button id="btn-print" type="button">Print / Save as PDF</button>
+        <button id="btn-csv" type="button" class="secondary">Download CSV</button>
+        <label class="check"
+          ><input id="consent" type="checkbox" /> I agree that 2027cela may contact me about this
+          quote. I will send the message myself.</label
+        >
+        <p id="consent-hint" class="small">Tick the consent box to enable sending.</p>
+        <a id="btn-whatsapp" class="btn" target="_blank" rel="noopener" hidden
+          >Send via WhatsApp (you press send)</a
+        >
+        <a id="btn-email" class="btn" hidden>Send via email (you press send)</a>
+        <button id="btn-close" type="button" class="secondary">Close</button>
+      </div>
+    </dialog>
+
+    <footer>
+      <p><a href="/privacy.html">Privacy</a> · <a href="/ar/">العربية</a></p>
+      <p>No tracking or cookies in this version.</p>
+    </footer>
+  </body>
+</html>
