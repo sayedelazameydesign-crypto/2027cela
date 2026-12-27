@@ -1,0 +1,32 @@
+{
+  "name": "2027cela",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Organized monorepo connecting independent project tools into one testable, extensible workflow with strong contracts and early failure detection.",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "run:demo": "tsx apps/cli/src/index.ts --workflow workflows/demo.ts"
+  },
+  "devDependencies": {
+    "@repo/cli": "workspace:*",
+    "@repo/shared": "workspace:*",
+    "@repo/tool-ingest": "workspace:*",
+    "@repo/tool-transform": "workspace:*",
+    "@repo/tool-report": "workspace:*",
+    "@types/node": "^22.5.4",
+    "prettier": "^3.3.3",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.1",
+    "zod": "^3.23.8"
+  }
+}
