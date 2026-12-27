@@ -1,1 +1,61 @@
 # 2027cela
+
+A TypeScript monorepo that connects independent tools into one testable, extensible workflow.
+Failures are expected: each step validates its input and output, the workflow stops at the first
+failure and names the tool, step, and stage, and tools are deterministic so re-runs are safe.
+
+## Requirements
+
+- Node.js 20 or newer (CI uses 22)
+- pnpm 9.12.0 (`corepack enable` activates the version pinned in `package.json`)
+
+## Quick start (local)
+
+```bash
+corepack enable
+pnpm install
+pnpm run:demo                                  # runs ingest -> transform -> report
+pnpm run:demo -- --input my-trigger.json        # optional: custom trigger input (see below)
+pnpm test                                      # unit + contract + integration tests
+pnpm typecheck && pnpm format:check            # the same gates CI runs
+```
+
+`run:demo` uses a seeded, offline dataset, so it needs no network and no secrets. Exit code `0`
+means success. Exit code `1` means a step failed; the output names the step, tool, stage, and
+reason.
+
+Example of an invalid trigger (`count` must be positive):
+
+```bash
+echo '{"source":"generated","generate":{"count":0,"seed":1}}' > /tmp/bad.json
+pnpm run:demo -- --input /tmp/bad.json
+# [failed] ingest (ingest) at stage "input": Input contract violated for tool "ingest"
+#          - generate.count: Number must be greater than 0
+```
+
+## Configuration
+
+Runtime config comes only from environment variables. Copy `.env.example` to `.env` for local
+use (`.env` is git-ignored). Never commit real values.
+
+| Variable            | Default | Meaning                                                               |
+| ------------------- | ------- | --------------------------------------------------------------------- |
+| `LOG_LEVEL`         | `info`  | `debug`, `info`, `warn`, or `error`                                   |
+| `EXAMPLE_API_TOKEN` | unset   | Placeholder for future tools that need a token. Not used by the demo. |
+
+## Layout
+
+See [docs/architecture.md](docs/architecture.md). Summary: `packages/shared` (contracts,
+orchestrator, errors, logger), `tools/*` (independent tools), `workflows/` (declarative
+pipelines), `apps/cli` (entry point), `tests/` (contract and integration tests), `docs/`
+(architecture, ADRs, CI setup).
+
+## Contracts and versioning
+
+Each tool has a version and zod schemas. Compatible and breaking changes, and the required
+migration steps, are in [docs/adr-001-contract-versioning.md](docs/adr-001-contract-versioning.md).
+
+## CI
+
+See [docs/ci-and-github-setup.md](docs/ci-and-github-setup.md) for what CI runs and the manual
+GitHub steps (branch protection, secrets).

@@ -1,0 +1,50 @@
+name: CI
+
+# Runs on every pull request and on pushes to main. It never deploys.
+# Make the "CI / checks" job a required status check in branch protection
+# (see docs/ci-and-github-setup.md) so failing checks block the merge.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        # Version is read from the "packageManager" field in package.json.
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit + contract + integration tests
+        run: pnpm test
+
+      - name: Build (type-only, no emit)
+        run: pnpm build
+
+      - name: Demo run (end-to-end smoke test)
+        run: pnpm run:demo
