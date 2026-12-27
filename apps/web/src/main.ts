@@ -192,7 +192,9 @@ function renderQuote(q: { lead: LeadInput; sel: Selection; result: QuoteResult }
       tfoot.append(egpRow);
     }
     table.append(tfoot);
-    printArea.append(table);
+    const wrap = h('div', undefined, 'table-wrap');
+    wrap.append(table);
+    printArea.append(wrap);
   }
 
   if (lead.message) {
