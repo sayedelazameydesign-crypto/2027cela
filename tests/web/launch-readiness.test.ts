@@ -164,7 +164,7 @@ const PAGES: { file: string; path: string }[] = [
 
 const LAUNCH_ORIGIN = 'https://2027cela.com';
 const OPERATOR_EMAIL = 'sayedelazameydesign@gmail.com';
-const OPERATOR_WHATSAPP_DIGITS = '201112345678';
+const OPERATOR_WHATSAPP_DIGITS = '201126212452';
 
 function readSiteFile(file: string): string {
   return readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
@@ -234,7 +234,9 @@ describe('canonical / sitemap / robots consistency', () => {
       expect(content, name).toContain(OPERATOR_EMAIL);
       expect(content, name).toContain(`https://wa.me/${OPERATOR_WHATSAPP_DIGITS}`);
     }
+    expect(en).toContain('Celia Print');
     expect(en).toContain('Cairo, Egypt');
+    expect(ar).toContain('سيليا برنت');
     expect(ar).toContain('القاهرة، مصر');
   });
 });
