@@ -292,6 +292,26 @@ describe('canonical / sitemap / robots consistency', () => {
   });
 });
 
+describe('privacy page branding', () => {
+  it('presents both privacy pages as Celia Print, never as the repository name', () => {
+    const pages = [
+      ['en', 'apps/web/privacy.html', 'Celia Print'],
+      ['ar', 'apps/web/ar/privacy.html', 'سيليا برنت'],
+    ] as const;
+
+    for (const [name, file, brand] of pages) {
+      const content = readSiteFile(file);
+      const title = content.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+      // The brand the visitor sees must match the site they came from; the
+      // repository name belongs only to the deployed origin (canonical/hreflang).
+      expect(title, name).toContain(brand);
+      expect(title, name).not.toContain('2027cela');
+      expect(content, name).toMatch(new RegExp(`<span class="brand-mark"[^>]*>[^<]+</span>`));
+      expect(content, name).toContain(`<span>${brand}</span>`);
+    }
+  });
+});
+
 describe('Cloudflare Pages static config (public/_headers and _redirects)', () => {
   it('ships baseline security headers with no unsafe-inline/eval and immutable hashed assets', () => {
     const headers = readSiteFile('apps/web/public/_headers');
