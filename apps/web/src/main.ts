@@ -13,9 +13,11 @@ import { quoteToCsvRows, toCsv, type OkQuote } from './lib/quote';
 import { mailtoUrl, whatsappUrl } from './lib/whatsapp';
 import { dictFor, t, type Dict, type Lang } from './lib/i18n';
 
-// Public contact values (embedded in the bundle, so they are NOT secrets).
-const WHATSAPP_NUMBER: string = import.meta.env.VITE_WHATSAPP_NUMBER ?? '';
-const CONTACT_EMAIL: string = import.meta.env.VITE_CONTACT_EMAIL ?? '';
+// Public launch contact values (embedded in the bundle, so they are NOT secrets).
+// Hosting env vars override these defaults. Keep in sync with .env.example and
+// the operator contact block in both privacy pages.
+const WHATSAPP_NUMBER: string = import.meta.env.VITE_WHATSAPP_NUMBER || '201126212452';
+const CONTACT_EMAIL: string = import.meta.env.VITE_CONTACT_EMAIL || 'sayedelazameydesign@gmail.com';
 
 const lang: Lang = document.documentElement.lang.startsWith('ar') ? 'ar' : 'en';
 const dict: Dict = dictFor(lang);

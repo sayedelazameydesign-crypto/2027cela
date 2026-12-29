@@ -71,6 +71,9 @@ pnpm build         # type-check + build the site into apps/web/dist
 pnpm web:preview   # serve the built site on 0.0.0.0:4173
 ```
 
-Prices stay unconfirmed until `apps/web/src/config/pricing.json` is filled in and its status set to
-`confirmed`. Hosting is not chosen yet. See [docs/web-launch.md](docs/web-launch.md) for free-tier
-limits and the launch checklist.
+Prices are confirmed in `apps/web/src/config/pricing.json` (USD amounts plus `fxRateEgpPerUsd`,
+reviewed 2026-12-29). The site origin is `https://2027cela.com` across the canonical, Open Graph,
+`sitemap.xml`, and `robots.txt` URLs; point DNS to the host before announcing. Public contact values
+come from `VITE_WHATSAPP_NUMBER` / `VITE_CONTACT_EMAIL` (see `.env.example`) and are embedded in the
+bundle, so never put secrets there. Hosting is not chosen yet. See
+[docs/web-launch.md](docs/web-launch.md) for free-tier limits and the launch checklist.
