@@ -174,7 +174,13 @@ describe('garment-printing offer (both languages)', () => {
       ['en', enHome],
       ['ar', arHome],
     ] as const) {
-      expect(content.match(/\/work\//g), name).toHaveLength(WORK_FILES.length);
+      // Count only inside the work section: the same images are legitimately
+      // reused in the hero, services, and about visuals.
+      const workSection = content.slice(
+        content.indexOf('id="work"'),
+        content.indexOf('id="process"'),
+      );
+      expect(workSection.match(/\/work\//g), name).toHaveLength(WORK_FILES.length);
       expect(content, name).not.toContain('slot-badge');
       expect(content, name).not.toContain('slot-art');
       for (const file of WORK_FILES) {
@@ -183,6 +189,23 @@ describe('garment-printing offer (both languages)', () => {
     }
     expect(enHome).toContain('from our work');
     expect(arHome).toContain('من أعمالنا');
+  });
+
+  it('ships the conversion extras: hero visual, sticky header CTA, WhatsApp float, and mobile bar', () => {
+    for (const [name, content] of [
+      ['en', enHome],
+      ['ar', arHome],
+    ] as const) {
+      expect(content, name).toContain('hero-main-img');
+      expect(content, name).toContain('header-cta');
+      expect(content, name).toContain('wa-float');
+      expect(content, name).toContain('mobile-cta');
+      expect(content, name).toContain('data-garment-set=');
+      expect(
+        content.match(/https:\/\/wa\.me\/201126212452/g)?.length ?? 0,
+        name,
+      ).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it('ships every referenced portfolio image under apps/web/public/work', () => {
