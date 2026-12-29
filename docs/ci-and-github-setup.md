@@ -9,7 +9,8 @@ On every pull request and on pushes to `main`:
 3. `pnpm lint` (ESLint flat config in `eslint.config.js`)
 4. `pnpm typecheck` (`tsc --noEmit`, strict)
 5. `pnpm test` (unit, contract, and integration tests, offline)
-6. `pnpm build` (type-only check; the project does not emit build artifacts)
+6. `pnpm build` (type-checks every package, then builds the static site into `apps/web/dist`;
+   `dist/` is git-ignored, so CI never commits build output)
 7. `pnpm run:demo` (end-to-end smoke run of the CLI)
 
 ESLint runs with TypeScript recommended rules. The type-aware
@@ -41,10 +42,23 @@ pass them as environment variables. The current demo needs none.
 
 Local development: copy `.env.example` to `.env` (git-ignored) and fill in values yourself.
 
-### 3. Deployments (future, not configured)
+### 3. Deployments (configured: `.github/workflows/deploy.yml`)
 
-No deploy job exists. When one is added, use a separate workflow with a protected
-`environment` and manual approval.
+Deployment is a **separate, manual** workflow, so CI still never deploys:
+
+- Trigger: `workflow_dispatch` only (Actions tab, or `gh workflow run deploy.yml --ref main`).
+- Inputs: `project_name` (default `2027cela`) and `branch` (default `main`, the Pages
+  production branch).
+- Job: `deploy`, on the protected `production` environment, with a 20-minute timeout and
+  `contents: read`.
+- Steps: frozen install → `pnpm build:prod` (the launch-placeholder guard plus the site
+  build) → create the Pages project if it does not exist → deploy `apps/web/dist` with
+  `wrangler pages deploy`.
+- Secrets used (environment `production`): `CLOUDFLARE_API_TOKEN` (Pages:Edit and
+  Account:Read) and `CLOUDFLARE_ACCOUNT_ID`. Nothing else is needed; the public contact
+  values fall back to the defaults in `apps/web/src/main.ts`.
+- Approvals: add required reviewers on the `production` environment if deploys should need
+  a second pair of eyes (Settings -> Environments -> production).
 
 ## Operational notes
 

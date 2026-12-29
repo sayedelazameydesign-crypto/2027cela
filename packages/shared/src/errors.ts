@@ -1,9 +1,10 @@
 /**
  * Error model for the workflow system.
  *
- * Every failure is represented by a typed error that names the tool and the
- * stage where it happened, so the orchestrator can stop the path clearly and
- * report exactly which tool/step caused the problem. Errors are never hidden.
+ * Every failure names the tool and the stage where it happened. The
+ * orchestrator reports that on its failed step result (`stage`, `error`,
+ * `issues`); a tool that wants to fail with a richer value can throw one of
+ * these classes instead of a bare `Error`. Errors are never hidden.
  */
 
 export type ErrorStage = 'input' | 'output' | 'execution' | 'resolution' | 'missing-tool';

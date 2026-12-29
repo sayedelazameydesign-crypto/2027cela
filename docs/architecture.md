@@ -7,16 +7,18 @@ contained to the step that caused it, and easy to roll back.
 
 ## Layout
 
-| Path                | Responsibility                                                                                               |
-| ------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `packages/shared`   | Contracts (`Tool`), error model, zod re-export, redacting logger, and the `Orchestrator`. No business logic. |
-| `tools/*`           | One independent tool each: its own contract, logic, and tests. Tools never import each other.                |
-| `workflows/`        | Declarative workflow definitions: step order and where each input comes from. No tool logic.                 |
-| `apps/cli`          | Entry point. Reads env config, registers tools, runs a workflow, sets the exit code.                         |
-| `tests/contracts`   | Pins each tool's public I/O contract.                                                                        |
-| `tests/integration` | Runs 2-3 tools together offline: success, invalid input, and stage failure.                                  |
-| `docs/`             | Architecture and decisions (ADRs).                                                                           |
-| `.github/workflows` | CI: format, typecheck, tests, build, demo smoke run. No deploy.                                              |
+| Path                | Responsibility                                                                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `packages/shared`   | Contracts (`Tool`), error model, zod re-export, redacting logger, and the `Orchestrator`. No business logic.                                     |
+| `tools/*`           | One independent tool each: its own contract, logic, and tests. Tools never import each other.                                                    |
+| `workflows/`        | Declarative workflow definitions: step order and where each input comes from. No tool logic.                                                     |
+| `apps/cli`          | Entry point. Reads env config, registers tools, runs a workflow, sets the exit code.                                                             |
+| `apps/web`          | Bilingual static marketing site (English `/`, Arabic `/ar/`) built with Vite into `apps/web/dist`.                                               |
+| `scripts/`          | Repo tooling that is not part of the workspace packages (e.g. the launch-placeholder guard).                                                     |
+| `tests/contracts`   | Pins each tool's public I/O contract.                                                                                                            |
+| `tests/integration` | Runs 2-3 tools together offline: success, invalid input, and stage failure.                                                                      |
+| `docs/`             | Architecture and decisions (ADRs).                                                                                                               |
+| `.github/workflows` | `ci.yml` runs format, lint, typecheck, tests, build, and the demo smoke run. `deploy.yml` deploys the site and is manual only; CI never deploys. |
 
 ## Data flow (demo)
 

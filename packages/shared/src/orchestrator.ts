@@ -1,4 +1,4 @@
-import { z } from './schemas';
+import { z, zodToIssues } from './schemas';
 import { createLogger, type Logger } from './logger';
 import type { Tool, ToolContext } from './contracts';
 
@@ -255,11 +255,7 @@ export class Orchestrator {
       inputValue = tool.inputSchema.parse(resolvedInput);
     } catch (err) {
       if (err instanceof z.ZodError) {
-        return fail(
-          'input',
-          `Input contract violated for tool "${tool.id}"`,
-          err.issues.map(toIssue),
-        );
+        return fail('input', `Input contract violated for tool "${tool.id}"`, zodToIssues(err));
       }
       throw err;
     }
@@ -278,11 +274,7 @@ export class Orchestrator {
       outputValue = tool.outputSchema.parse(rawOutput);
     } catch (err) {
       if (err instanceof z.ZodError) {
-        return fail(
-          'output',
-          `Output contract violated for tool "${tool.id}"`,
-          err.issues.map(toIssue),
-        );
+        return fail('output', `Output contract violated for tool "${tool.id}"`, zodToIssues(err));
       }
       throw err;
     }
@@ -352,12 +344,4 @@ export class Orchestrator {
     }
     return result;
   }
-}
-
-function toIssue(i: z.ZodIssue): import('./errors').ValidationIssue {
-  return {
-    path: i.path as (string | number)[],
-    message: i.message,
-    code: i.code,
-  };
 }
