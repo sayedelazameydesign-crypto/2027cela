@@ -18,11 +18,11 @@ on:
       project_name:
         description: Cloudflare Pages project name
         required: false
-        default: "2027cela"
+        default: '2027cela'
       branch:
         description: Production branch passed to `wrangler pages deploy`
         required: false
-        default: "main"
+        default: 'main'
 
 permissions:
   contents: read
