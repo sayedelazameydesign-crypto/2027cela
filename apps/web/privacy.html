@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f3" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Privacy | 2027cela</title>
     <meta
       name="description"
@@ -15,11 +17,24 @@
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <header>
-      <strong>2027cela</strong>
-      <nav><a href="/">Home</a> <a href="/ar/privacy.html" hreflang="ar" lang="ar">العربية</a></nav>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/" aria-label="2027cela home">
+          <span class="brand__mark" aria-hidden="true"><span></span></span>
+          <span class="brand__text"
+            ><strong>2027cela</strong><small>Celia Print · Web studio</small></span
+          >
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/">Home</a>
+          <a class="language-link" href="/ar/privacy.html" hreflang="ar" lang="ar" dir="rtl"
+            >العربية</a
+          >
+        </nav>
+      </div>
     </header>
-    <main>
+    <main id="main-content" class="legal-main">
       <h1>Privacy</h1>
       <p class="note">
         Last updated: 2026-12-29. The operator details below apply to this website.

@@ -3,18 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>2027cela | Websites and quotes for international clients</title>
+    <meta name="theme-color" content="#f7f8f3" />
+    <title>2027cela | Thoughtful websites, clear quotes</title>
     <meta
       name="description"
-      content="Fast, mobile-friendly websites in English and Arabic. Estimate your price with the calculator and request a quote."
+      content="Fast, mobile-friendly websites in English and Arabic. Build a clear estimate and request a written quote."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://2027cela.pages.dev/" />
     <link rel="alternate" hreflang="en" href="https://2027cela.pages.dev/" />
     <link rel="alternate" hreflang="ar" href="https://2027cela.pages.dev/ar/" />
     <link rel="alternate" hreflang="x-default" href="https://2027cela.pages.dev/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="2027cela | Websites and quotes" />
+    <meta property="og:title" content="2027cela | Thoughtful websites, clear quotes" />
     <meta
       property="og:description"
       content="Mobile-friendly websites in English and Arabic, with a transparent price calculator."
@@ -34,143 +36,430 @@
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <a class="skip" href="#calculator">Skip to calculator</a>
-    <header>
-      <strong>2027cela</strong>
-      <nav aria-label="Main">
-        <a href="#services">Services</a>
-        <a href="#calculator">Calculator</a>
-        <a href="#quote">Request a quote</a>
-        <a href="/ar/" hreflang="ar" lang="ar">العربية</a>
-      </nav>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/" aria-label="2027cela home">
+          <span class="brand__mark" aria-hidden="true"><span></span></span>
+          <span class="brand__text">
+            <strong>2027cela</strong>
+            <small>Celia Print · Web studio</small>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#calculator">Calculator</a>
+          <a class="site-nav__quote" href="#quote"
+            >Request a quote <span aria-hidden="true">↗</span></a
+          >
+          <a class="language-link" href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a>
+        </nav>
+      </div>
     </header>
-    <main>
-      <section>
-        <h1>A clear website, a clear price</h1>
-        <p class="lead">
-          We build fast, mobile-friendly websites in English and Arabic. Estimate your cost with the
-          calculator, then request a written quote.
-        </p>
-        <a class="btn" href="#calculator">Estimate my price</a>
-      </section>
 
-      <section id="services">
-        <h2>Services</h2>
-        <div class="cards">
-          <article class="card">
-            <h3>Landing page</h3>
-            <p>One focused page that explains your offer and invites contact.</p>
-          </article>
-          <article class="card">
-            <h3>Business website</h3>
-            <p>Several pages for your company, services, and contact details.</p>
-          </article>
-          <article class="card">
-            <h3>Online store</h3>
-            <p>A catalogue of products with a clear order request process.</p>
-          </article>
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span> Web design studio · Cairo, Egypt
+          </p>
+          <h1 id="hero-title">Websites that make your <em>next step</em> obvious.</h1>
+          <p class="lead">
+            Thoughtful, fast websites in English and Arabic. Choose a service, see a clear estimate,
+            and request a quote in your own time.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#calculator"
+              >Estimate my price <span aria-hidden="true">→</span></a
+            >
+            <a class="text-link" href="#services"
+              >Explore services <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <ul class="hero__proof" aria-label="What you get">
+            <li><span aria-hidden="true">✓</span> English + العربية</li>
+            <li><span aria-hidden="true">✓</span> Mobile-friendly</li>
+            <li><span aria-hidden="true">✓</span> Written quote</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero-orbit hero-orbit--one"></div>
+          <div class="hero-orbit hero-orbit--two"></div>
+          <div class="project-card">
+            <div class="project-card__top">
+              <span>PROJECT SNAPSHOT</span>
+              <span class="project-card__status">Ready to shape</span>
+            </div>
+            <div class="project-card__title">
+              <span class="project-card__spark">✦</span>
+              <div>
+                <strong>Your next website</strong>
+                <small>Clear scope. Clear next step.</small>
+              </div>
+            </div>
+            <div class="project-card__rows">
+              <div>
+                <span>01</span>
+                <p>Choose your service</p>
+                <span>✓</span>
+              </div>
+              <div>
+                <span>02</span>
+                <p>See the estimate</p>
+                <span>✓</span>
+              </div>
+              <div>
+                <span>03</span>
+                <p>Request your quote</p>
+                <span>✓</span>
+              </div>
+            </div>
+            <div class="project-card__footer">
+              <span class="project-card__dot"></span>
+              <span>Designed around your goals</span>
+            </div>
+          </div>
+          <div class="floating-note">
+            <span>✦</span>
+            <div><strong>Clear by design</strong><small>No surprises in the quote.</small></div>
+          </div>
         </div>
       </section>
 
-      <section id="calculator">
-        <h2>Price calculator</h2>
-        <p class="note">
-          The estimate follows published rules. The final price is confirmed in writing.
-        </p>
-        <div class="panel grid-form">
-          <label
-            >Service
-            <select id="calc-service">
-              <option value="landing">Landing page</option>
-              <option value="business">Business website</option>
-              <option value="store">Online store</option>
-            </select>
-          </label>
-          <label
-            >Pages
-            <input
-              id="calc-pages"
-              type="number"
-              min="1"
-              max="20"
-              step="1"
-              value="1"
-              inputmode="numeric"
-            />
-          </label>
-          <label
-            >Languages
-            <select id="calc-languages">
-              <option value="1">1 language</option>
-              <option value="2">2 languages (English and Arabic)</option>
-            </select>
-          </label>
-          <label class="check"><input id="calc-rush" type="checkbox" /> Rush delivery</label>
+      <div class="trust-strip" aria-label="Service principles">
+        <div class="trust-strip__item">
+          <span>01</span>
+          <p>
+            <strong>Bilingual by design</strong><small>English and Arabic, side by side.</small>
+          </p>
         </div>
-        <p id="calc-result" aria-live="polite"></p>
+        <div class="trust-strip__item">
+          <span>02</span>
+          <p><strong>Mobile-first</strong><small>Clear on every screen.</small></p>
+        </div>
+        <div class="trust-strip__item">
+          <span>03</span>
+          <p><strong>You stay in control</strong><small>No backend. No tracking.</small></p>
+        </div>
+      </div>
+
+      <section id="services" class="section services" aria-labelledby="services-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">What we build</p>
+            <h2 id="services-title">Three ways to move your business forward.</h2>
+          </div>
+          <p>
+            Choose the format that fits your next chapter. You can adjust the details in the
+            calculator.
+          </p>
+        </div>
+        <div class="cards service-grid">
+          <button
+            class="service-card is-selected"
+            type="button"
+            data-service="landing"
+            aria-pressed="true"
+          >
+            <span class="service-card__top">
+              <span class="service-card__number">01</span>
+              <span class="service-card__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <path d="M3 9h18M7 6.5h.01M10 6.5h.01" />
+                </svg>
+              </span>
+            </span>
+            <span class="service-card__title">Landing page</span>
+            <span class="service-card__description"
+              >One focused page that explains your offer and invites the right next step.</span
+            >
+            <span class="service-card__action"
+              >Choose this service <span aria-hidden="true">→</span></span
+            >
+          </button>
+          <button class="service-card" type="button" data-service="business" aria-pressed="false">
+            <span class="service-card__top">
+              <span class="service-card__number">02</span>
+              <span class="service-card__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 21V8l8-4 8 4v13M8 21v-5h8v5M8 10h.01M12 10h.01M16 10h.01M8 13h.01M12 13h.01M16 13h.01"
+                  />
+                </svg>
+              </span>
+            </span>
+            <span class="service-card__title">Business website</span>
+            <span class="service-card__description"
+              >Several pages that tell your story, explain your services, and make contact
+              easy.</span
+            >
+            <span class="service-card__action"
+              >Choose this service <span aria-hidden="true">→</span></span
+            >
+          </button>
+          <button class="service-card" type="button" data-service="store" aria-pressed="false">
+            <span class="service-card__top">
+              <span class="service-card__number">03</span>
+              <span class="service-card__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 8h14l-1 12H6L5 8Z M9 8V6a3 3 0 0 1 6 0v2M9 12h6" />
+                </svg>
+              </span>
+            </span>
+            <span class="service-card__title">Online store</span>
+            <span class="service-card__description"
+              >A catalogue with a clear path from discovering a product to requesting an
+              order.</span
+            >
+            <span class="service-card__action"
+              >Choose this service <span aria-hidden="true">→</span></span
+            >
+          </button>
+        </div>
       </section>
 
-      <section id="quote">
-        <h2>Request a quote</h2>
-        <p class="note">
-          We store nothing on this site. Your details are used only when you choose to send the
-          quote yourself.
-        </p>
-        <form id="lead-form" class="panel grid-form" novalidate>
-          <label
-            >Name
-            <input
-              id="lead-name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              required
-              minlength="2"
-              maxlength="80"
-            />
-          </label>
-          <label
-            >Email or phone (with country code)
-            <input
-              id="lead-contact"
-              name="contact"
-              type="text"
-              autocomplete="email"
-              inputmode="email"
-              required
-            />
-          </label>
-          <label
-            >Note (optional)
-            <textarea id="lead-message" name="message" maxlength="500"></textarea>
-          </label>
-          <button type="submit">Preview quote</button>
-          <p id="lead-errors" role="alert"></p>
-        </form>
+      <section id="process" class="section process-section" aria-labelledby="process-title">
+        <div class="process-shell">
+          <div class="section-heading section-heading--dark">
+            <div>
+              <p class="eyebrow">Simple by design</p>
+              <h2 id="process-title">From idea to quote, without the guesswork.</h2>
+            </div>
+            <p>Three clear steps. You remain in control of every detail.</p>
+          </div>
+          <div class="process-grid">
+            <div class="process-step">
+              <span class="process-step__number">01</span>
+              <h3>Choose your service</h3>
+              <p>Pick a landing page, business website, or online store.</p>
+            </div>
+            <div class="process-step">
+              <span class="process-step__number">02</span>
+              <h3>See the estimate</h3>
+              <p>Adjust pages, languages, and delivery to see a clear total.</p>
+            </div>
+            <div class="process-step">
+              <span class="process-step__number">03</span>
+              <h3>Request your quote</h3>
+              <p>Preview, print, or send the details yourself.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="calculator"
+        class="section calculator-section"
+        aria-labelledby="calculator-title"
+      >
+        <div class="section-heading section-heading--compact">
+          <div>
+            <p class="eyebrow">Transparent pricing</p>
+            <h2 id="calculator-title">Know your estimate before you ask.</h2>
+          </div>
+          <p class="note">
+            The estimate follows published rules. The final price is confirmed in writing.
+          </p>
+        </div>
+        <div class="calculator-shell">
+          <div class="calculator-form">
+            <div class="panel-heading">
+              <span class="panel-heading__icon" aria-hidden="true">✦</span>
+              <div>
+                <h3>Build your estimate</h3>
+                <p>Tell us the shape of your project.</p>
+              </div>
+            </div>
+            <div class="panel grid-form calculator-grid">
+              <label class="field">
+                <span class="field-label">Service</span>
+                <select id="calc-service" name="service">
+                  <option value="landing">Landing page</option>
+                  <option value="business">Business website</option>
+                  <option value="store">Online store</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">Pages</span>
+                <input
+                  id="calc-pages"
+                  name="pages"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="1"
+                  inputmode="numeric"
+                />
+              </label>
+              <label class="field">
+                <span class="field-label">Languages</span>
+                <select id="calc-languages" name="languages">
+                  <option value="1">1 language</option>
+                  <option value="2">2 languages (English and Arabic)</option>
+                </select>
+              </label>
+              <label class="check calculator-check"
+                ><input id="calc-rush" name="rush" type="checkbox" /><span
+                  >Rush delivery</span
+                ></label
+              >
+            </div>
+          </div>
+          <div class="calculator-output">
+            <div id="calc-result" class="calc-result" aria-live="polite">
+              <p class="calc-message">Choose your options to see an estimate.</p>
+            </div>
+            <a id="calc-quote" class="btn btn--primary btn--full" href="#quote"
+              >Use this estimate <span aria-hidden="true">→</span></a
+            >
+            <p class="small calc-hint">Your selection will appear in the quote form.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="quote" class="section quote-section" aria-labelledby="quote-title">
+        <div class="quote-shell">
+          <div class="quote-intro">
+            <p class="eyebrow">Next step</p>
+            <h2 id="quote-title">Ready when you are.</h2>
+            <p class="lead">
+              Turn your estimate into a written quote. Review everything before you choose how to
+              send it.
+            </p>
+            <div class="quote-intro__note">
+              <span aria-hidden="true">✓</span>
+              <p>
+                <strong>Your details stay yours.</strong
+                ><small
+                  >Nothing is stored on this site. You choose whether to send the quote
+                  yourself.</small
+                >
+              </p>
+            </div>
+          </div>
+          <div class="quote-form-wrap">
+            <div id="quote-selection" class="quote-selection" aria-live="polite">
+              <div class="quote-selection__heading">
+                <span class="quote-selection__label">Your selection</span
+                ><span class="small">Choose options above to see your estimate here.</span>
+              </div>
+            </div>
+            <form id="lead-form" class="lead-form" novalidate>
+              <div class="form-grid">
+                <label class="field">
+                  <span class="field-label">Name</span>
+                  <input
+                    id="lead-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                    minlength="2"
+                    maxlength="80"
+                    placeholder="Your name"
+                  />
+                </label>
+                <label class="field">
+                  <span class="field-label">Email or phone (with country code)</span>
+                  <input
+                    id="lead-contact"
+                    name="contact"
+                    type="text"
+                    autocomplete="email"
+                    inputmode="email"
+                    required
+                    placeholder="you@example.com"
+                  />
+                </label>
+                <label class="field field--full">
+                  <span class="field-label">Note (optional)</span>
+                  <textarea
+                    id="lead-message"
+                    name="message"
+                    maxlength="500"
+                    placeholder="Tell us anything that will help shape your quote."
+                  ></textarea>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit">
+                  Preview quote <span aria-hidden="true">→</span>
+                </button>
+                <p id="lead-errors" role="alert"></p>
+              </div>
+            </form>
+          </div>
+        </div>
       </section>
     </main>
 
-    <dialog id="quote-dialog" aria-labelledby="quote-print">
+    <dialog id="quote-dialog" aria-labelledby="quote-dialog-title">
       <div id="quote-print"></div>
       <div class="dialog-actions no-print">
-        <button id="btn-print" type="button">Print / Save as PDF</button>
-        <button id="btn-csv" type="button" class="secondary">Download CSV</button>
+        <button id="btn-print" type="button" class="btn btn--primary">Print / Save as PDF</button>
+        <button id="btn-csv" type="button" class="btn btn--secondary secondary">
+          Download CSV
+        </button>
         <label class="check"
-          ><input id="consent" type="checkbox" /> I agree that 2027cela may contact me about this
-          quote. I will send the message myself.</label
+          ><input id="consent" type="checkbox" /><span
+            >I agree that 2027cela may contact me about this quote. I will send the message
+            myself.</span
+          ></label
         >
         <p id="consent-hint" class="small">Tick the consent box to enable sending.</p>
-        <a id="btn-whatsapp" class="btn" target="_blank" rel="noopener" hidden
+        <a id="btn-whatsapp" class="btn btn--primary" target="_blank" rel="noopener" hidden
           >Send via WhatsApp (you press send)</a
         >
-        <a id="btn-email" class="btn" hidden>Send via email (you press send)</a>
-        <button id="btn-close" type="button" class="secondary">Close</button>
+        <a id="btn-email" class="btn btn--primary" hidden>Send via email (you press send)</a>
+        <button id="btn-close" type="button" class="btn btn--secondary secondary">Close</button>
       </div>
     </dialog>
 
-    <footer>
-      <p><a href="/privacy.html">Privacy</a> · <a href="/ar/">العربية</a></p>
-      <p>No tracking or cookies in this version.</p>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <a class="brand brand--footer" href="/" aria-label="2027cela home">
+          <span class="brand__mark" aria-hidden="true"><span></span></span>
+          <span class="brand__text"
+            ><strong>2027cela</strong><small>Celia Print · Web studio</small></span
+          >
+        </a>
+        <p>Thoughtful websites. Clear quotes.</p>
+        <nav aria-label="Footer">
+          <a href="#services">Services</a>
+          <a href="#calculator">Calculator</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2027cela · Celia Print</p>
+        <p>No tracking or cookies in this version.</p>
+      </div>
     </footer>
   </body>
 </html>

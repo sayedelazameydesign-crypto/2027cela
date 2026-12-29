@@ -60,6 +60,9 @@ const pagesInput = el<HTMLInputElement>('calc-pages');
 const languagesSel = el<HTMLSelectElement>('calc-languages');
 const rushInput = el<HTMLInputElement>('calc-rush');
 const calcResult = el<HTMLElement>('calc-result');
+const calcQuote = el<HTMLAnchorElement>('calc-quote');
+const quoteSelection = el<HTMLElement>('quote-selection');
+const serviceButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-service]'));
 
 function readSelection(): Selection | null {
   const service = serviceSel.value as ServiceId;
@@ -83,23 +86,97 @@ function currentQuote(): { sel: Selection; result: QuoteResult } | null {
   }
 }
 
+function setCalcActionEnabled(enabled: boolean): void {
+  calcQuote.classList.toggle('is-disabled', !enabled);
+  calcQuote.setAttribute('aria-disabled', String(!enabled));
+}
+
+function renderQuoteSelection(cur: { sel: Selection; result: QuoteResult } | null): void {
+  quoteSelection.textContent = '';
+  const heading = h('div', undefined, 'quote-selection__heading');
+  heading.append(h('span', t(dict, 'quote.selection'), 'quote-selection__label'));
+
+  if (!cur) {
+    heading.append(h('span', t(dict, 'quote.selectionEmpty'), 'small'));
+    quoteSelection.append(heading);
+    return;
+  }
+
+  const chips = h('div', undefined, 'quote-selection__chips');
+  const addChip = (label: string, value: string): void => {
+    const chip = h('span', undefined, 'quote-selection__chip');
+    chip.append(h('span', label), h('strong', value));
+    chips.append(chip);
+  };
+
+  addChip(t(dict, 'quote.service'), serviceLabel(cur.sel.service));
+  addChip(t(dict, 'quote.pages'), String(cur.sel.pages));
+  addChip(t(dict, 'quote.languages'), String(cur.sel.languages));
+  addChip(t(dict, 'quote.rush'), yesNo(cur.sel.rush));
+  if (cur.result.status === 'ok') {
+    addChip(t(dict, 'calc.resultLabel'), money(cur.result.totalUsd, 'USD'));
+    if (cur.result.totalEgp !== null) {
+      addChip(t(dict, 'quote.totalEgp'), money(cur.result.totalEgp, 'EGP'));
+    }
+  }
+  quoteSelection.append(heading, chips);
+}
+
+function syncServiceCards(selected: string): void {
+  for (const button of serviceButtons) {
+    const active = button.dataset.service === selected;
+    button.classList.toggle('is-selected', active);
+    button.setAttribute('aria-pressed', String(active));
+  }
+}
+
 function renderCalc(): void {
   const cur = currentQuote();
+  syncServiceCards(serviceSel.value);
+  renderQuoteSelection(cur);
+  setCalcActionEnabled(cur !== null);
+  calcResult.textContent = '';
+
   if (!cur) {
-    calcResult.textContent = t(dict, 'calc.invalid');
+    calcResult.append(h('p', t(dict, 'calc.invalid'), 'calc-message'));
     return;
   }
+  if (cur.result.status === 'unconfirmed') {
+    calcResult.append(h('p', t(dict, 'calc.unconfirmed'), 'calc-message'));
+    return;
+  }
+
   const r = cur.result;
-  if (r.status === 'unconfirmed') {
-    calcResult.textContent = t(dict, 'calc.unconfirmed');
-    return;
-  }
-  const usd = t(dict, 'calc.total', { usd: money(r.totalUsd, 'USD') });
-  const egp =
+  const heading = h('div', undefined, 'calc-result__heading');
+  heading.append(
+    h('span', t(dict, 'calc.resultLabel'), 'calc-result__label'),
+    h('strong', money(r.totalUsd, 'USD'), 'calc-result__usd'),
+  );
+  const egp = h(
+    'p',
     r.totalEgp === null
       ? t(dict, 'calc.egpPending')
-      : t(dict, 'calc.totalEgp', { egp: money(r.totalEgp, 'EGP') });
-  calcResult.textContent = `${usd} · ${egp}`;
+      : t(dict, 'calc.totalEgp', { egp: money(r.totalEgp, 'EGP') }),
+    'calc-result__egp',
+  );
+
+  const breakdown = h('div', undefined, 'calc-breakdown');
+  breakdown.append(h('h3', t(dict, 'calc.breakdown')));
+  const lines = h('dl', undefined, 'calc-lines');
+  for (const line of r.lines) {
+    const row = h('div', undefined, 'calc-line');
+    row.append(h('dt', lineLabel(line, cur.sel)), h('dd', money(line.amountUsd, 'USD')));
+    lines.append(row);
+  }
+  breakdown.append(lines);
+  calcResult.append(heading, egp, breakdown);
+}
+
+function scrollToId(id: string): void {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
 }
 
 // ---------- Quote preview, export, sending ----------
@@ -138,7 +215,9 @@ function renderQuote(q: { lead: LeadInput; sel: Selection; result: QuoteResult }
   const { lead, sel, result } = q;
   const date = new Date().toISOString().slice(0, 10);
 
-  printArea.append(h('h2', t(dict, 'quote.title')));
+  const title = h('h2', t(dict, 'quote.title'));
+  title.id = 'quote-dialog-title';
+  printArea.append(title);
 
   const meta = h('dl', undefined, 'quote-meta');
   const addMeta = (k: string, v: string): void => {
@@ -309,6 +388,25 @@ serviceSel.addEventListener('change', renderCalc);
 pagesInput.addEventListener('input', renderCalc);
 languagesSel.addEventListener('change', renderCalc);
 rushInput.addEventListener('change', renderCalc);
+
+for (const button of serviceButtons) {
+  button.addEventListener('click', () => {
+    const service = button.dataset.service;
+    if (!service || !SERVICE_IDS.includes(service as ServiceId)) return;
+    serviceSel.value = service;
+    renderCalc();
+    scrollToId('calculator');
+    serviceSel.focus({ preventScroll: true });
+  });
+}
+
+calcQuote.addEventListener('click', (event) => {
+  event.preventDefault();
+  if (!currentQuote()) return;
+  scrollToId('quote');
+  nameInput.focus({ preventScroll: true });
+});
+
 renderCalc();
 
 form.addEventListener('submit', (event) => {

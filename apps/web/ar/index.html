@@ -3,18 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>2027cela | مواقع وعروض أسعار للعملاء الدوليين</title>
+    <meta name="theme-color" content="#f7f8f3" />
+    <title>2027cela | مواقع مدروسة وعروض أسعار واضحة</title>
     <meta
       name="description"
-      content="مواقع سريعة ومتوافقة مع الجوال بالعربية والإنجليزية. قدّر سعرك بالحاسبة واطلب عرض سعر."
+      content="مواقع سريعة ومتوافقة مع الجوال بالعربية والإنجليزية. ابنِ تقديرًا واضحًا واطلب عرض سعر مكتوب."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://2027cela.pages.dev/ar/" />
     <link rel="alternate" hreflang="en" href="https://2027cela.pages.dev/" />
     <link rel="alternate" hreflang="ar" href="https://2027cela.pages.dev/ar/" />
     <link rel="alternate" hreflang="x-default" href="https://2027cela.pages.dev/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="2027cela | مواقع وعروض أسعار" />
+    <meta property="og:title" content="2027cela | مواقع مدروسة وعروض أسعار واضحة" />
     <meta
       property="og:description"
       content="مواقع متوافقة مع الجوال بالعربية والإنجليزية، مع حاسبة أسعار واضحة."
@@ -34,140 +36,414 @@
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <a class="skip" href="#calculator">تخطَّ إلى الحاسبة</a>
-    <header>
-      <strong>2027cela</strong>
-      <nav aria-label="القائمة الرئيسية">
-        <a href="#services">الخدمات</a>
-        <a href="#calculator">الحاسبة</a>
-        <a href="#quote">طلب عرض سعر</a>
-        <a href="/" hreflang="en" lang="en">English</a>
-      </nav>
+    <a class="skip" href="#main-content">تخطَّ إلى المحتوى</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية 2027cela">
+          <span class="brand__mark" aria-hidden="true"><span></span></span>
+          <span class="brand__text">
+            <strong>2027cela</strong>
+            <small>سيليا برنت · استوديو مواقع</small>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="القائمة الرئيسية">
+          <a href="#services">الخدمات</a>
+          <a href="#process">طريقة العمل</a>
+          <a href="#calculator">الحاسبة</a>
+          <a class="site-nav__quote" href="#quote">طلب عرض سعر <span aria-hidden="true">↗</span></a>
+          <a class="language-link" href="/" hreflang="en" lang="en" dir="ltr">English</a>
+        </nav>
+      </div>
     </header>
-    <main>
-      <section>
-        <h1>موقع واضح وسعر واضح</h1>
-        <p class="lead">
-          نبني مواقع سريعة ومتوافقة مع الجوال بالعربية والإنجليزية. قدّر تكلفتك بالحاسبة، ثم اطلب عرض
-          سعر مكتوباً.
-        </p>
-        <a class="btn" href="#calculator">قدّر سعري</a>
-      </section>
 
-      <section id="services">
-        <h2>الخدمات</h2>
-        <div class="cards">
-          <article class="card">
-            <h3>صفحة هبوط</h3>
-            <p>صفحة واحدة مركّزة تشرح عرضك وتدعو للتواصل.</p>
-          </article>
-          <article class="card">
-            <h3>موقع تعريفي للشركة</h3>
-            <p>عدة صفحات تعرّف بشركتك وخدماتك وبيانات التواصل.</p>
-          </article>
-          <article class="card">
-            <h3>متجر إلكتروني</h3>
-            <p>كتالوج منتجات مع طريقة واضحة لطلب الشراء.</p>
-          </article>
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span> استوديو تصميم مواقع · القاهرة، مصر
+          </p>
+          <h1 id="hero-title">مواقع تصنع <em>خطوتك القادمة</em> بوضوح.</h1>
+          <p class="lead">
+            مواقع مدروسة وسريعة بالعربية والإنجليزية. اختر الخدمة، شاهد تقديرًا واضحًا، واطلب عرض سعر
+            في وقتك.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#calculator"
+              >قدّر سعري <span aria-hidden="true">←</span></a
+            >
+            <a class="text-link" href="#services"
+              >استكشف الخدمات <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <ul class="hero__proof" aria-label="ما ستحصل عليه">
+            <li><span aria-hidden="true">✓</span> English + العربية</li>
+            <li><span aria-hidden="true">✓</span> متوافق مع الجوال</li>
+            <li><span aria-hidden="true">✓</span> عرض سعر مكتوب</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero-orbit hero-orbit--one"></div>
+          <div class="hero-orbit hero-orbit--two"></div>
+          <div class="project-card">
+            <div class="project-card__top">
+              <span>نظرة على المشروع</span>
+              <span class="project-card__status">جاهز للتصميم</span>
+            </div>
+            <div class="project-card__title">
+              <span class="project-card__spark">✦</span>
+              <div>
+                <strong>موقعك القادم</strong>
+                <small>نطاق واضح. خطوة واضحة.</small>
+              </div>
+            </div>
+            <div class="project-card__rows">
+              <div>
+                <span>01</span>
+                <p>اختر خدمتك</p>
+                <span>✓</span>
+              </div>
+              <div>
+                <span>02</span>
+                <p>شاهد التقدير</p>
+                <span>✓</span>
+              </div>
+              <div>
+                <span>03</span>
+                <p>اطلب عرض السعر</p>
+                <span>✓</span>
+              </div>
+            </div>
+            <div class="project-card__footer">
+              <span class="project-card__dot"></span>
+              <span>مصمم حول أهدافك</span>
+            </div>
+          </div>
+          <div class="floating-note">
+            <span>✦</span>
+            <div><strong>وضوح في التصميم</strong><small>لا مفاجآت في عرض السعر.</small></div>
+          </div>
         </div>
       </section>
 
-      <section id="calculator">
-        <h2>حاسبة الأسعار</h2>
-        <p class="note">التقدير مبني على قواعد منشورة. يُؤكَّد السعر النهائي كتابةً.</p>
-        <div class="panel grid-form">
-          <label
-            >الخدمة
-            <select id="calc-service">
-              <option value="landing">صفحة هبوط</option>
-              <option value="business">موقع تعريفي للشركة</option>
-              <option value="store">متجر إلكتروني</option>
-            </select>
-          </label>
-          <label
-            >عدد الصفحات
-            <input
-              id="calc-pages"
-              type="number"
-              min="1"
-              max="20"
-              step="1"
-              value="1"
-              inputmode="numeric"
-            />
-          </label>
-          <label
-            >اللغات
-            <select id="calc-languages">
-              <option value="1">لغة واحدة</option>
-              <option value="2">لغتان (العربية والإنجليزية)</option>
-            </select>
-          </label>
-          <label class="check"><input id="calc-rush" type="checkbox" /> تسليم عاجل</label>
+      <div class="trust-strip" aria-label="مبادئ الخدمة">
+        <div class="trust-strip__item">
+          <span>01</span>
+          <p>
+            <strong>ثنائي اللغة منذ التصميم</strong><small>الإنجليزية والعربية جنبًا إلى جنب.</small>
+          </p>
         </div>
-        <p id="calc-result" aria-live="polite"></p>
+        <div class="trust-strip__item">
+          <span>02</span>
+          <p><strong>أولوية للجوال</strong><small>واضح على كل الشاشات.</small></p>
+        </div>
+        <div class="trust-strip__item">
+          <span>03</span>
+          <p><strong>أنت في السيطرة</strong><small>لا خادم خلفي. لا تتبع.</small></p>
+        </div>
+      </div>
+
+      <section id="services" class="section services" aria-labelledby="services-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ماذا نبني</p>
+            <h2 id="services-title">ثلاث طرق لدفع عملك إلى الأمام.</h2>
+          </div>
+          <p>اختر الشكل الأنسب لمرحلتك القادمة. يمكنك تعديل التفاصيل في الحاسبة.</p>
+        </div>
+        <div class="cards service-grid">
+          <button
+            class="service-card is-selected"
+            type="button"
+            data-service="landing"
+            aria-pressed="true"
+          >
+            <span class="service-card__top">
+              <span class="service-card__number">01</span>
+              <span class="service-card__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <path d="M3 9h18M7 6.5h.01M10 6.5h.01" />
+                </svg>
+              </span>
+            </span>
+            <span class="service-card__title">صفحة هبوط</span>
+            <span class="service-card__description"
+              >صفحة واحدة مركزة تشرح عرضك وتدعو للخطوة التالية المناسبة.</span
+            >
+            <span class="service-card__action"
+              >اختر هذه الخدمة <span aria-hidden="true">←</span></span
+            >
+          </button>
+          <button class="service-card" type="button" data-service="business" aria-pressed="false">
+            <span class="service-card__top">
+              <span class="service-card__number">02</span>
+              <span class="service-card__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 21V8l8-4 8 4v13M8 21v-5h8v5M8 10h.01M12 10h.01M16 10h.01M8 13h.01M12 13h.01M16 13h.01"
+                  />
+                </svg>
+              </span>
+            </span>
+            <span class="service-card__title">موقع تعريفي للشركة</span>
+            <span class="service-card__description"
+              >عدة صفحات تروي قصتك وتشرح خدماتك وتسهّل التواصل.</span
+            >
+            <span class="service-card__action"
+              >اختر هذه الخدمة <span aria-hidden="true">←</span></span
+            >
+          </button>
+          <button class="service-card" type="button" data-service="store" aria-pressed="false">
+            <span class="service-card__top">
+              <span class="service-card__number">03</span>
+              <span class="service-card__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 8h14l-1 12H6L5 8Z M9 8V6a3 3 0 0 1 6 0v2M9 12h6" />
+                </svg>
+              </span>
+            </span>
+            <span class="service-card__title">متجر إلكتروني</span>
+            <span class="service-card__description"
+              >كتالوج بمنح مسارًا واضحًا من اكتشاف المنتج إلى طلب الشراء.</span
+            >
+            <span class="service-card__action"
+              >اختر هذه الخدمة <span aria-hidden="true">←</span></span
+            >
+          </button>
+        </div>
       </section>
 
-      <section id="quote">
-        <h2>طلب عرض سعر</h2>
-        <p class="note">
-          لا يحفظ هذا الموقع أي بيانات. تُستخدم بياناتك فقط عندما تختار إرسال العرض بنفسك.
-        </p>
-        <form id="lead-form" class="panel grid-form" novalidate>
-          <label
-            >الاسم
-            <input
-              id="lead-name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              required
-              minlength="2"
-              maxlength="80"
-            />
-          </label>
-          <label
-            >البريد الإلكتروني أو الهاتف (مع رمز الدولة)
-            <input
-              id="lead-contact"
-              name="contact"
-              type="text"
-              autocomplete="email"
-              inputmode="email"
-              required
-            />
-          </label>
-          <label
-            >ملاحظة (اختياري)
-            <textarea id="lead-message" name="message" maxlength="500"></textarea>
-          </label>
-          <button type="submit">معاينة عرض السعر</button>
-          <p id="lead-errors" role="alert"></p>
-        </form>
+      <section id="process" class="section process-section" aria-labelledby="process-title">
+        <div class="process-shell">
+          <div class="section-heading section-heading--dark">
+            <div>
+              <p class="eyebrow">بسيط منذ التصميم</p>
+              <h2 id="process-title">من الفكرة إلى عرض السعر، بلا تخمين.</h2>
+            </div>
+            <p>ثلاث خطوات واضحة. وأنت المتحكم في كل التفاصيل.</p>
+          </div>
+          <div class="process-grid">
+            <div class="process-step">
+              <span class="process-step__number">01</span>
+              <h3>اختر خدمتك</h3>
+              <p>صفحة هبوط أو موقع تعريفي أو متجر إلكتروني.</p>
+            </div>
+            <div class="process-step">
+              <span class="process-step__number">02</span>
+              <h3>شاهد التقدير</h3>
+              <p>عدّل الصفحات واللغات والتسليم لترى الإجمالي بوضوح.</p>
+            </div>
+            <div class="process-step">
+              <span class="process-step__number">03</span>
+              <h3>اطلب عرض السعر</h3>
+              <p>معاينة أو طباعة أو إرسال التفاصيل بنفسك.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="calculator"
+        class="section calculator-section"
+        aria-labelledby="calculator-title"
+      >
+        <div class="section-heading section-heading--compact">
+          <div>
+            <p class="eyebrow">أسعار شفافة</p>
+            <h2 id="calculator-title">اعرف تقديرك قبل أن تطلب.</h2>
+          </div>
+          <p class="note">التقدير مبني على قواعد منشورة. يُؤكَّد السعر النهائي كتابةً.</p>
+        </div>
+        <div class="calculator-shell">
+          <div class="calculator-form">
+            <div class="panel-heading">
+              <span class="panel-heading__icon" aria-hidden="true">✦</span>
+              <div>
+                <h3>ابنِ تقديرك</h3>
+                <p>أخبرنا بشكل مشروعك.</p>
+              </div>
+            </div>
+            <div class="panel grid-form calculator-grid">
+              <label class="field">
+                <span class="field-label">الخدمة</span>
+                <select id="calc-service" name="service">
+                  <option value="landing">صفحة هبوط</option>
+                  <option value="business">موقع تعريفي للشركة</option>
+                  <option value="store">متجر إلكتروني</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">عدد الصفحات</span>
+                <input
+                  id="calc-pages"
+                  name="pages"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="1"
+                  inputmode="numeric"
+                />
+              </label>
+              <label class="field">
+                <span class="field-label">اللغات</span>
+                <select id="calc-languages" name="languages">
+                  <option value="1">لغة واحدة</option>
+                  <option value="2">لغتان (العربية والإنجليزية)</option>
+                </select>
+              </label>
+              <label class="check calculator-check"
+                ><input id="calc-rush" name="rush" type="checkbox" /><span>تسليم عاجل</span></label
+              >
+            </div>
+          </div>
+          <div class="calculator-output">
+            <div id="calc-result" class="calc-result" aria-live="polite">
+              <p class="calc-message">اختر خياراتك لعرض تقدير.</p>
+            </div>
+            <a id="calc-quote" class="btn btn--primary btn--full" href="#quote"
+              >استخدم هذا التقدير <span aria-hidden="true">←</span></a
+            >
+            <p class="small calc-hint">سيظهر اختيارك في نموذج طلب عرض السعر.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="quote" class="section quote-section" aria-labelledby="quote-title">
+        <div class="quote-shell">
+          <div class="quote-intro">
+            <p class="eyebrow">الخطوة التالية</p>
+            <h2 id="quote-title">جاهز عندما تكون.</h2>
+            <p class="lead">
+              حوّل تقديرك إلى عرض سعر مكتوب. راجع كل التفاصيل قبل أن تختار طريقة الإرسال.
+            </p>
+            <div class="quote-intro__note">
+              <span aria-hidden="true">✓</span>
+              <p>
+                <strong>بياناتك تبقى لك.</strong
+                ><small>لا يحفظ هذا الموقع أي بيانات. أنت من يقرر إرسال العرض بنفسك.</small>
+              </p>
+            </div>
+          </div>
+          <div class="quote-form-wrap">
+            <div id="quote-selection" class="quote-selection" aria-live="polite">
+              <div class="quote-selection__heading">
+                <span class="quote-selection__label">اختيارك</span
+                ><span class="small">اختر الخيارات أعلاه لعرض تقديرك هنا.</span>
+              </div>
+            </div>
+            <form id="lead-form" class="lead-form" novalidate>
+              <div class="form-grid">
+                <label class="field">
+                  <span class="field-label">الاسم</span>
+                  <input
+                    id="lead-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                    minlength="2"
+                    maxlength="80"
+                    placeholder="اكتب اسمك"
+                  />
+                </label>
+                <label class="field">
+                  <span class="field-label">البريد الإلكتروني أو الهاتف (مع رمز الدولة)</span>
+                  <input
+                    id="lead-contact"
+                    name="contact"
+                    type="text"
+                    autocomplete="email"
+                    inputmode="email"
+                    required
+                    placeholder="you@example.com"
+                  />
+                </label>
+                <label class="field field--full">
+                  <span class="field-label">ملاحظة (اختياري)</span>
+                  <textarea
+                    id="lead-message"
+                    name="message"
+                    maxlength="500"
+                    placeholder="أخبرنا بأي تفاصيل تساعد في تشكيل عرض السعر."
+                  ></textarea>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit">
+                  معاينة عرض السعر <span aria-hidden="true">←</span>
+                </button>
+                <p id="lead-errors" role="alert"></p>
+              </div>
+            </form>
+          </div>
+        </div>
       </section>
     </main>
 
-    <dialog id="quote-dialog" aria-labelledby="quote-print">
+    <dialog id="quote-dialog" aria-labelledby="quote-dialog-title">
       <div id="quote-print"></div>
       <div class="dialog-actions no-print">
-        <button id="btn-print" type="button">طباعة / حفظ كملف PDF</button>
-        <button id="btn-csv" type="button" class="secondary">تنزيل ملف CSV</button>
+        <button id="btn-print" type="button" class="btn btn--primary">طباعة / حفظ كملف PDF</button>
+        <button id="btn-csv" type="button" class="btn btn--secondary secondary">
+          تنزيل ملف CSV
+        </button>
         <label class="check"
-          ><input id="consent" type="checkbox" /> أوافق على أن يتواصل معي 2027cela بخصوص هذا العرض،
-          وسأرسل الرسالة بنفسي.</label
+          ><input id="consent" type="checkbox" /><span
+            >أوافق على أن يتواصل معي 2027cela بخصوص هذا العرض، وسأرسل الرسالة بنفسي.</span
+          ></label
         >
         <p id="consent-hint" class="small">ضع علامة على خانة الموافقة لتفعيل الإرسال.</p>
-        <a id="btn-whatsapp" class="btn" target="_blank" rel="noopener" hidden
+        <a id="btn-whatsapp" class="btn btn--primary" target="_blank" rel="noopener" hidden
           >إرسال عبر واتساب (تضغط أنت إرسال)</a
         >
-        <a id="btn-email" class="btn" hidden>إرسال عبر البريد (تضغط أنت إرسال)</a>
-        <button id="btn-close" type="button" class="secondary">إغلاق</button>
+        <a id="btn-email" class="btn btn--primary" hidden>إرسال عبر البريد (تضغط أنت إرسال)</a>
+        <button id="btn-close" type="button" class="btn btn--secondary secondary">إغلاق</button>
       </div>
     </dialog>
 
-    <footer>
-      <p><a href="/ar/privacy.html">الخصوصية</a> · <a href="/">English</a></p>
-      <p>لا يوجد تتبع ولا ملفات تعريف ارتباط في هذا الإصدار.</p>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <a class="brand brand--footer" href="/ar/" aria-label="الصفحة الرئيسية 2027cela">
+          <span class="brand__mark" aria-hidden="true"><span></span></span>
+          <span class="brand__text"
+            ><strong>2027cela</strong><small>سيليا برنت · استوديو مواقع</small></span
+          >
+        </a>
+        <p>مواقع مدروسة. عروض أسعار واضحة.</p>
+        <nav aria-label="روابط التذييل">
+          <a href="#services">الخدمات</a>
+          <a href="#calculator">الحاسبة</a>
+          <a href="/ar/privacy.html">الخصوصية</a>
+          <a href="/" hreflang="en" lang="en" dir="ltr">English</a>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2027cela · سيليا برنت</p>
+        <p>لا يوجد تتبع ولا ملفات تعريف ارتباط في هذا الإصدار.</p>
+      </div>
     </footer>
   </body>
 </html>
