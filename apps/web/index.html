@@ -45,8 +45,11 @@
   </head>
   <body>
     <a class="skip" href="#quote">Skip to the quote form</a>
-    <header>
-      <strong>Celia Print</strong>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>Celia Print</span>
+      </a>
       <nav aria-label="Main">
         <a href="#services">Services</a>
         <a href="#work">Work</a>
@@ -54,54 +57,142 @@
         <a href="#about">About</a>
         <a href="#faq">FAQ</a>
         <a href="/ar/" hreflang="ar" lang="ar">العربية</a>
+        <a class="btn btn-small header-cta" href="#quote">Request a quote</a>
       </nav>
     </header>
     <main>
       <section class="hero">
-        <p class="eyebrow">Celia Print · Cairo, Egypt</p>
-        <h1>Design and garment printing for businesses, teams, and events in Cairo</h1>
-        <p class="lead">
-          From the first idea to the finished garment: we help you design the artwork and print it
-          on T-shirts, hoodies, workwear, and team or event clothing — then you confirm the price
-          and timeline with us in writing before production starts.
-        </p>
-        <div class="hero-actions">
-          <a class="btn" href="#quote">Request a quote</a>
-          <a class="btn secondary" href="#work">See our work</a>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Celia Print · Cairo, Egypt</p>
+            <h1>Design and garment printing for businesses, teams, and events in Cairo</h1>
+            <p class="lead">
+              From the first idea to the finished garment: we help you design the artwork and print
+              it on T-shirts, hoodies, workwear, and team or event clothing — then you confirm the
+              price and timeline with us in writing before production starts.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-accent" href="#quote">Request a quote</a>
+              <a class="btn secondary" href="#work">See our work</a>
+            </div>
+            <ul class="hero-chips">
+              <li>
+                <span class="tick" aria-hidden="true">✓</span> Graphic design and printing under one
+                roof
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">✓</span> Several print techniques, chosen per
+                garment and design
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">✓</span> Price and timeline confirmed in
+                writing before production
+              </li>
+            </ul>
+          </div>
+          <div class="hero-visual">
+            <img
+              class="hero-main-img"
+              src="/work/work-amaretto-coffee-tee.jpg"
+              alt="Navy oversized T-shirt with Amaretto Affogato coffee artwork, front and back views"
+              width="713"
+              height="514"
+            />
+            <figure class="hero-mini" aria-hidden="true">
+              <img src="/work/work-kids-cartoon-tee.jpg" alt="" width="1037" height="633" />
+            </figure>
+            <p class="hero-badge">
+              <span class="dot" aria-hidden="true"></span> Design + printing, one place
+            </p>
+          </div>
         </div>
-        <ul class="chips" aria-label="At a glance">
-          <li>Graphic design and printing under one roof</li>
-          <li>Several print techniques, chosen per garment and design</li>
-          <li>Price and timeline confirmed in writing before production</li>
-        </ul>
       </section>
 
+      <div class="strip" role="note" aria-label="Print techniques we offer">
+        <div class="strip-track">
+          <ul>
+            <li>Screen printing</li>
+            <li>DTF</li>
+            <li>Vinyl</li>
+            <li>Plastisol</li>
+            <li>Foam</li>
+            <li>Rubber</li>
+            <li>Water-based</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>Screen printing</li>
+            <li>DTF</li>
+            <li>Vinyl</li>
+            <li>Plastisol</li>
+            <li>Foam</li>
+            <li>Rubber</li>
+            <li>Water-based</li>
+          </ul>
+        </div>
+      </div>
+
       <section id="services">
-        <h2>Services</h2>
+        <div class="section-head reveal">
+          <p class="section-eyebrow">What we do</p>
+          <h2>Services</h2>
+          <p class="lead">
+            Everything your garment needs — artwork first, then the right print technique for it.
+          </p>
+        </div>
         <div class="cards">
-          <article class="card">
-            <h3>Graphic design for garments</h3>
-            <p>
-              Artwork and designs made for clothing: logos, graphics, and full designs for the
-              front, back, or sleeves. Already have a design? Send it and we will tell you honestly
-              what it needs before printing.
-            </p>
+          <article class="card service-card reveal">
+            <img
+              src="/work/work-cartoon-tee-design.jpg"
+              alt="T-shirt graphic design with a cartoon character, big lettering, and numbered design notes"
+              width="664"
+              height="562"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>Graphic design for garments</h3>
+              <p>
+                Artwork and designs made for clothing: logos, graphics, and full designs for the
+                front, back, or sleeves. Already have a design? Send it and we will tell you
+                honestly what it needs before printing.
+              </p>
+              <a class="card-cta" href="#quote">Start with a design →</a>
+            </div>
           </article>
-          <article class="card">
-            <h3>Garment printing</h3>
-            <p>
-              Printing on T-shirts, hoodies, workwear, and other garments. Together we choose the
-              garment, fabric, print technique, colors, and print positions that fit your design and
-              quantity.
-            </p>
+          <article class="card service-card reveal">
+            <img
+              src="/work/work-oversized-back-print.jpg"
+              alt="Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork"
+              width="867"
+              height="584"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>Garment printing</h3>
+              <p>
+                Printing on T-shirts, hoodies, workwear, and other garments. Together we choose the
+                garment, fabric, print technique, colors, and print positions that fit your design
+                and quantity.
+              </p>
+              <a class="card-cta" href="#quote" data-garment-set="tshirt">Print my design →</a>
+            </div>
           </article>
-          <article class="card">
-            <h3>Orders for businesses, teams, and events</h3>
-            <p>
-              Coordinated garments for companies, teams, and events in Cairo — sizes and quantities
-              agreed with you when you request the quote, with one point of contact for design and
-              printing.
-            </p>
+          <article class="card service-card reveal">
+            <img
+              src="/work/work-boys-shorts-set.jpg"
+              alt="Boys' two-piece T-shirt and shorts set designs with basketball graphics in several colorways"
+              width="1400"
+              height="952"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>Orders for businesses, teams, and events</h3>
+              <p>
+                Coordinated garments for companies, teams, and events in Cairo — sizes and
+                quantities agreed with you when you request the quote, with one point of contact for
+                design and printing.
+              </p>
+              <a class="card-cta" href="#quote" data-garment-set="team">Order for my team →</a>
+            </div>
           </article>
         </div>
 
@@ -122,14 +213,17 @@
       </section>
 
       <section id="work">
-        <h2>Our work</h2>
-        <p class="note">
-          A selection of garment graphic designs and printed-garment presentations from our work.
-          Tell us the garment and design you have in mind and we will confirm the right print
-          technique for it in your quote.
-        </p>
+        <div class="section-head reveal">
+          <p class="section-eyebrow">Portfolio</p>
+          <h2>Our work</h2>
+          <p class="note">
+            A selection of garment graphic designs and printed-garment presentations from our work.
+            Tell us the garment and design you have in mind and we will confirm the right print
+            technique for it in your quote.
+          </p>
+        </div>
         <div class="cards work-grid">
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-cartoon-tee-design.jpg"
@@ -144,7 +238,7 @@
               Full garment artwork combining a cartoon character, big lettering, and slogan details.
             </p>
           </article>
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-kids-cartoon-tee.jpg"
@@ -157,7 +251,7 @@
             <h3>Kids' T-shirt with cartoon print</h3>
             <p>A colorful cartoon design presented on the garment and as flat artwork.</p>
           </article>
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-oversized-back-print.jpg"
@@ -170,7 +264,7 @@
             <h3>Oversized T-shirt back print</h3>
             <p>Large back artwork mixing illustration and lettering, shown worn and flat.</p>
           </article>
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-stay-golden-tank.jpg"
@@ -183,7 +277,7 @@
             <h3>Tank-top artwork, front and back</h3>
             <p>Typography-led design with star motifs designed for both sides of the garment.</p>
           </article>
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-kids-design-sheet.jpg"
@@ -196,7 +290,7 @@
             <h3>Kids' apparel design sheet</h3>
             <p>A sheet of garment graphics prepared in several designs and colorways.</p>
           </article>
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-boys-shorts-set.jpg"
@@ -209,7 +303,7 @@
             <h3>Boys' two-piece set designs</h3>
             <p>Matching T-shirt and shorts graphics prepared in multiple color options.</p>
           </article>
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-amaretto-coffee-tee.jpg"
@@ -226,31 +320,34 @@
       </section>
 
       <section id="process">
-        <h2>How we work</h2>
+        <div class="section-head reveal">
+          <p class="section-eyebrow">Step by step</p>
+          <h2>How we work</h2>
+        </div>
         <ol class="steps">
-          <li>
+          <li class="reveal">
             <strong>You send the idea and quantity.</strong>
             <span
               >Use the form below or WhatsApp — tell us the garment, the approximate quantity, and
               when you need it.</span
             >
           </li>
-          <li>
+          <li class="reveal">
             <strong>We discuss the design and the garment.</strong>
             <span
               >Artwork, fabric, technique, colors, print positions, and sizes — and we confirm the
               price and timeline with you in writing.</span
             >
           </li>
-          <li>
+          <li class="reveal">
             <strong>You approve the design.</strong>
             <span>Nothing goes into production before you approve the final design.</span>
           </li>
-          <li>
+          <li class="reveal">
             <strong>Production.</strong>
             <span>We print your order with the agreed technique.</span>
           </li>
-          <li>
+          <li class="reveal">
             <strong>Delivery.</strong>
             <span>Pickup or delivery is agreed with you when the order is confirmed.</span>
           </li>
@@ -258,99 +355,153 @@
       </section>
 
       <section id="about">
-        <h2>About Celia Print</h2>
-        <p>
-          Celia Print is based in Cairo, Egypt. We combine graphic design and garment printing so
-          companies, teams, and event organizers get their clothing designed and printed in one
-          place, with one point of contact from the first sketch to the finished garment.
-        </p>
-        <p>
-          We print with several techniques — screen printing, foam, rubber, water-based, plastisol,
-          vinyl, and DTF — and we recommend the one that fits your garment, design, and quantity
-          instead of selling you a technique you do not need.
-        </p>
+        <div class="about-grid">
+          <div class="reveal">
+            <p class="section-eyebrow">Who we are</p>
+            <h2>About Celia Print</h2>
+            <p>
+              Celia Print is based in Cairo, Egypt. We combine graphic design and garment printing
+              so companies, teams, and event organizers get their clothing designed and printed in
+              one place, with one point of contact from the first sketch to the finished garment.
+            </p>
+            <p>
+              We print with several techniques — screen printing, foam, rubber, water-based,
+              plastisol, vinyl, and DTF — and we recommend the one that fits your garment, design,
+              and quantity instead of selling you a technique you do not need.
+            </p>
+          </div>
+          <figure class="reveal">
+            <img
+              src="/work/work-stay-golden-tank.jpg"
+              alt="Green tank tops with Stay Golden lettering and stars, front and back views"
+              width="1400"
+              height="932"
+              loading="lazy"
+            />
+            <figcaption>Garment artwork designed for both sides of the piece</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="quote">
-        <h2>Request a quote</h2>
-        <p class="note">
-          Fill in the short form and preview your request. Nothing is stored on this website and
-          nothing is sent automatically: you send the message yourself on WhatsApp or by email, and
-          you can attach your design file there if you have one. We reply with the confirmed price
-          and timeline for your order.
-        </p>
-        <form id="lead-form" class="panel grid-form" novalidate>
-          <label
-            >Name
-            <input
-              id="lead-name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              required
-              minlength="2"
-              maxlength="80"
-            />
-          </label>
-          <label
-            >Email or phone (with country code)
-            <input
-              id="lead-contact"
-              name="contact"
-              type="text"
-              autocomplete="email"
-              inputmode="email"
-              required
-            />
-          </label>
-          <label
-            >Garment type
-            <select id="lead-garment" name="garment" required>
-              <option value="" disabled selected>Choose…</option>
-              <option value="tshirt">T-shirts</option>
-              <option value="hoodie">Hoodies</option>
-              <option value="workwear">Workwear / uniforms</option>
-              <option value="team">Team or event clothing</option>
-              <option value="other">Something else (mention it in the note)</option>
-            </select>
-          </label>
-          <label
-            >Approximate quantity
-            <input
-              id="lead-quantity"
-              name="quantity"
-              type="text"
-              inputmode="numeric"
-              placeholder="For example: 50"
-              required
-              maxlength="30"
-            />
-          </label>
-          <label
-            >Needed by (optional)
-            <input id="lead-needed" name="neededBy" type="date" />
-          </label>
-          <label
-            >Your design
-            <select id="lead-design" name="designStatus" required>
-              <option value="" disabled selected>Choose…</option>
-              <option value="ready">I have a ready design</option>
-              <option value="need-design">I need help with the design</option>
-              <option value="discuss">I would like to discuss the idea first</option>
-            </select>
-          </label>
-          <label
-            >Note (optional)
-            <textarea id="lead-message" name="message" maxlength="500"></textarea>
-          </label>
-          <button type="submit">Preview my request</button>
-          <p id="lead-errors" role="alert"></p>
-        </form>
+        <div class="section-head reveal">
+          <p class="section-eyebrow">Get your price</p>
+          <h2>Request a quote</h2>
+          <p class="lead">
+            Fill in the short form and preview your request. Nothing is stored on this website and
+            nothing is sent automatically: you send the message yourself on WhatsApp or by email,
+            and you can attach your design file there if you have one. We reply with the confirmed
+            price and timeline for your order.
+          </p>
+        </div>
+        <div class="quote-grid">
+          <form id="lead-form" class="panel grid-form" novalidate>
+            <label
+              >Name
+              <input
+                id="lead-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                minlength="2"
+                maxlength="80"
+              />
+            </label>
+            <label
+              >Email or phone (with country code)
+              <input
+                id="lead-contact"
+                name="contact"
+                type="text"
+                autocomplete="email"
+                inputmode="email"
+                required
+              />
+            </label>
+            <label
+              >Garment type
+              <select id="lead-garment" name="garment" required>
+                <option value="" disabled selected>Choose…</option>
+                <option value="tshirt">T-shirts</option>
+                <option value="hoodie">Hoodies</option>
+                <option value="workwear">Workwear / uniforms</option>
+                <option value="team">Team or event clothing</option>
+                <option value="other">Something else (mention it in the note)</option>
+              </select>
+            </label>
+            <label
+              >Approximate quantity
+              <input
+                id="lead-quantity"
+                name="quantity"
+                type="text"
+                inputmode="numeric"
+                placeholder="For example: 50"
+                required
+                maxlength="30"
+              />
+            </label>
+            <label
+              >Needed by (optional)
+              <input id="lead-needed" name="neededBy" type="date" />
+            </label>
+            <label
+              >Your design
+              <select id="lead-design" name="designStatus" required>
+                <option value="" disabled selected>Choose…</option>
+                <option value="ready">I have a ready design</option>
+                <option value="need-design">I need help with the design</option>
+                <option value="discuss">I would like to discuss the idea first</option>
+              </select>
+            </label>
+            <label
+              >Note (optional)
+              <textarea id="lead-message" name="message" maxlength="500"></textarea>
+            </label>
+            <button type="submit">Preview my request</button>
+            <p id="lead-errors" role="alert"></p>
+          </form>
+          <aside class="side-panel reveal" aria-label="After you send your request">
+            <h3>What happens next?</h3>
+            <ol class="side-steps">
+              <li>
+                You send the summary — and attach your design file in WhatsApp or email if you have
+                one.
+              </li>
+              <li>We discuss garment, technique, colors, and quantity with you.</li>
+              <li>
+                You get the confirmed price and timeline in writing, then approve the design before
+                production.
+              </li>
+            </ol>
+            <p>Prefer to talk first? Message us on WhatsApp:</p>
+            <a
+              class="btn btn-accent"
+              href="https://wa.me/201126212452"
+              target="_blank"
+              rel="noopener"
+              >Chat on WhatsApp</a
+            >
+            <p class="side-contact">
+              <span>WhatsApp: <a href="https://wa.me/201126212452">+20 11 2621 2452</a></span>
+              <span
+                >Email:
+                <a href="mailto:sayedelazameydesign@gmail.com"
+                  >sayedelazameydesign@gmail.com</a
+                ></span
+              >
+            </p>
+          </aside>
+        </div>
       </section>
 
       <section id="faq">
-        <h2>Frequently asked questions</h2>
-        <details>
+        <div class="section-head reveal">
+          <p class="section-eyebrow">Good to know</p>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <details class="reveal">
           <summary>Do you accept small quantities?</summary>
           <p>
             The minimum quantity depends on the garment and the print technique, so there is no
@@ -358,7 +509,7 @@
             honestly whether it works and how the price is calculated.
           </p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>What design file do you need from me?</summary>
           <p>
             Send whatever you already have — this website does not accept uploads, so you attach
@@ -366,14 +517,14 @@
             idea, choose “I need help with the design” in the form.
           </p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>Can you help with the design?</summary>
           <p>
             Yes. Graphic design for garments is one of our services, so we can work on the artwork
             with you before anything is printed — and print it afterwards in the same place.
           </p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>How is the price calculated?</summary>
           <p>
             It depends on the garment, the print technique, the number of colors and print
@@ -381,7 +532,7 @@
             production starts.
           </p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>How long does production take, and how do I receive the order?</summary>
           <p>
             The timeline depends on the quantity and technique, and we confirm it with you in
@@ -409,16 +560,62 @@
       </div>
     </dialog>
 
-    <footer>
-      <p>
-        <a href="/privacy.html">Privacy</a> · <a href="/ar/" hreflang="ar" lang="ar">العربية</a>
+    <a
+      class="wa-float"
+      href="https://wa.me/201126212452"
+      target="_blank"
+      rel="noopener"
+      aria-label="Chat with Celia Print on WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path
+          d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.6.4 0 .1 0 .6-.2 1.1z"
+        />
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+
+    <div class="mobile-cta">
+      <a class="btn btn-accent" href="#quote">Request a quote</a>
+      <a class="btn secondary" href="https://wa.me/201126212452" target="_blank" rel="noopener"
+        >WhatsApp</a
+      >
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <h3>Celia Print</h3>
+          <p>
+            Garment printing and graphic design for businesses, teams, and events — Cairo, Egypt.
+          </p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Our work</a></li>
+            <li><a href="#process">How we work</a></li>
+            <li><a href="#quote">Request a quote</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="https://wa.me/201126212452">WhatsApp: +20 11 2621 2452</a></li>
+            <li>
+              <a href="mailto:sayedelazameydesign@gmail.com">sayedelazameydesign@gmail.com</a>
+            </li>
+            <li>
+              <a href="/privacy.html">Privacy</a> ·
+              <a href="/ar/" hreflang="ar" lang="ar">العربية</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">
+        © 2026 Celia Print · Cairo, Egypt · No tracking or cookies in this version.
       </p>
-      <p>
-        Celia Print — garment printing and graphic design, Cairo, Egypt ·
-        <a href="mailto:sayedelazameydesign@gmail.com">sayedelazameydesign@gmail.com</a> ·
-        <a href="https://wa.me/201126212452">WhatsApp +20 11 2621 2452</a>
-      </p>
-      <p>No tracking or cookies in this version.</p>
     </footer>
   </body>
 </html>

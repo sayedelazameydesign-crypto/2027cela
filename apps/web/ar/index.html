@@ -42,8 +42,11 @@
   </head>
   <body>
     <a class="skip" href="#quote">تخطَّ إلى نموذج طلب العرض</a>
-    <header>
-      <strong>سيليا برنت</strong>
+    <header class="site-header">
+      <a class="brand" href="/ar/">
+        <span class="brand-mark" aria-hidden="true">س</span>
+        <span>سيليا برنت</span>
+      </a>
       <nav aria-label="القائمة الرئيسية">
         <a href="#services">الخدمات</a>
         <a href="#work">الأعمال</a>
@@ -51,51 +54,134 @@
         <a href="#about">من نحن</a>
         <a href="#faq">الأسئلة الشائعة</a>
         <a href="/" hreflang="en" lang="en">English</a>
+        <a class="btn btn-small header-cta" href="#quote">اطلب عرض سعر</a>
       </nav>
     </header>
     <main>
       <section class="hero">
-        <p class="eyebrow">سيليا برنت · القاهرة، مصر</p>
-        <h1>تصميم وطباعة ملابس للشركات والفرق والفعاليات في القاهرة</h1>
-        <p class="lead">
-          من الفكرة الأولى إلى القطعة الجاهزة: نساعدك في تصميم الرسمة وطباعتها على التيشيرتات
-          والهوديز وملابس العمل وملابس الفرق والفعاليات — ثم تؤكّد معنا السعر والمدة كتابةً قبل بدء
-          الإنتاج.
-        </p>
-        <div class="hero-actions">
-          <a class="btn" href="#quote">اطلب عرض سعر</a>
-          <a class="btn secondary" href="#work">شاهد أعمالنا</a>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">سيليا برنت · القاهرة، مصر</p>
+            <h1>تصميم وطباعة ملابس للشركات والفرق والفعاليات في القاهرة</h1>
+            <p class="lead">
+              من الفكرة الأولى إلى القطعة الجاهزة: نساعدك في تصميم الرسمة وطباعتها على التيشيرتات
+              والهوديز وملابس العمل وملابس الفرق والفعاليات — ثم تؤكّد معنا السعر والمدة كتابةً قبل
+              بدء الإنتاج.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-accent" href="#quote">اطلب عرض سعر</a>
+              <a class="btn secondary" href="#work">شاهد أعمالنا</a>
+            </div>
+            <ul class="hero-chips">
+              <li><span class="tick" aria-hidden="true">✓</span> تصميم وطباعة في مكان واحد</li>
+              <li>
+                <span class="tick" aria-hidden="true">✓</span> تقنيات طباعة متعددة تُختار حسب القطعة
+                والتصميم
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">✓</span> السعر والمدة يُؤكَّدان كتابةً قبل بدء
+                الإنتاج
+              </li>
+            </ul>
+          </div>
+          <div class="hero-visual">
+            <img
+              class="hero-main-img"
+              src="/work/work-amaretto-coffee-tee.jpg"
+              alt="تيشيرت أوفر سايز كحلي برسمة قهوة من الأمام والخلف"
+              width="713"
+              height="514"
+            />
+            <figure class="hero-mini" aria-hidden="true">
+              <img src="/work/work-kids-cartoon-tee.jpg" alt="" width="1037" height="633" />
+            </figure>
+            <p class="hero-badge">
+              <span class="dot" aria-hidden="true"></span> تصميم + طباعة في مكان واحد
+            </p>
+          </div>
         </div>
-        <ul class="chips" aria-label="باختصار">
-          <li>تصميم وطباعة في مكان واحد</li>
-          <li>تقنيات طباعة متعددة تُختار حسب القطعة والتصميم</li>
-          <li>السعر والمدة يُؤكَّدان كتابةً قبل بدء الإنتاج</li>
-        </ul>
       </section>
 
+      <div class="strip" role="note" aria-label="تقنيات الطباعة المتاحة لدينا">
+        <div class="strip-track">
+          <ul>
+            <li>سلك سكرين</li>
+            <li>DTF</li>
+            <li>فينيل</li>
+            <li>بلاستيزول</li>
+            <li>فوم</li>
+            <li>رابر</li>
+            <li>مائي</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>سلك سكرين</li>
+            <li>DTF</li>
+            <li>فينيل</li>
+            <li>بلاستيزول</li>
+            <li>فوم</li>
+            <li>رابر</li>
+            <li>مائي</li>
+          </ul>
+        </div>
+      </div>
+
       <section id="services">
-        <h2>الخدمات</h2>
+        <div class="section-head reveal">
+          <p class="section-eyebrow">ماذا نقدم</p>
+          <h2>الخدمات</h2>
+          <p class="lead">كل ما تحتاجه قطعتك — الرسمة أولًا، ثم تقنية الطباعة المناسبة لها.</p>
+        </div>
         <div class="cards">
-          <article class="card">
-            <h3>تصميم جرافيك للملابس</h3>
-            <p>
-              رسومات وتصاميم مخصصة للملابس: شعارات ورسومات وتصاميم كاملة لصدر القطعة أو ظهرها أو
-              أكمامها. عندك تصميم جاهز؟ أرسله وسنخبرك بصدق بما يحتاجه قبل الطباعة.
-            </p>
+          <article class="card service-card reveal">
+            <img
+              src="/work/work-cartoon-tee-design.jpg"
+              alt="تصميم جرافيك لتيشيرت بشخصية كرتونية وحروف كبيرة وملاحظات مرقّمة على عناصر التصميم"
+              width="664"
+              height="562"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>تصميم جرافيك للملابس</h3>
+              <p>
+                رسومات وتصاميم مخصصة للملابس: شعارات ورسومات وتصاميم كاملة لصدر القطعة أو ظهرها أو
+                أكمامها. عندك تصميم جاهز؟ أرسله وسنخبرك بصدق بما يحتاجه قبل الطباعة.
+              </p>
+              <a class="card-cta" href="#quote">ابدأ بتصميم ←</a>
+            </div>
           </article>
-          <article class="card">
-            <h3>طباعة الملابس</h3>
-            <p>
-              طباعة على التيشيرتات والهوديز وملابس العمل وغيرها من القطع. نتفق معك على القطعة
-              والخامة وتقنية الطباعة والألوان ومواضع الطباعة المناسبة لتصميمك وكميتك.
-            </p>
+          <article class="card service-card reveal">
+            <img
+              src="/work/work-oversized-back-print.jpg"
+              alt="تيشيرت أوفر سايز من الخلف بطبعة كبيرة ملونة بجانب الرسمة المسطحة"
+              width="867"
+              height="584"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>طباعة الملابس</h3>
+              <p>
+                طباعة على التيشيرتات والهوديز وملابس العمل وغيرها من القطع. نتفق معك على القطعة
+                والخامة وتقنية الطباعة والألوان ومواضع الطباعة المناسبة لتصميمك وكميتك.
+              </p>
+              <a class="card-cta" href="#quote" data-garment-set="tshirt">اطبع تصميمي ←</a>
+            </div>
           </article>
-          <article class="card">
-            <h3>طلبات الشركات والفرق والفعاليات</h3>
-            <p>
-              قطع متناسقة للشركات والفرق والفعاليات في القاهرة — بالمقاسات والكميات المتفق عليها عند
-              طلب العرض، وبنقطة تواصل واحدة للتصميم والطباعة.
-            </p>
+          <article class="card service-card reveal">
+            <img
+              src="/work/work-boys-shorts-set.jpg"
+              alt="تصاميم أطقم أولادي من تيشيرت وشورت برسومات كرة سلة بعدة ألوان"
+              width="1400"
+              height="952"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>طلبات الشركات والفرق والفعاليات</h3>
+              <p>
+                قطع متناسقة للشركات والفرق والفعاليات في القاهرة — بالمقاسات والكميات المتفق عليها
+                عند طلب العرض، وبنقطة تواصل واحدة للتصميم والطباعة.
+              </p>
+              <a class="card-cta" href="#quote" data-garment-set="team">اطلب لفريقي ←</a>
+            </div>
           </article>
         </div>
 
@@ -116,13 +202,16 @@
       </section>
 
       <section id="work">
-        <h2>الأعمال</h2>
-        <p class="note">
-          مختارات من تصاميم الجرافيك على الملابس وعروض القطع المطبوعة من أعمالنا. أخبرنا بالقطعة
-          والتصميم الذي في ذهنك وسنؤكد لك تقنية الطباعة المناسبة في عرض السعر.
-        </p>
+        <div class="section-head reveal">
+          <p class="section-eyebrow">البورتفليو</p>
+          <h2>الأعمال</h2>
+          <p class="note">
+            مختارات من تصاميم الجرافيك على الملابس وعروض القطع المطبوعة من أعمالنا. أخبرنا بالقطعة
+            والتصميم الذي في ذهنك وسنؤكد لك تقنية الطباعة المناسبة في عرض السعر.
+          </p>
+        </div>
         <div class="cards work-grid">
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-cartoon-tee-design.jpg"
@@ -135,7 +224,7 @@
             <h3>تصميم تيشيرت برسمة كرتونية</h3>
             <p>رسمة كاملة للقطعة تجمع شخصية كرتونية وحروفًا كبيرة وتفاصيل شعارات.</p>
           </article>
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-kids-cartoon-tee.jpg"
@@ -148,7 +237,7 @@
             <h3>تيشيرت أطفال بطبعة كرتونية</h3>
             <p>تصميم كرتوني ملون يُعرض على القطعة وبجانبه الرسمة المسطحة.</p>
           </article>
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-oversized-back-print.jpg"
@@ -161,7 +250,7 @@
             <h3>طبعة ظهر تيشيرت أوفر سايز</h3>
             <p>رسمة ظهر كبيرة تجمع الرسوم والحروف، تُعرض ملبوسة وبصورة مسطحة.</p>
           </article>
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-stay-golden-tank.jpg"
@@ -174,7 +263,7 @@
             <h3>رسمة تانك توب من الأمام والخلف</h3>
             <p>تصميم يعتمد على الكتابة والنجوم مصمم لوجهي القطعة معًا.</p>
           </article>
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-kids-design-sheet.jpg"
@@ -187,7 +276,7 @@
             <h3>شيت تصاميم ملابس أطفال</h3>
             <p>ورقة تصاميم لرسومات ملابس أُعدّت بعدة تصاميم وألوان.</p>
           </article>
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-boys-shorts-set.jpg"
@@ -200,7 +289,7 @@
             <h3>تصاميم أطقم أولادي من قطعتين</h3>
             <p>رسومات متطابقة للتيشيرت والشورت أُعدّت بخيارات ألوان متعددة.</p>
           </article>
-          <article class="card work-card">
+          <article class="card work-card reveal">
             <figure class="work-media">
               <img
                 src="/work/work-amaretto-coffee-tee.jpg"
@@ -217,31 +306,34 @@
       </section>
 
       <section id="process">
-        <h2>طريقة العمل</h2>
+        <div class="section-head reveal">
+          <p class="section-eyebrow">خطوة بخطوة</p>
+          <h2>طريقة العمل</h2>
+        </div>
         <ol class="steps">
-          <li>
+          <li class="reveal">
             <strong>ترسل الفكرة والكمية.</strong>
             <span
               >استخدم النموذج بالأسفل أو واتساب — أخبرنا بنوع القطعة والكمية التقريبية وموعد
               الحاجة.</span
             >
           </li>
-          <li>
+          <li class="reveal">
             <strong>نتناقش في التصميم والقطعة.</strong>
             <span
               >الرسمة والخامة والتقنية والألوان ومواضع الطباعة والمقاسات — ونؤكّد معك السعر والمدة
               كتابةً.</span
             >
           </li>
-          <li>
+          <li class="reveal">
             <strong>تعتمد التصميم.</strong>
             <span>لا يبدأ أي إنتاج قبل اعتمادك التصميم النهائي.</span>
           </li>
-          <li>
+          <li class="reveal">
             <strong>الإنتاج.</strong>
             <span>نطبع طلبك بالتقنية المتفق عليها.</span>
           </li>
-          <li>
+          <li class="reveal">
             <strong>التسليم.</strong>
             <span>يُتفق على الاستلام أو التوصيل معك عند تأكيد الطلب.</span>
           </li>
@@ -249,104 +341,152 @@
       </section>
 
       <section id="about">
-        <h2>من نحن</h2>
-        <p>
-          سيليا برنت مقرّها القاهرة، مصر. نجمع بين التصميم الجرافيك وطباعة الملابس في مكان واحد، لتصل
-          الشركات والفرق ومنظّمو الفعاليات إلى قطعها مصمّمة ومطبوعة بنقطة تواصل واحدة من الفكرة الأولى
-          حتى القطعة الجاهزة.
-        </p>
-        <p>
-          نطبع بتقنيات متعددة — سلك سكرين وفوم ورابر ومائي وبلاستيزول وفينيل وDTF — ونرشّح لك التقنية
-          المناسبة لقطعتك وتصميمك وكميتك بدلاً من فرض تقنية لا تحتاجها.
-        </p>
+        <div class="about-grid">
+          <div class="reveal">
+            <p class="section-eyebrow">من نحن</p>
+            <h2>من نحن</h2>
+            <p>
+              سيليا برنت مقرّها القاهرة، مصر. نجمع بين التصميم الجرافيك وطباعة الملابس في مكان واحد،
+              لتصل الشركات والفرق ومنظّمو الفعاليات إلى قطعها مصمّمة ومطبوعة بنقطة تواصل واحدة من
+              الفكرة الأولى حتى القطعة الجاهزة.
+            </p>
+            <p>
+              نطبع بتقنيات متعددة — سلك سكرين وفوم ورابر ومائي وبلاستيزول وفينيل وDTF — ونرشّح لك
+              التقنية المناسبة لقطعتك وتصميمك وكميتك بدلاً من فرض تقنية لا تحتاجها.
+            </p>
+          </div>
+          <figure class="reveal">
+            <img
+              src="/work/work-stay-golden-tank.jpg"
+              alt="تانك توب أخضر بكتابة Stay Golden ونجوم من الأمام والخلف"
+              width="1400"
+              height="932"
+              loading="lazy"
+            />
+            <figcaption>رسمة مصممة لوجهي القطعة معًا</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="quote">
-        <h2>طلب عرض سعر</h2>
-        <p class="note">
-          املأ النموذج المختصر وعاين طلبك. لا يُحفظ شيء على هذا الموقع ولا يُرسل شيء تلقائياً: أنت من
-          يرسل الرسالة بنفسه عبر واتساب أو البريد، ويمكنك إرفاق ملف التصميم من هناك إن وُجد لديك.
-          سنردّ عليك بالسعر والمدة المؤكدين لطلبك.
-        </p>
-        <form id="lead-form" class="panel grid-form" novalidate>
-          <label
-            >الاسم
-            <input
-              id="lead-name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              required
-              minlength="2"
-              maxlength="80"
-            />
-          </label>
-          <label
-            >البريد أو الهاتف (برمز الدولة)
-            <input
-              id="lead-contact"
-              name="contact"
-              type="text"
-              autocomplete="email"
-              inputmode="email"
-              required
-            />
-          </label>
-          <label
-            >نوع القطعة
-            <select id="lead-garment" name="garment" required>
-              <option value="" disabled selected>اختر…</option>
-              <option value="tshirt">تيشيرتات</option>
-              <option value="hoodie">هوديز</option>
-              <option value="workwear">ملابس عمل / يونيفورم</option>
-              <option value="team">ملابس فرق أو فعاليات</option>
-              <option value="other">قطعة أخرى (اذكرها في الملاحظة)</option>
-            </select>
-          </label>
-          <label
-            >الكمية التقريبية
-            <input
-              id="lead-quantity"
-              name="quantity"
-              type="text"
-              inputmode="numeric"
-              placeholder="مثال: 50"
-              required
-              maxlength="30"
-            />
-          </label>
-          <label
-            >موعد الحاجة (اختياري)
-            <input id="lead-needed" name="neededBy" type="date" />
-          </label>
-          <label
-            >حالة التصميم
-            <select id="lead-design" name="designStatus" required>
-              <option value="" disabled selected>اختر…</option>
-              <option value="ready">عندي تصميم جاهز</option>
-              <option value="need-design">أحتاج مساعدة في التصميم</option>
-              <option value="discuss">أريد مناقشة الفكرة أولاً</option>
-            </select>
-          </label>
-          <label
-            >ملاحظة (اختياري)
-            <textarea id="lead-message" name="message" maxlength="500"></textarea>
-          </label>
-          <button type="submit">معاينة طلبي</button>
-          <p id="lead-errors" role="alert"></p>
-        </form>
+        <div class="section-head reveal">
+          <p class="section-eyebrow">احصل على سعرك</p>
+          <h2>طلب عرض سعر</h2>
+          <p class="lead">
+            املأ النموذج المختصر وعاين طلبك. لا يُحفظ شيء على هذا الموقع ولا يُرسل شيء تلقائياً: أنت من
+            يرسل الرسالة بنفسه عبر واتساب أو البريد، ويمكنك إرفاق ملف التصميم من هناك إن وُجد لديك.
+            سنردّ عليك بالسعر والمدة المؤكدين لطلبك.
+          </p>
+        </div>
+        <div class="quote-grid">
+          <form id="lead-form" class="panel grid-form" novalidate>
+            <label
+              >الاسم
+              <input
+                id="lead-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                minlength="2"
+                maxlength="80"
+              />
+            </label>
+            <label
+              >البريد أو الهاتف (برمز الدولة)
+              <input
+                id="lead-contact"
+                name="contact"
+                type="text"
+                autocomplete="email"
+                inputmode="email"
+                required
+              />
+            </label>
+            <label
+              >نوع القطعة
+              <select id="lead-garment" name="garment" required>
+                <option value="" disabled selected>اختر…</option>
+                <option value="tshirt">تيشيرتات</option>
+                <option value="hoodie">هوديز</option>
+                <option value="workwear">ملابس عمل / يونيفورم</option>
+                <option value="team">ملابس فرق أو فعاليات</option>
+                <option value="other">قطعة أخرى (اذكرها في الملاحظة)</option>
+              </select>
+            </label>
+            <label
+              >الكمية التقريبية
+              <input
+                id="lead-quantity"
+                name="quantity"
+                type="text"
+                inputmode="numeric"
+                placeholder="مثال: 50"
+                required
+                maxlength="30"
+              />
+            </label>
+            <label
+              >موعد الحاجة (اختياري)
+              <input id="lead-needed" name="neededBy" type="date" />
+            </label>
+            <label
+              >حالة التصميم
+              <select id="lead-design" name="designStatus" required>
+                <option value="" disabled selected>اختر…</option>
+                <option value="ready">عندي تصميم جاهز</option>
+                <option value="need-design">أحتاج مساعدة في التصميم</option>
+                <option value="discuss">أريد مناقشة الفكرة أولاً</option>
+              </select>
+            </label>
+            <label
+              >ملاحظة (اختياري)
+              <textarea id="lead-message" name="message" maxlength="500"></textarea>
+            </label>
+            <button type="submit">معاينة طلبي</button>
+            <p id="lead-errors" role="alert"></p>
+          </form>
+          <aside class="side-panel reveal" aria-label="ماذا يحدث بعد إرسال طلبك">
+            <h3>ماذا يحدث بعد ذلك؟</h3>
+            <ol class="side-steps">
+              <li>ترسل الملخص — وتُرفق ملف التصميم في واتساب أو البريد إن وُجد لديك.</li>
+              <li>نتناقش معك في القطعة والتقنية والألوان والكمية.</li>
+              <li>تصلك الأسعار والمدة المؤكدة كتابةً، وتعتمد التصميم قبل بدء الإنتاج.</li>
+            </ol>
+            <p>تفضل التحدث أولًا؟ راسلنا على واتساب:</p>
+            <a
+              class="btn btn-accent"
+              href="https://wa.me/201126212452"
+              target="_blank"
+              rel="noopener"
+              >مراسلة واتساب</a
+            >
+            <p class="side-contact">
+              <span>واتساب: <a href="https://wa.me/201126212452">+20 11 2621 2452</a></span>
+              <span
+                >البريد:
+                <a href="mailto:sayedelazameydesign@gmail.com"
+                  >sayedelazameydesign@gmail.com</a
+                ></span
+              >
+            </p>
+          </aside>
+        </div>
       </section>
 
       <section id="faq">
-        <h2>الأسئلة الشائعة</h2>
-        <details>
+        <div class="section-head reveal">
+          <p class="section-eyebrow">قبل أن تسأل</p>
+          <h2>الأسئلة الشائعة</h2>
+        </div>
+        <details class="reveal">
           <summary>هل تقبلون كميات قليلة؟</summary>
           <p>
             الحد الأدنى للكمية يختلف حسب القطعة وتقنية الطباعة، فلا يوجد رقم واحد لكل الطلبات. أرسل
             لنا الكمية التقريبية وسنخبرك بصدق هل تناسب الطلب وكيف يُحسب سعره.
           </p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>ما ملف التصميم الذي تحتاجونه مني؟</summary>
           <p>
             أرسل ما لديك بالفعل — هذا الموقع لا يستقبل ملفات مرفوعة، لذا تُرفق تصميمك داخل رسالة
@@ -354,21 +494,21 @@
             التصميم» في النموذج.
           </p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>هل تساعدون في التصميم؟</summary>
           <p>
             نعم. التصميم الجرافيك للملابس إحدى خدماتنا، فنعمل معك على الرسمة قبل الطباعة — ونطبعها
             بعد ذلك في المكان نفسه.
           </p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>كيف يُحسب السعر؟</summary>
           <p>
             يتوقف على نوع القطعة وتقنية الطباعة وعدد الألوان ومواضع الطباعة والكمية. ونؤكّد لك السعر
             النهائي كتابةً قبل بدء الإنتاج.
           </p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>ما مدة التنفيذ وكيف أستلم الطلب؟</summary>
           <p>
             المدة تتوقف على الكمية والتقنية، ونؤكدها معك كتابةً مع السعر. وتُتفق تفاصيل الاستلام أو
@@ -395,16 +535,60 @@
       </div>
     </dialog>
 
-    <footer>
-      <p>
-        <a href="/ar/privacy.html">الخصوصية</a> · <a href="/" hreflang="en" lang="en">English</a>
+    <a
+      class="wa-float"
+      href="https://wa.me/201126212452"
+      target="_blank"
+      rel="noopener"
+      aria-label="مراسلة سيليا برنت على واتساب"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path
+          d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.6.4 0 .1 0 .6-.2 1.1z"
+        />
+      </svg>
+      <span>واتساب</span>
+    </a>
+
+    <div class="mobile-cta">
+      <a class="btn btn-accent" href="#quote">اطلب عرض سعر</a>
+      <a class="btn secondary" href="https://wa.me/201126212452" target="_blank" rel="noopener"
+        >واتساب</a
+      >
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <h3>سيليا برنت</h3>
+          <p>طباعة ملابس وتصميم جرافيك للشركات والفرق والفعاليات — القاهرة، مصر.</p>
+        </div>
+        <div>
+          <h3>استكشف</h3>
+          <ul>
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#work">الأعمال</a></li>
+            <li><a href="#process">طريقة العمل</a></li>
+            <li><a href="#quote">طلب عرض سعر</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>تواصل معنا</h3>
+          <ul>
+            <li><a href="https://wa.me/201126212452">واتساب: +20 11 2621 2452</a></li>
+            <li>
+              <a href="mailto:sayedelazameydesign@gmail.com">sayedelazameydesign@gmail.com</a>
+            </li>
+            <li>
+              <a href="/ar/privacy.html">الخصوصية</a> ·
+              <a href="/" hreflang="en" lang="en">English</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">
+        © 2026 سيليا برنت · القاهرة، مصر · لا توجد أدوات تتبع أو ملفات تعريف ارتباط في هذه النسخة.
       </p>
-      <p>
-        سيليا برنت — طباعة ملابس وتصميم جرافيك، القاهرة، مصر ·
-        <a href="mailto:sayedelazameydesign@gmail.com">sayedelazameydesign@gmail.com</a> ·
-        <a href="https://wa.me/201126212452">واتساب +20 11 2621 2452</a>
-      </p>
-      <p>لا توجد أدوات تتبع أو ملفات تعريف ارتباط في هذه النسخة.</p>
     </footer>
   </body>
 </html>

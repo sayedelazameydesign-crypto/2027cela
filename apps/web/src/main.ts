@@ -168,3 +168,32 @@ form.addEventListener('submit', (event) => {
 consent.addEventListener('change', updateActions);
 btnPrint.addEventListener('click', () => window.print());
 btnClose.addEventListener('click', () => dialog.close());
+
+// ---------- Scroll reveal & service shortcuts ----------
+// Progressive enhancement: everything is fully visible without JS. Adding
+// .reveal-on here only enables the hidden start state for .reveal items,
+// which the observer then animates in (CSS honors prefers-reduced-motion).
+const revealEls = document.querySelectorAll<HTMLElement>('.reveal');
+if (revealEls.length > 0 && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('reveal-on');
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.12 },
+  );
+  revealEls.forEach((node) => io.observe(node));
+}
+
+// Service cards can preselect the garment type in the quote form.
+document.querySelectorAll<HTMLAnchorElement>('[data-garment-set]').forEach((link) => {
+  link.addEventListener('click', () => {
+    const value = link.dataset.garmentSet;
+    if (value) garmentInput.value = value;
+  });
+});
