@@ -14,20 +14,26 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "web:dev": "pnpm --filter @repo/web dev",
     "web:preview": "pnpm --filter @repo/web preview",
     "run:demo": "tsx apps/cli/src/index.ts --workflow workflows/demo.ts"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@repo/cli": "workspace:*",
     "@repo/shared": "workspace:*",
     "@repo/tool-ingest": "workspace:*",
-    "@repo/tool-transform": "workspace:*",
     "@repo/tool-report": "workspace:*",
+    "@repo/tool-transform": "workspace:*",
     "@types/node": "^22.5.4",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "prettier": "^3.3.3",
     "tsx": "^4.19.1",
     "typescript": "^5.6.3",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^2.1.1",
     "zod": "^3.23.8"
   }

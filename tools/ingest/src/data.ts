@@ -12,7 +12,7 @@ export async function readItemsFromFile(path: string): Promise<RawItem[]> {
     content = await readFile(path, 'utf8');
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    throw new Error(`ingest: cannot read source file "${path}": ${msg}`);
+    throw new Error(`ingest: cannot read source file "${path}": ${msg}`, { cause: err });
   }
 
   let parsed: unknown;
@@ -20,7 +20,7 @@ export async function readItemsFromFile(path: string): Promise<RawItem[]> {
     parsed = JSON.parse(content);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    throw new Error(`ingest: source file "${path}" is not valid JSON: ${msg}`);
+    throw new Error(`ingest: source file "${path}" is not valid JSON: ${msg}`, { cause: err });
   }
 
   if (!Array.isArray(parsed)) {

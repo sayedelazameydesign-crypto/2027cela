@@ -6,13 +6,18 @@ On every pull request and on pushes to `main`:
 
 1. `pnpm install --frozen-lockfile` (fails if the lockfile is out of date)
 2. `pnpm format:check` (Prettier)
-3. `pnpm typecheck` (`tsc --noEmit`, strict)
-4. `pnpm test` (unit, contract, and integration tests, offline)
-5. `pnpm build` (type-only check; the project does not emit build artifacts)
-6. `pnpm run:demo` (end-to-end smoke run of the CLI)
+3. `pnpm lint` (ESLint flat config in `eslint.config.js`)
+4. `pnpm typecheck` (`tsc --noEmit`, strict)
+5. `pnpm test` (unit, contract, and integration tests, offline)
+6. `pnpm build` (type-only check; the project does not emit build artifacts)
+7. `pnpm run:demo` (end-to-end smoke run of the CLI)
 
-There is no ESLint step. Typecheck and Prettier are the lint gates for now. Add ESLint later if
-the team wants more rules.
+ESLint runs with TypeScript recommended rules. The type-aware
+`@typescript-eslint/no-floating-promises` rule is backed by `parserOptions.projectService`
+(each file resolves to its nearest `tsconfig.json`). `no-floating-promises` and
+`no-unused-vars` (unused names prefixed with `_` are allowed) are errors; `no-explicit-any`
+is currently a warning. Run `pnpm lint` locally before pushing; `pnpm lint:fix` applies
+safe fixes.
 
 CI never deploys. It has `contents: read` permission only and does not use any secrets.
 
