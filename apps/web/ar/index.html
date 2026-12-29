@@ -9,6 +9,10 @@
       content="تصميم وطباعة ملابس للشركات والفرق والفعاليات في القاهرة — سلك سكرين وDTF وفينيل وغيرها. اطلب عرض سعر عبر واتساب أو البريد الإلكتروني."
     />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0e2a3f" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href="https://2027cela.pages.dev/ar/" />
     <link rel="alternate" hreflang="en" href="https://2027cela.pages.dev/" />
     <link rel="alternate" hreflang="ar" href="https://2027cela.pages.dev/ar/" />
@@ -22,18 +26,49 @@
     <meta property="og:url" content="https://2027cela.pages.dev/ar/" />
     <meta property="og:locale" content="ar_EG" />
     <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://2027cela.pages.dev/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="سيليا برنت — طباعة ملابس وتصميم جرافيك في القاهرة" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="سيليا برنت | طباعة ملابس وتصميم جرافيك في القاهرة" />
+    <meta
+      name="twitter:description"
+      content="تصميم وطباعة تيشيرتات وهوديز وملابس عمل وملابس فرق وفعاليات في القاهرة. اطلب عرض سعر."
+    />
+    <meta name="twitter:image" content="https://2027cela.pages.dev/og-image.jpg" />
+    <meta name="twitter:image:alt" content="سيليا برنت — طباعة ملابس وتصميم جرافيك في القاهرة" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "سيليا برنت",
-        "url": "https://2027cela.pages.dev/ar/",
-        "email": "sayedelazameydesign@gmail.com",
+        "@id": "https://2027cela.pages.dev/#organization",
+        "name": "Celia Print",
+        "alternateName": "سيليا برنت",
+        "url": "https://2027cela.pages.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://2027cela.pages.dev/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "https://2027cela.pages.dev/og-image.jpg",
         "description": "خدمات طباعة الملابس والتصميم الجرافيكي في القاهرة، مصر.",
+        "email": "sayedelazameydesign@gmail.com",
+        "telephone": "+201126212452",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Cairo",
           "addressCountry": "EG"
+        },
+        "areaServed": { "@type": "City", "name": "Cairo" },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+201126212452",
+          "email": "sayedelazameydesign@gmail.com",
+          "availableLanguage": ["ar", "en"]
         }
       }
     </script>
@@ -41,7 +76,7 @@
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <a class="skip" href="#quote">تخطَّ إلى نموذج طلب العرض</a>
+    <a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
     <header class="site-header">
       <a class="brand" href="/ar/">
         <span class="brand-mark" aria-hidden="true">س</span>
@@ -57,7 +92,7 @@
         <a class="btn btn-small header-cta" href="#quote">اطلب عرض سعر</a>
       </nav>
     </header>
-    <main>
+    <main id="main">
       <section class="hero">
         <div class="hero-grid">
           <div>
@@ -395,14 +430,7 @@
             </label>
             <label
               >البريد أو الهاتف (برمز الدولة)
-              <input
-                id="lead-contact"
-                name="contact"
-                type="text"
-                autocomplete="email"
-                inputmode="email"
-                required
-              />
+              <input id="lead-contact" name="contact" type="text" inputmode="email" required />
             </label>
             <label
               >نوع القطعة
@@ -519,7 +547,7 @@
       </section>
     </main>
 
-    <dialog id="quote-dialog" aria-labelledby="quote-print">
+    <dialog id="quote-dialog">
       <div id="quote-print"></div>
       <div class="dialog-actions no-print">
         <button id="btn-print" type="button">طباعة / حفظ PDF</button>

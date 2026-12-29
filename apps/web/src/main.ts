@@ -44,6 +44,8 @@ const messageInput = el<HTMLTextAreaElement>('lead-message');
 const leadErrors = el<HTMLElement>('lead-errors');
 
 const dialog = el<HTMLDialogElement>('quote-dialog');
+// The dialog's accessible name is the summary title, in the visitor's language.
+dialog.setAttribute('aria-label', t(dict, 'order.title'));
 const printArea = el<HTMLElement>('quote-print');
 const consent = el<HTMLInputElement>('consent');
 const consentHint = el<HTMLElement>('consent-hint');

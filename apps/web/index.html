@@ -9,6 +9,10 @@
       content="Garment printing and graphic design for businesses, teams, and events in Cairo — screen printing, DTF, vinyl, and more. Request a quote on WhatsApp or by email."
     />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0e2a3f" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href="https://2027cela.pages.dev/" />
     <link rel="alternate" hreflang="en" href="https://2027cela.pages.dev/" />
     <link rel="alternate" hreflang="ar" href="https://2027cela.pages.dev/ar/" />
@@ -25,18 +29,58 @@
     <meta property="og:url" content="https://2027cela.pages.dev/" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ar_EG" />
+    <meta property="og:image" content="https://2027cela.pages.dev/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Celia Print — garment printing and graphic design in Cairo"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Celia Print | Garment printing and graphic design in Cairo"
+    />
+    <meta
+      name="twitter:description"
+      content="Design and printing for T-shirts, hoodies, workwear, and team or event clothing in Cairo. Request a quote."
+    />
+    <meta name="twitter:image" content="https://2027cela.pages.dev/og-image.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Celia Print — garment printing and graphic design in Cairo"
+    />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": "https://2027cela.pages.dev/#organization",
         "name": "Celia Print",
+        "alternateName": "سيليا برنت",
         "url": "https://2027cela.pages.dev/",
-        "email": "sayedelazameydesign@gmail.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://2027cela.pages.dev/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "https://2027cela.pages.dev/og-image.jpg",
         "description": "Garment printing and graphic design services in Cairo, Egypt.",
+        "email": "sayedelazameydesign@gmail.com",
+        "telephone": "+201126212452",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Cairo",
           "addressCountry": "EG"
+        },
+        "areaServed": { "@type": "City", "name": "Cairo" },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+201126212452",
+          "email": "sayedelazameydesign@gmail.com",
+          "availableLanguage": ["en", "ar"]
         }
       }
     </script>
@@ -44,7 +88,7 @@
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <a class="skip" href="#quote">Skip to the quote form</a>
+    <a class="skip" href="#main">Skip to main content</a>
     <header class="site-header">
       <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">C</span>
@@ -60,7 +104,7 @@
         <a class="btn btn-small header-cta" href="#quote">Request a quote</a>
       </nav>
     </header>
-    <main>
+    <main id="main">
       <section class="hero">
         <div class="hero-grid">
           <div>
@@ -411,14 +455,7 @@
             </label>
             <label
               >Email or phone (with country code)
-              <input
-                id="lead-contact"
-                name="contact"
-                type="text"
-                autocomplete="email"
-                inputmode="email"
-                required
-              />
+              <input id="lead-contact" name="contact" type="text" inputmode="email" required />
             </label>
             <label
               >Garment type
@@ -544,7 +581,7 @@
       </section>
     </main>
 
-    <dialog id="quote-dialog" aria-labelledby="quote-print">
+    <dialog id="quote-dialog">
       <div id="quote-print"></div>
       <div class="dialog-actions no-print">
         <button id="btn-print" type="button">Print / Save as PDF</button>
