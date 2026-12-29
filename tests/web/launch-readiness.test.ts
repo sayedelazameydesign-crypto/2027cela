@@ -162,7 +162,7 @@ const PAGES: { file: string; path: string }[] = [
   { file: 'apps/web/ar/privacy.html', path: '/ar/privacy.html' },
 ];
 
-const LAUNCH_ORIGIN = 'https://2027cela.com';
+const LAUNCH_ORIGIN = 'https://2027cela.pages.dev';
 const OPERATOR_EMAIL = 'sayedelazameydesign@gmail.com';
 const OPERATOR_WHATSAPP_DIGITS = '201126212452';
 
