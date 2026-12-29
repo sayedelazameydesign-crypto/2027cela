@@ -1,8 +1,9 @@
 name: Site check (temporary diagnostic)
 
-# TEMPORARY: probes the live site from a GitHub runner and prints status
-# codes to the log. Remove this file once the privacy-page fetch issue is
-# diagnosed. Manual dispatch only; read-only; no deploy.
+# TEMPORARY: probes the live site from a GitHub runner and reports each
+# URL's status as a workflow annotation (readable via the API without
+# downloading logs). Remove this file once the privacy-page fetch issue
+# is diagnosed. Manual dispatch only; read-only; no deploy.
 
 on:
   workflow_dispatch:
@@ -18,24 +19,19 @@ jobs:
     steps:
       - name: Probe live URLs
         run: |
-          {
-            echo "### Live URL probe"
-            echo '```'
-            for u in \
-              https://2027cela.pages.dev/ \
-              https://2027cela.pages.dev/ar/ \
-              https://2027cela.pages.dev/privacy.html \
-              https://2027cela.pages.dev/ar/privacy.html \
-              https://2027cela.pages.dev/sitemap.xml \
-              https://2027cela.pages.dev/work/work-amaretto-coffee-tee.jpg \
-              https://2027cela.pages.dev/ar \
-              https://2027cela.pages.dev/does-not-exist-check; do
-              line=$(curl -s -o /dev/null -w "%{http_code} redirect=%{redirect_url}" --max-time 20 "$u")
-              echo "$line  $u"
-            done
-            echo "--- privacy headers ---"
-            curl -sI --max-time 20 https://2027cela.pages.dev/privacy.html | head -n 15
-            echo "--- privacy body head ---"
-            curl -s --max-time 20 https://2027cela.pages.dev/privacy.html | head -n 5
-            echo '```'
-          } | tee -a "$GITHUB_STEP_SUMMARY"
+          for u in \
+            https://2027cela.pages.dev/ \
+            https://2027cela.pages.dev/ar/ \
+            https://2027cela.pages.dev/privacy.html \
+            https://2027cela.pages.dev/ar/privacy.html \
+            https://2027cela.pages.dev/sitemap.xml \
+            https://2027cela.pages.dev/work/work-amaretto-coffee-tee.jpg \
+            https://2027cela.pages.dev/ar \
+            https://2027cela.pages.dev/does-not-exist-check; do
+            result=$(curl -s -o /dev/null -w "%{http_code} redirect=%{redirect_url}" --max-time 20 "$u")
+            echo "::error::PROBE $result  $u"
+          done
+          echo "::error::PROBE privacy-headers-begin"
+          curl -sI --max-time 20 https://2027cela.pages.dev/privacy.html | head -n 12 | while IFS= read -r line; do
+            echo "::error::PRIVACY-HEADER $line"
+          done
