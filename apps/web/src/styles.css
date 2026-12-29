@@ -163,10 +163,87 @@ button[hidden],
   color: var(--muted);
   font-size: 0.92rem;
 }
-#calc-result {
-  font-size: 1.15rem;
+.eyebrow {
+  color: var(--brand);
   font-weight: 700;
-  margin-top: 1rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 0;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-block: 1.1rem;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+.chips li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.92rem;
+}
+.chips.techniques li {
+  font-weight: 700;
+}
+.work-card figure {
+  margin: 0 0 0.8rem;
+}
+.work-media img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  background: #f7f9fa;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.steps {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  list-style: decimal;
+  margin: 0;
+  padding-inline-start: 1.4rem;
+}
+.steps li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+}
+.steps strong,
+.steps span {
+  display: block;
+}
+.steps span {
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+details {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-block: 0.6rem;
+  padding: 0.8rem 1rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+details p {
+  margin: 0.4rem 0 0.3rem;
+  color: var(--muted);
 }
 #lead-errors {
   color: #b42318;

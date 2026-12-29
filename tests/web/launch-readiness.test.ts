@@ -1,150 +1,21 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import {
-  computeQuote,
-  pricingSchema,
-  type PricingConfig,
-  type QuoteResult,
-} from '../../apps/web/src/lib/pricing';
-import { quoteToCsvRows, toCsv } from '../../apps/web/src/lib/quote';
 import { mailtoUrl, whatsappUrl } from '../../apps/web/src/lib/whatsapp';
 import { validateLead } from '../../apps/web/src/lib/lead';
-import pricingJson from '../../apps/web/src/config/pricing.json';
+import { t } from '../../apps/web/src/lib/i18n';
+import en from '../../apps/web/src/i18n/en.json';
 
 /**
- * Launch verification. The shipped pricing.json is now "confirmed" with real
- * amounts, and the fixture below mirrors it while the whole quote -> CSV ->
- * WhatsApp chain is exercised end to end. The canonical / sitemap / robots
- * checks assert the launched origin directly (no placeholders remain), and
- * the privacy checks assert identical operator details in both languages.
+ * Launch verification for the garment-printing site. The site publishes no
+ * prices, minimum quantities, or timelines (those are confirmed per order),
+ * so there is no pricing config to verify anymore. What is pinned here:
+ * the confirmed print techniques and the Cairo garment-printing offer in
+ * both languages, the quote-request form fields, the consent-gated
+ * WhatsApp/email chain, the supplied portfolio sample images (shipped
+ * under public/work, described without invented techniques or clients),
+ * and the canonical/headers invariants.
  * Nothing here writes to disk.
  */
-
-// Launch amounts mirror the shipped pricing.json (FX reviewed 2026-12-29).
-const SAMPLE_AMOUNTS = {
-  fxRateEgpPerUsd: 53.88,
-  services: {
-    landing: { basePriceUsd: 150 },
-    business: { basePriceUsd: 300 },
-    store: { basePriceUsd: 600 },
-  },
-  extraPagePriceUsd: 25,
-  extraLanguagePriceUsd: 40,
-  rushMultiplier: 1.5,
-};
-
-const confirmedRaw = { ...pricingJson, ...SAMPLE_AMOUNTS, status: 'confirmed' as const };
-const confirmedCfg: PricingConfig = pricingSchema.parse(confirmedRaw);
-
-const EXPECTED = (() => {
-  const base = SAMPLE_AMOUNTS.services.business.basePriceUsd;
-  const extraPages = 4 * SAMPLE_AMOUNTS.extraPagePriceUsd;
-  const subtotal = base + extraPages + SAMPLE_AMOUNTS.extraLanguagePriceUsd;
-  const totalUsd = subtotal + subtotal * (SAMPLE_AMOUNTS.rushMultiplier - 1);
-  return { totalUsd, totalEgp: totalUsd * SAMPLE_AMOUNTS.fxRateEgpPerUsd };
-})();
-
-function dryRunQuote(): Extract<QuoteResult, { status: 'ok' }> {
-  const result = computeQuote(confirmedCfg, {
-    service: 'business',
-    pages: confirmedCfg.includedPages + 4,
-    languages: 2,
-    rush: true,
-  });
-  if (result.status !== 'ok') throw new Error('confirmed fixture must produce a priced quote');
-  return result;
-}
-
-describe('confirmed fixture (derived from the real pricing.json shape)', () => {
-  it('parses as confirmed and refuses a half-filled confirmed config', () => {
-    expect(confirmedCfg.status).toBe('confirmed');
-    expect(pricingSchema.safeParse({ ...confirmedRaw, extraPagePriceUsd: null }).success).toBe(
-      false,
-    );
-    expect(pricingSchema.safeParse({ ...confirmedRaw, fxRateEgpPerUsd: null }).success).toBe(false);
-  });
-
-  it('ships a complete confirmed pricing.json with no null amounts', () => {
-    const shipped = pricingSchema.parse(pricingJson);
-    expect(shipped.status).toBe('confirmed');
-    expect(shipped.fxRateEgpPerUsd).toBe(53.88);
-    const quote = computeQuote(shipped, {
-      service: 'business',
-      pages: 1,
-      languages: 1,
-      rush: false,
-    });
-    expect(quote.status).toBe('ok');
-  });
-
-  it('keeps the calculator pending while status is unconfirmed, even with amounts present', () => {
-    const cfg = pricingSchema.parse({ ...confirmedRaw, status: 'unconfirmed' });
-    const result = computeQuote(cfg, { service: 'business', pages: 3, languages: 2, rush: true });
-    expect(result).toEqual({ status: 'unconfirmed' });
-  });
-
-  it('prices base + extra pages + second language + rush, with EGP conversion', () => {
-    const quote = dryRunQuote();
-    expect(quote.lines.map((l) => l.key)).toEqual(['base', 'extraPages', 'extraLanguage', 'rush']);
-    expect(quote.totalUsd).toBe(EXPECTED.totalUsd);
-    expect(quote.totalEgp).toBe(EXPECTED.totalEgp);
-  });
-});
-
-const HEADERS = {
-  item: 'Item',
-  quantity: 'Qty',
-  amount: 'Amount',
-  totalUsd: 'Total USD',
-  totalEgp: 'Total EGP',
-};
-
-describe('quote -> CSV chain', () => {
-  it('exports every priced line plus USD and EGP totals', () => {
-    const rows = quoteToCsvRows(dryRunQuote(), (line) => `label-${line.key}`, HEADERS);
-    expect(rows).toHaveLength(1 + 4 + 2);
-    const csv = toCsv(rows);
-    expect(csv).toContain('label-base');
-    expect(csv).toContain(`Total USD,,${EXPECTED.totalUsd}`);
-    expect(csv).toContain(`Total EGP,,${EXPECTED.totalEgp}`);
-  });
-
-  it('neutralises spreadsheet formulas for =, +, -, @, tab and CR prefixes', () => {
-    const csv = toCsv([['=2+5', '+2+5', '-2+5', '@SUM(A1)', '\t=cmd', '\r=cmd', 'plain']]);
-    for (const fragment of ["'=2+5", "'+2+5", "'-2+5", "'@SUM(A1)", "'\t=cmd", "'\r=cmd"]) {
-      expect(csv).toContain(fragment);
-    }
-    expect(csv).toContain('plain');
-    for (const line of csv.split('\r\n')) {
-      if (line === '') continue;
-      expect(line.startsWith('=') || line.startsWith('+') || line.startsWith('@')).toBe(false);
-    }
-  });
-});
-
-describe('quote -> contact chain (consent-gated, nothing auto-sent)', () => {
-  it('builds a wa.me link carrying the quote total only with consent', () => {
-    const quote = dryRunQuote();
-    const text = `Quote request: total USD ${quote.totalUsd}`;
-    expect(whatsappUrl('+20 100-123-4567', text, true)).toBe(
-      `https://wa.me/201001234567?text=${encodeURIComponent(text)}`,
-    );
-    expect(whatsappUrl('+20 100-123-4567', text, false)).toBeNull();
-    expect(whatsappUrl('123', text, true)).toBeNull();
-  });
-
-  it('builds a mailto fallback and accepts a valid lead', () => {
-    const mail = mailtoUrl('owner@example.com', 'Quote request', 'Hello', true);
-    expect(mail?.startsWith('mailto:owner@example.com?subject=')).toBe(true);
-    expect(mailtoUrl('owner@example.com', 's', 'b', false)).toBeNull();
-    const lead = validateLead({
-      name: 'Dry Run',
-      contact: '+20 100 123 4567',
-      message: 'Please quote my shop.',
-    });
-    expect(lead.ok).toBe(true);
-  });
-});
 
 const SITE_FILES = [
   'apps/web/index.html',
@@ -166,6 +37,16 @@ const LAUNCH_ORIGIN = 'https://2027cela.pages.dev';
 const OPERATOR_EMAIL = 'sayedelazameydesign@gmail.com';
 const OPERATOR_WHATSAPP_DIGITS = '201126212452';
 
+const WORK_FILES = [
+  'work-cartoon-tee-design.jpg',
+  'work-kids-cartoon-tee.jpg',
+  'work-oversized-back-print.jpg',
+  'work-stay-golden-tank.jpg',
+  'work-kids-design-sheet.jpg',
+  'work-boys-shorts-set.jpg',
+  'work-amaretto-coffee-tee.jpg',
+] as const;
+
 function readSiteFile(file: string): string {
   return readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
 }
@@ -177,6 +58,141 @@ function siteUrls(content: string): string[] {
     .replaceAll('http://www.w3.org/1999/xhtml', '');
   return withoutNamespaces.match(/https?:\/\/[^\s"'<>]+/g) ?? [];
 }
+
+describe('request -> contact chain (consent-gated, nothing auto-sent)', () => {
+  const lead = validateLead({
+    name: 'Dry Run',
+    contact: '+20 100 123 4567',
+    garment: 'tshirt',
+    quantity: '50',
+    neededBy: '2027-01-15',
+    designStatus: 'ready',
+    message: 'Front and back print.',
+  });
+
+  it('accepts a complete garment-printing request', () => {
+    expect(lead.ok).toBe(true);
+  });
+
+  it('builds a wa.me link carrying the request details only with consent', () => {
+    if (!lead.ok) throw new Error('fixture lead must be valid');
+    const text = t(en, 'wa.text', {
+      name: lead.value.name,
+      garment: t(en, 'garment.tshirt'),
+      quantity: lead.value.quantity,
+      neededBy: lead.value.neededBy,
+      design: t(en, 'design.ready'),
+      message: lead.value.message,
+    });
+    expect(text).toContain('Garment type: T-shirts');
+    expect(text).toContain('Approximate quantity: 50');
+    expect(whatsappUrl('+20 100-123-4567', text, true)).toBe(
+      `https://wa.me/201001234567?text=${encodeURIComponent(text)}`,
+    );
+    expect(whatsappUrl('+20 100-123-4567', text, false)).toBeNull();
+    expect(whatsappUrl('123', text, true)).toBeNull();
+  });
+
+  it('builds a mailto fallback only with consent and a valid address', () => {
+    const mail = mailtoUrl('owner@example.com', 'Quote request', 'Hello', true);
+    expect(mail?.startsWith('mailto:owner@example.com?subject=')).toBe(true);
+    expect(mailtoUrl('owner@example.com', 's', 'b', false)).toBeNull();
+    expect(mailtoUrl('not-an-email', 's', 'b', true)).toBeNull();
+  });
+});
+
+describe('garment-printing offer (both languages)', () => {
+  const enHome = readSiteFile('apps/web/index.html');
+  const arHome = readSiteFile('apps/web/ar/index.html');
+
+  it('targets garment printing for Cairo businesses, teams, and events', () => {
+    expect(enHome).toContain('for businesses, teams, and events in Cairo');
+    expect(arHome).toContain('للشركات والفرق والفعاليات في القاهرة');
+  });
+
+  it('lists every confirmed print technique in both languages', () => {
+    for (const technique of [
+      'Screen printing',
+      'Foam',
+      'Rubber',
+      'Water-based',
+      'Plastisol',
+      'Vinyl',
+      'DTF',
+    ]) {
+      expect(enHome, technique).toContain(technique);
+    }
+    for (const technique of ['سلك سكرين', 'فوم', 'رابر', 'مائي', 'بلاستيزول', 'فينيل', 'DTF']) {
+      expect(arHome, technique).toContain(technique);
+    }
+  });
+
+  it('keeps the same sections and form fields in English and Arabic', () => {
+    const ids = [
+      'id="services"',
+      'id="work"',
+      'id="process"',
+      'id="about"',
+      'id="quote"',
+      'id="faq"',
+      'id="lead-form"',
+      'id="lead-name"',
+      'id="lead-contact"',
+      'id="lead-garment"',
+      'id="lead-quantity"',
+      'id="lead-needed"',
+      'id="lead-design"',
+      'id="lead-message"',
+      'id="quote-dialog"',
+      'id="consent"',
+      'id="btn-whatsapp"',
+      'id="btn-email"',
+    ];
+    for (const id of ids) {
+      expect(enHome, id).toContain(id);
+      expect(arHome, id).toContain(id);
+    }
+  });
+
+  it('publishes no website-design pricing or calculator remnants', () => {
+    for (const [name, content] of [
+      ['en', enHome],
+      ['ar', arHome],
+    ] as const) {
+      expect(content, name).not.toContain('calc-service');
+      expect(content, name).not.toContain('حاسبة');
+      expect(content, name).not.toContain('$150');
+      expect(content, name).not.toContain('$300');
+      expect(content, name).not.toContain('$600');
+    }
+    expect(enHome).not.toContain('price calculator');
+    expect(enHome).not.toContain('Landing page');
+  });
+
+  it('shows the seven supplied portfolio sample images in both languages, with no slots left', () => {
+    for (const [name, content] of [
+      ['en', enHome],
+      ['ar', arHome],
+    ] as const) {
+      expect(content.match(/\/work\//g), name).toHaveLength(WORK_FILES.length);
+      expect(content, name).not.toContain('slot-badge');
+      expect(content, name).not.toContain('slot-art');
+      for (const file of WORK_FILES) {
+        expect(content, `${name}: ${file}`).toContain(`/work/${file}`);
+      }
+    }
+    expect(enHome).toContain('from our work');
+    expect(arHome).toContain('من أعمالنا');
+  });
+
+  it('ships every referenced portfolio image under apps/web/public/work', () => {
+    for (const file of WORK_FILES) {
+      const url = new URL(`../../apps/web/public/work/${file}`, import.meta.url);
+      expect(existsSync(url), file).toBe(true);
+      expect(readFileSync(url).length, file).toBeGreaterThan(10_000);
+    }
+  });
+});
 
 describe('canonical / sitemap / robots consistency', () => {
   it('uses only the launched origin (plus the wa.me contact link) and no placeholder', () => {
@@ -236,8 +252,10 @@ describe('canonical / sitemap / robots consistency', () => {
     }
     expect(en).toContain('Celia Print');
     expect(en).toContain('Cairo, Egypt');
+    expect(en).toContain('garment printing');
     expect(ar).toContain('سيليا برنت');
     expect(ar).toContain('القاهرة، مصر');
+    expect(ar).toContain('طباعة الملابس');
   });
 });
 

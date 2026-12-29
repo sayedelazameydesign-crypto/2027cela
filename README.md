@@ -62,8 +62,13 @@ GitHub steps (branch protection, secrets).
 
 ## Website (`apps/web`)
 
-Bilingual static site (English `/`, Arabic `/ar/`) with a price calculator, a minimal quote form,
-a print/PDF and CSV quote export, and manual WhatsApp/email sending after consent.
+Bilingual static site (English `/`, Arabic `/ar/`) for Celia Print — garment printing and graphic
+design in Cairo: services, confirmed print techniques (screen printing, foam, rubber, water-based,
+plastisol, vinyl, DTF), a work portfolio, how we work, about, a short quote-request form, and FAQ.
+The form builds a request summary (garment, approximate quantity, needed-by date, design status)
+that the visitor previews and sends manually via WhatsApp/email after consent; nothing is stored
+or auto-sent, and design files are attached by the visitor inside WhatsApp/email. No prices,
+minimum quantities, or timelines are published — they are confirmed per order in writing.
 
 ```bash
 pnpm web:dev       # dev server on 0.0.0.0:5173
@@ -71,12 +76,13 @@ pnpm build         # type-check + build the site into apps/web/dist
 pnpm web:preview   # serve the built site on 0.0.0.0:4173
 ```
 
-Prices are confirmed in `apps/web/src/config/pricing.json` (USD amounts plus `fxRateEgpPerUsd`,
-reviewed 2026-12-29). The site origin is the free Cloudflare Pages subdomain `https://2027cela.pages.dev`
+The site origin is the free Cloudflare Pages subdomain `https://2027cela.pages.dev`
 across the canonical, Open Graph, `sitemap.xml`, and `robots.txt` URLs — the owner chose not to buy a
 paid domain for now, so there is no registrar/DNS step; a paid custom domain can be attached to the same
 Pages project later (only the origin strings in code would change). Public contact values come from
 `VITE_WHATSAPP_NUMBER` / `VITE_CONTACT_EMAIL` (see `.env.example`) and are embedded in the bundle, so
 never put secrets there. Hosting is decided: Cloudflare Pages (free subdomain); the repo already carries
-the Pages `_headers`/`_redirects` config. Creating the Pages project named `2027cela` in the Cloudflare
-dashboard is the owner's manual step — see the linking guide in [docs/web-launch.md](docs/web-launch.md).
+the Pages `_headers`/`_redirects` config, and the manual `deploy.yml` workflow ensures the project and
+deploys `apps/web/dist`. The portfolio shows seven sample images supplied by the owner
+(under `apps/web/public/work/`, described without invented techniques or client names) — see
+[docs/web-launch.md](docs/web-launch.md).
