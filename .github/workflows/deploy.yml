@@ -1,0 +1,64 @@
+name: Deploy
+
+# Deploys the web app to Cloudflare Pages.
+# Separate from CI on purpose (see docs/ci-and-github-setup.md): CI never
+# deploys and has `contents: read` only. This workflow is manual and uses the
+# protected `production` environment, which holds the Cloudflare secrets.
+#
+# Run it from the Actions tab (Workflow dispatch) or via:
+#   gh workflow run deploy.yml --ref <branch>
+#
+# Required secrets in the `production` environment:
+#   CLOUDFLARE_API_TOKEN   - token with Pages:Edit (and Account:Read) scopes
+#   CLOUDFLARE_ACCOUNT_ID  - the target Cloudflare account id
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_name:
+        description: Cloudflare Pages project name
+        required: false
+        default: "2027cela"
+      branch:
+        description: Production branch passed to `wrangler pages deploy`
+        required: false
+        default: "main"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy to cloudflare pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        # Version is read from the "packageManager" field in package.json.
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Build production bundle
+        run: pnpm build:prod
+
+      - name: Deploy to Cloudflare Pages
+        run: >-
+          pnpm wrangler pages deploy apps/web/dist
+          --project-name="${{ inputs.project_name }}"
+          --branch="${{ inputs.branch }}"
