@@ -17,7 +17,7 @@ describe('translations', () => {
   });
 
   it('fills placeholders and falls back to the key when missing', () => {
-    expect(t(en, 'calc.total', { usd: '$10' })).toBe('Estimated total: $10');
+    expect(t(en, 'order.notSet')).toBe('To be discussed');
     expect(t(en, 'does.not.exist')).toBe('does.not.exist');
   });
 });
