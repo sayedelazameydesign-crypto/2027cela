@@ -1,14 +1,14 @@
 {
-  "status": "unconfirmed",
-  "fxRateEgpPerUsd": null,
+  "status": "confirmed",
+  "fxRateEgpPerUsd": 53.88,
   "maxPages": 20,
   "includedPages": 1,
   "services": {
-    "landing": { "basePriceUsd": null },
-    "business": { "basePriceUsd": null },
-    "store": { "basePriceUsd": null }
+    "landing": { "basePriceUsd": 150 },
+    "business": { "basePriceUsd": 300 },
+    "store": { "basePriceUsd": 600 }
   },
-  "extraPagePriceUsd": null,
-  "extraLanguagePriceUsd": null,
-  "rushMultiplier": null
+  "extraPagePriceUsd": 25,
+  "extraLanguagePriceUsd": 40,
+  "rushMultiplier": 1.5
 }

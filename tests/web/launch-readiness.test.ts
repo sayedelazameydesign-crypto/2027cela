@@ -12,16 +12,17 @@ import { validateLead } from '../../apps/web/src/lib/lead';
 import pricingJson from '../../apps/web/src/config/pricing.json';
 
 /**
- * Phase-2 launch dry run. A fully filled "confirmed" fixture is derived from
- * the real pricing.json shape in memory, so the shipped config stays
- * untouched (still an "unconfirmed" placeholder) while the whole
- * quote -> CSV -> WhatsApp chain is exercised end to end. The canonical /
- * sitemap / robots checks simulate replacing YOUR-DOMAIN with a real origin
- * and assert every URL stays consistent. Nothing here writes to disk.
+ * Launch verification. The shipped pricing.json is now "confirmed" with real
+ * amounts, and the fixture below mirrors it while the whole quote -> CSV ->
+ * WhatsApp chain is exercised end to end. The canonical / sitemap / robots
+ * checks assert the launched origin directly (no placeholders remain), and
+ * the privacy checks assert identical operator details in both languages.
+ * Nothing here writes to disk.
  */
 
+// Launch amounts mirror the shipped pricing.json (FX reviewed 2026-12-29).
 const SAMPLE_AMOUNTS = {
-  fxRateEgpPerUsd: 48.5,
+  fxRateEgpPerUsd: 53.88,
   services: {
     landing: { basePriceUsd: 150 },
     business: { basePriceUsd: 300 },
@@ -61,6 +62,19 @@ describe('confirmed fixture (derived from the real pricing.json shape)', () => {
       false,
     );
     expect(pricingSchema.safeParse({ ...confirmedRaw, fxRateEgpPerUsd: null }).success).toBe(false);
+  });
+
+  it('ships a complete confirmed pricing.json with no null amounts', () => {
+    const shipped = pricingSchema.parse(pricingJson);
+    expect(shipped.status).toBe('confirmed');
+    expect(shipped.fxRateEgpPerUsd).toBe(53.88);
+    const quote = computeQuote(shipped, {
+      service: 'business',
+      pages: 1,
+      languages: 1,
+      rush: false,
+    });
+    expect(quote.status).toBe('ok');
   });
 
   it('keeps the calculator pending while status is unconfirmed, even with amounts present', () => {
@@ -148,57 +162,51 @@ const PAGES: { file: string; path: string }[] = [
   { file: 'apps/web/ar/privacy.html', path: '/ar/privacy.html' },
 ];
 
-const PLACEHOLDER_ORIGIN = 'https://YOUR-DOMAIN';
-const REAL_ORIGIN = 'https://example.com';
+const LAUNCH_ORIGIN = 'https://2027cela.com';
+const OPERATOR_EMAIL = 'sayedelazameydesign@gmail.com';
+const OPERATOR_WHATSAPP_DIGITS = '201112345678';
 
 function readSiteFile(file: string): string {
   return readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
 }
 
-function placeholderUrls(content: string): string[] {
-  return content.match(/https:\/\/YOUR-DOMAIN[^\s"'<>]*/g) ?? [];
+function siteUrls(content: string): string[] {
+  const withoutNamespaces = content
+    .replaceAll('https://schema.org', '')
+    .replaceAll('http://www.sitemaps.org/schemas/sitemap/0.9', '')
+    .replaceAll('http://www.w3.org/1999/xhtml', '');
+  return withoutNamespaces.match(/https?:\/\/[^\s"'<>]+/g) ?? [];
 }
 
 describe('canonical / sitemap / robots consistency', () => {
-  it('uses only the YOUR-DOMAIN placeholder origin for site URLs today', () => {
+  it('uses only the launched origin (plus the wa.me contact link) and no placeholder', () => {
     for (const file of SITE_FILES) {
       const content = readSiteFile(file);
-      expect(placeholderUrls(content).length, file).toBeGreaterThan(0);
-      const withoutNamespaces = content
-        .replaceAll('https://schema.org', '')
-        .replaceAll('http://www.sitemaps.org/schemas/sitemap/0.9', '')
-        .replaceAll('http://www.w3.org/1999/xhtml', '');
-      const otherUrls = withoutNamespaces.match(/https?:\/\/[^\s"'<>]+/g) ?? [];
-      for (const url of otherUrls) {
-        expect(url, `${file}: ${url}`).toContain('YOUR-DOMAIN');
+      expect(content, file).not.toContain('YOUR-DOMAIN');
+      for (const url of siteUrls(content)) {
+        if (url.startsWith('https://wa.me/')) {
+          expect(url, `${file}: ${url}`).toContain(`/${OPERATOR_WHATSAPP_DIGITS}`);
+          continue;
+        }
+        expect(new URL(url).origin, `${file}: ${url}`).toBe(LAUNCH_ORIGIN);
       }
     }
   });
 
-  it('stays on one origin after simulated replacement, with canonicals matching sitemap locs', () => {
-    const replaced = new Map<string, string>();
-    for (const file of SITE_FILES) {
-      const original = readSiteFile(file);
-      const content = original.split(PLACEHOLDER_ORIGIN).join(REAL_ORIGIN);
-      expect(content, file).not.toContain('YOUR-DOMAIN');
-      replaced.set(file, content);
-      for (const url of placeholderUrls(original)) {
-        const simulated = url.split(PLACEHOLDER_ORIGIN).join(REAL_ORIGIN);
-        expect(new URL(simulated).origin).toBe(REAL_ORIGIN);
-      }
-    }
+  it('keeps canonicals matching sitemap locs, with hreflang and robots on the same origin', () => {
+    const contents = new Map<string, string>(SITE_FILES.map((f) => [f, readSiteFile(f)]));
 
     const canonicals = PAGES.map(({ file, path }) => {
-      const match = (replaced.get(file) ?? '').match(/rel="canonical" href="([^"]+)"/);
+      const match = (contents.get(file) ?? '').match(/rel="canonical" href="([^"]+)"/);
       expect(match, file).not.toBeNull();
       return { path, href: match?.[1] ?? '' };
     });
     for (const { path, href } of canonicals) {
-      expect(href).toBe(`${REAL_ORIGIN}${path}`);
+      expect(href).toBe(`${LAUNCH_ORIGIN}${path}`);
     }
 
     const canonicalSet = new Set(canonicals.map((c) => c.href));
-    const sitemap = replaced.get('apps/web/public/sitemap.xml') ?? '';
+    const sitemap = contents.get('apps/web/public/sitemap.xml') ?? '';
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1] ?? '');
     expect([...locs].sort()).toEqual([...canonicalSet].sort());
 
@@ -210,7 +218,23 @@ describe('canonical / sitemap / robots consistency', () => {
       expect(canonicalSet.has(href)).toBe(true);
     }
 
-    const robots = replaced.get('apps/web/public/robots.txt') ?? '';
-    expect(robots.match(/Sitemap:\s*(\S+)/)?.[1]).toBe(`${REAL_ORIGIN}/sitemap.xml`);
+    const robots = contents.get('apps/web/public/robots.txt') ?? '';
+    expect(robots.match(/Sitemap:\s*(\S+)/)?.[1]).toBe(`${LAUNCH_ORIGIN}/sitemap.xml`);
+  });
+
+  it('lists the same operator contact in both privacy pages, with no bracketed placeholder', () => {
+    const en = readSiteFile('apps/web/privacy.html');
+    const ar = readSiteFile('apps/web/ar/privacy.html');
+    for (const [name, content] of [
+      ['en', en],
+      ['ar', ar],
+    ] as const) {
+      expect(content, name).not.toMatch(/\[[^\]]+\]/);
+      expect(content, name).toContain('2027cela');
+      expect(content, name).toContain(OPERATOR_EMAIL);
+      expect(content, name).toContain(`https://wa.me/${OPERATOR_WHATSAPP_DIGITS}`);
+    }
+    expect(en).toContain('Cairo, Egypt');
+    expect(ar).toContain('القاهرة، مصر');
   });
 });
