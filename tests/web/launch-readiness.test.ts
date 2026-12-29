@@ -253,9 +253,13 @@ describe('canonical / sitemap / robots consistency', () => {
     expect(en).toContain('Celia Print');
     expect(en).toContain('Cairo, Egypt');
     expect(en).toContain('garment printing');
+    expect(en).toContain('the garment type');
+    expect(en).toContain('no files are received');
     expect(ar).toContain('سيليا برنت');
     expect(ar).toContain('القاهرة، مصر');
     expect(ar).toContain('طباعة الملابس');
+    expect(ar).toContain('نوع القطعة');
+    expect(ar).toContain('لا تُستقبل أي ملفات');
   });
 });
 
