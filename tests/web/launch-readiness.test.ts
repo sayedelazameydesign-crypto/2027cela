@@ -240,3 +240,36 @@ describe('canonical / sitemap / robots consistency', () => {
     expect(ar).toContain('القاهرة، مصر');
   });
 });
+
+describe('Cloudflare Pages static config (public/_headers and _redirects)', () => {
+  it('ships baseline security headers with no unsafe-inline/eval and immutable hashed assets', () => {
+    const headers = readSiteFile('apps/web/public/_headers');
+    expect(headers).toContain('X-Content-Type-Options: nosniff');
+    expect(headers).toContain('Referrer-Policy: strict-origin-when-cross-origin');
+    expect(headers).toContain('X-Frame-Options: DENY');
+    expect(headers).toContain('Strict-Transport-Security:');
+    expect(headers).toContain("Content-Security-Policy: default-src 'self'");
+    expect(headers).not.toContain('unsafe-inline');
+    expect(headers).not.toContain('unsafe-eval');
+    expect(headers).toContain('/assets/*');
+    expect(headers).toContain('max-age=31536000, immutable');
+  });
+
+  it('redirects only non-canonical aliases to the canonical paths, with no SPA fallback', () => {
+    const redirects = readSiteFile('apps/web/public/_redirects');
+    const lines = redirects
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l !== '');
+    expect(lines).toEqual([
+      '/ar /ar/ 301',
+      '/index.html / 301',
+      '/ar/index.html /ar/ 301',
+      '/privacy /privacy.html 301',
+      '/ar/privacy /ar/privacy.html 301',
+    ]);
+    // Unknown paths must stay real 404s on this bilingual multi-page site.
+    expect(redirects).not.toContain('/*');
+    expect(redirects).not.toContain('200');
+  });
+});
