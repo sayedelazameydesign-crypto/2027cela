@@ -75,5 +75,7 @@ Prices are confirmed in `apps/web/src/config/pricing.json` (USD amounts plus `fx
 reviewed 2026-12-29). The site origin is `https://2027cela.com` across the canonical, Open Graph,
 `sitemap.xml`, and `robots.txt` URLs; point DNS to the host before announcing. Public contact values
 come from `VITE_WHATSAPP_NUMBER` / `VITE_CONTACT_EMAIL` (see `.env.example`) and are embedded in the
-bundle, so never put secrets there. Hosting is not chosen yet. See
-[docs/web-launch.md](docs/web-launch.md) for free-tier limits and the launch checklist.
+bundle, so never put secrets there. Hosting is decided: Cloudflare Pages with the domain
+registered at Cloudflare Registrar; the repo already carries the Pages `_headers`/`_redirects`
+config. Registering the domain and linking the Pages project in the Cloudflare dashboard are the
+owner's manual steps — see the linking guide in [docs/web-launch.md](docs/web-launch.md).
