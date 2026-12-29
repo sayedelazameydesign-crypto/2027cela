@@ -51,6 +51,45 @@ function readSiteFile(file: string): string {
   return readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
 }
 
+interface OrganizationLd {
+  '@id': string;
+  name: string;
+  alternateName: string;
+  url: string;
+  description: string;
+  email: string;
+  telephone: string;
+  logo: { '@type': string; url: string; width: number; height: number };
+  image: string;
+}
+
+/** PNG width/height live in the IHDR chunk, always first after the 8-byte signature. */
+function pngSize(buf: Buffer): { width: number; height: number } {
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+/** Walk the JPEG segments until the frame header (SOFn) that carries the dimensions. */
+function jpegSize(buf: Buffer): { width: number; height: number } {
+  let i = 2;
+  while (i + 9 < buf.length) {
+    if (buf[i] !== 0xff) {
+      i += 1;
+      continue;
+    }
+    const marker = buf[i + 1] ?? 0;
+    if (marker === 0xd8 || marker === 0xd9 || (marker >= 0xd0 && marker <= 0xd7)) {
+      i += 2;
+      continue;
+    }
+    const isFrame = marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker);
+    if (isFrame) {
+      return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+    }
+    i += 2 + buf.readUInt16BE(i + 2);
+  }
+  throw new Error('no JPEG frame header found');
+}
+
 function siteUrls(content: string): string[] {
   const withoutNamespaces = content
     .replaceAll('https://schema.org', '')
@@ -289,6 +328,99 @@ describe('canonical / sitemap / robots consistency', () => {
     expect(ar).toContain('طباعة الملابس');
     expect(ar).toContain('نوع القطعة');
     expect(ar).toContain('لا تُستقبل أي ملفات');
+  });
+});
+
+describe('site icons and social preview', () => {
+  const ALL_PAGES = [
+    'apps/web/index.html',
+    'apps/web/ar/index.html',
+    'apps/web/privacy.html',
+    'apps/web/ar/privacy.html',
+  ] as const;
+
+  it('declares the same favicon set and theme colour on every page', () => {
+    for (const file of ALL_PAGES) {
+      const content = readSiteFile(file);
+      expect(content, file).toContain('href="/favicon.ico"');
+      expect(content, file).toContain('href="/favicon.svg"');
+      expect(content, file).toContain('href="/apple-touch-icon.png"');
+      expect(content, file).toContain('<meta name="theme-color" content="#0e2a3f" />');
+    }
+  });
+
+  it('ships real icon files (no 404 for /favicon.ico)', () => {
+    const pub = (name: string) => new URL(`../../apps/web/public/${name}`, import.meta.url);
+
+    const svg = readFileSync(pub('favicon.svg'), 'utf8');
+    expect(svg.startsWith('<svg')).toBe(true);
+    expect(svg).toContain('stroke-linecap="round"');
+
+    const ico = readFileSync(pub('favicon.ico'));
+    // ICO header: reserved 0, type 1 (icon), then the image count.
+    expect([...ico.subarray(0, 4)]).toEqual([0, 0, 1, 0]);
+    expect(ico.readUInt16LE(4)).toBeGreaterThanOrEqual(2);
+
+    expect(pngSize(readFileSync(pub('apple-touch-icon.png')))).toEqual({
+      width: 180,
+      height: 180,
+    });
+    expect(pngSize(readFileSync(pub('icon-512.png')))).toEqual({ width: 512, height: 512 });
+  });
+
+  it('points og:image and twitter:image at one 1200x630 card that exists', () => {
+    for (const file of ['apps/web/index.html', 'apps/web/ar/index.html']) {
+      const content = readSiteFile(file);
+      const og = content.match(/property="og:image" content="([^"]+)"/)?.[1];
+      const twitter = content.match(/name="twitter:image" content="([^"]+)"/)?.[1];
+      expect(og, file).toBe(`${LAUNCH_ORIGIN}/og-image.jpg`);
+      expect(twitter, file).toBe(og);
+      expect(content, file).toContain('property="og:image:width" content="1200"');
+      expect(content, file).toContain('property="og:image:height" content="630"');
+      expect(content, file).toContain('name="twitter:card" content="summary_large_image"');
+    }
+
+    const card = readFileSync(new URL('../../apps/web/public/og-image.jpg', import.meta.url));
+    expect(jpegSize(card)).toEqual({ width: 1200, height: 630 });
+    expect(card.length).toBeGreaterThan(20_000);
+    expect(card.length).toBeLessThan(300_000); // keep social previews fast to fetch
+  });
+});
+
+describe('Organization structured data', () => {
+  const organization = (file: string): OrganizationLd => {
+    const block = readSiteFile(file).match(
+      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
+    );
+    expect(block, file).not.toBeNull();
+    return JSON.parse(block?.[1] ?? '{}') as OrganizationLd;
+  };
+
+  it('describes one organisation with the same @id and root url in both languages', () => {
+    const en = organization('apps/web/index.html');
+    const ar = organization('apps/web/ar/index.html');
+
+    expect(en['@id']).toBe(`${LAUNCH_ORIGIN}/#organization`);
+    expect(ar['@id']).toBe(en['@id']);
+    expect(en.url).toBe(`${LAUNCH_ORIGIN}/`);
+    expect(ar.url).toBe(en.url);
+    expect(en.name).toBe('Celia Print');
+    expect(en.alternateName).toBe('سيليا برنت');
+    expect(ar.alternateName).toBe('سيليا برنت');
+    expect(en.telephone).toBe(`+${OPERATOR_WHATSAPP_DIGITS}`);
+    expect(en.email).toBe(OPERATOR_EMAIL);
+  });
+
+  it('links a logo and image that really exist on the launched origin', () => {
+    const en = organization('apps/web/index.html');
+
+    expect(en.logo.url).toBe(`${LAUNCH_ORIGIN}/icon-512.png`);
+    expect(en.logo.width).toBe(512);
+    expect(en.logo.height).toBe(512);
+    expect(en.image).toBe(`${LAUNCH_ORIGIN}/og-image.jpg`);
+
+    const logo = readFileSync(new URL('../../apps/web/public/icon-512.png', import.meta.url));
+    expect(pngSize(logo)).toEqual({ width: 512, height: 512 });
   });
 });
 
