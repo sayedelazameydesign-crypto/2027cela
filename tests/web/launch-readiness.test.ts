@@ -287,11 +287,22 @@ describe('Cloudflare Pages static config (public/_headers and _redirects)', () =
       '/ar /ar/ 301',
       '/index.html / 301',
       '/ar/index.html /ar/ 301',
-      '/privacy /privacy.html 301',
-      '/ar/privacy /ar/privacy.html 301',
+      // Catch-all last: serve the custom 404 page with a real 404 status.
+      // There must never be a 200 SPA fallback on this multi-page site.
+      // No /privacy -> /privacy.html rule: Pages 308-redirects .html URLs to
+      // their clean URL (/privacy), so such a rule would loop forever.
+      '/* /404.html 404',
     ]);
-    // Unknown paths must stay real 404s on this bilingual multi-page site.
-    expect(redirects).not.toContain('/*');
-    expect(redirects).not.toContain('200');
+    expect(redirects).not.toContain(' 200');
+  });
+
+  it('ships a bilingual custom 404 page linking home in both languages', () => {
+    const url = new URL('../../apps/web/public/404.html', import.meta.url);
+    expect(existsSync(url)).toBe(true);
+    const page = readFileSync(url, 'utf8');
+    expect(page).toContain('404');
+    expect(page).toContain('href="/"');
+    expect(page).toContain('href="/ar/"');
+    expect(page).toContain('noindex');
   });
 });

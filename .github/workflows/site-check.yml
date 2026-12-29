@@ -31,6 +31,16 @@ jobs:
             result=$(curl -s -o /dev/null -w "%{http_code} redirect=%{redirect_url}" --max-time 20 "$u")
             echo "::error::PROBE $result  $u"
           done
+          for u in \
+            https://2027cela.pages.dev/privacy.html \
+            https://2027cela.pages.dev/privacy \
+            https://2027cela.pages.dev/ar/privacy.html \
+            https://2027cela.pages.dev/ar/privacy \
+            https://2027cela.pages.dev/index.html \
+            https://2027cela.pages.dev/does-not-exist-check; do
+            result=$(curl -sL -o /dev/null -w "%{http_code} redirects=%{num_redirects} final=%{url_effective}" --max-time 20 "$u")
+            echo "::error::PROBEFOLLOW $result  $u"
+          done
           echo "::error::PROBE privacy-headers-begin"
           curl -sI --max-time 20 https://2027cela.pages.dev/privacy.html | head -n 12 | while IFS= read -r line; do
             echo "::error::PRIVACY-HEADER $line"
