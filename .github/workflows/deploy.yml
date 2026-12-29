@@ -57,8 +57,22 @@ jobs:
       - name: Build production bundle
         run: pnpm build:prod
 
+      - name: Ensure Cloudflare Pages project exists
+        env:
+          PROJECT_NAME: ${{ inputs.project_name }}
+          PRODUCTION_BRANCH: ${{ inputs.branch }}
+        run: |
+          projects="$(pnpm wrangler pages project list --json)"
+          if ! jq -e --arg name "$PROJECT_NAME" 'any(.[]; .["Project Name"] == $name)' <<<"$projects" >/dev/null; then
+            pnpm wrangler pages project create "$PROJECT_NAME" \
+              --production-branch="$PRODUCTION_BRANCH"
+          fi
+
       - name: Deploy to Cloudflare Pages
+        env:
+          PROJECT_NAME: ${{ inputs.project_name }}
+          PRODUCTION_BRANCH: ${{ inputs.branch }}
         run: >-
           pnpm wrangler pages deploy apps/web/dist
-          --project-name="${{ inputs.project_name }}"
-          --branch="${{ inputs.branch }}"
+          --project-name="$PROJECT_NAME"
+          --branch="$PRODUCTION_BRANCH"
