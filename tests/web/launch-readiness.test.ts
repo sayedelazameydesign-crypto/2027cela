@@ -191,6 +191,12 @@ describe('garment-printing offer (both languages)', () => {
     expect(arHome).toContain('من أعمالنا');
   });
 
+  it('states that the cartoon artwork was redrawn and re-designed by the owner', () => {
+    expect(enHome).toContain('redrawn and');
+    expect(enHome).toContain('re-designed by us');
+    expect(arHome).toContain('أُعيد رسمها وتصميمها من جديد');
+  });
+
   it('ships the conversion extras: hero visual, sticky header CTA, WhatsApp float, and mobile bar', () => {
     for (const [name, content] of [
       ['en', enHome],
