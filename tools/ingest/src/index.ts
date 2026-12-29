@@ -16,7 +16,7 @@ export function datasetIdFor(items: RawItem[]): string {
 export type IngestInput = z.infer<typeof ingestInputSchema>;
 export type IngestOutput = z.infer<typeof ingestOutputSchema>;
 
-export async function runIngest(input: IngestInput, ctx: ToolContext): Promise<IngestOutput> {
+export async function runIngest(input: IngestInput, _ctx: ToolContext): Promise<IngestOutput> {
   let items;
   if (input.source === 'file') {
     if (!input.file) throw new Error('ingest: file.path is required when source="file"');
