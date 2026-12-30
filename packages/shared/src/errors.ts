@@ -7,7 +7,8 @@
  * these classes instead of a bare `Error`. Errors are never hidden.
  */
 
-export type ErrorStage = 'input' | 'output' | 'execution' | 'resolution' | 'missing-tool';
+export type ErrorStage =
+  'input' | 'output' | 'execution' | 'resolution' | 'missing-tool' | 'version';
 
 export interface ValidationIssue {
   /** JSON-path-like location of the problem inside the validated value. */
@@ -75,5 +76,27 @@ export class ToolExecutionError extends WorkflowError {
     super(`Tool "${toolId}" failed at step "${stepId}": ${msg}`, { toolId, stepId, cause });
     this.toolId = toolId;
     this.stepId = stepId;
+  }
+}
+
+/**
+ * Raised when a workflow definition is structurally invalid (duplicate step
+ * ids, references to unknown/later steps, malformed field paths, ...).
+ * Detected by static validation before any step executes, so a broken
+ * definition fails fast and never half-runs. This is a programmer error,
+ * not a runtime step failure, so it is thrown rather than reported as a
+ * step result.
+ */
+export class WorkflowDefinitionError extends WorkflowError {
+  public readonly workflowId: string;
+  public readonly problems: string[];
+
+  constructor(workflowId: string, problems: string[]) {
+    super(`Invalid workflow definition "${workflowId}": ${problems.join('; ')}`, {
+      workflowId,
+      problems,
+    });
+    this.workflowId = workflowId;
+    this.problems = problems;
   }
 }

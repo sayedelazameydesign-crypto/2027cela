@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://2027cela.pages.dev/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2027cela.pages.dev/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://2027cela.pages.dev/ar/" />
+    <loc>__SITE_ORIGIN__/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/" />
   </url>
   <url>
-    <loc>https://2027cela.pages.dev/ar/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2027cela.pages.dev/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://2027cela.pages.dev/ar/" />
+    <loc>__SITE_ORIGIN__/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/" />
   </url>
   <url>
-    <loc>https://2027cela.pages.dev/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2027cela.pages.dev/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://2027cela.pages.dev/ar/privacy.html" />
+    <loc>__SITE_ORIGIN__/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/privacy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/privacy" />
   </url>
   <url>
-    <loc>https://2027cela.pages.dev/ar/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://2027cela.pages.dev/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://2027cela.pages.dev/ar/privacy.html" />
+    <loc>__SITE_ORIGIN__/ar/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/privacy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/privacy" />
   </url>
 </urlset>

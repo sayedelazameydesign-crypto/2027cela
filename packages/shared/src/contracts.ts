@@ -9,6 +9,12 @@ export interface ToolContext {
   readonly runId: string;
   readonly stepId: string;
   readonly logger: Logger;
+  /**
+   * Aborted when the step's timeout fires. Tools doing cancellable work
+   * (I/O, timers, subprocesses) should honor it; tools that ignore it are
+   * still cut off at the orchestrator boundary when the timeout elapses.
+   */
+  readonly signal: AbortSignal;
 }
 
 /**

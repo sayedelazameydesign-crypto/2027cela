@@ -13,10 +13,10 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="canonical" href="https://2027cela.pages.dev/" />
-    <link rel="alternate" hreflang="en" href="https://2027cela.pages.dev/" />
-    <link rel="alternate" hreflang="ar" href="https://2027cela.pages.dev/ar/" />
-    <link rel="alternate" hreflang="x-default" href="https://2027cela.pages.dev/" />
+    <link rel="canonical" href="__SITE_ORIGIN__/" />
+    <link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/" />
+    <link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/" />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
@@ -26,10 +26,10 @@
       property="og:description"
       content="Design and printing for T-shirts, hoodies, workwear, and team or event clothing in Cairo. Request a quote."
     />
-    <meta property="og:url" content="https://2027cela.pages.dev/" />
+    <meta property="og:url" content="__SITE_ORIGIN__/" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ar_EG" />
-    <meta property="og:image" content="https://2027cela.pages.dev/og-image.jpg" />
+    <meta property="og:image" content="__SITE_ORIGIN__/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -46,44 +46,12 @@
       name="twitter:description"
       content="Design and printing for T-shirts, hoodies, workwear, and team or event clothing in Cairo. Request a quote."
     />
-    <meta name="twitter:image" content="https://2027cela.pages.dev/og-image.jpg" />
+    <meta name="twitter:image" content="__SITE_ORIGIN__/og-image.jpg" />
     <meta
       name="twitter:image:alt"
       content="Celia Print — garment printing and graphic design in Cairo"
     />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://2027cela.pages.dev/#organization",
-        "name": "Celia Print",
-        "alternateName": "سيليا برنت",
-        "url": "https://2027cela.pages.dev/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://2027cela.pages.dev/icon-512.png",
-          "width": 512,
-          "height": 512
-        },
-        "image": "https://2027cela.pages.dev/og-image.jpg",
-        "description": "Garment printing and graphic design services in Cairo, Egypt.",
-        "email": "sayedelazameydesign@gmail.com",
-        "telephone": "+201126212452",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Cairo",
-          "addressCountry": "EG"
-        },
-        "areaServed": { "@type": "City", "name": "Cairo" },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "sales",
-          "telephone": "+201126212452",
-          "email": "sayedelazameydesign@gmail.com",
-          "availableLanguage": ["en", "ar"]
-        }
-      }
-    </script>
+    <!--ORG_JSONLD-->
     <script type="module" src="/src/main.ts"></script>
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
@@ -135,15 +103,31 @@
             </ul>
           </div>
           <div class="hero-visual">
-            <img
-              class="hero-main-img"
-              src="/work/work-amaretto-coffee-tee.jpg"
-              alt="Navy oversized T-shirt with Amaretto Affogato coffee artwork, front and back views"
-              width="713"
-              height="514"
-            />
+            <picture>
+              <source type="image/avif" srcset="/work/work-amaretto-coffee-tee.avif" />
+              <source type="image/webp" srcset="/work/work-amaretto-coffee-tee.webp" />
+              <img
+                class="hero-main-img"
+                src="/work/work-amaretto-coffee-tee.jpg"
+                alt="Navy oversized T-shirt with Amaretto Affogato coffee artwork, front and back views"
+                width="713"
+                height="514"
+                fetchpriority="high"
+              />
+            </picture>
             <figure class="hero-mini" aria-hidden="true">
-              <img src="/work/work-kids-cartoon-tee.jpg" alt="" width="1037" height="633" />
+              <picture>
+                <source type="image/avif" srcset="/work/work-kids-cartoon-tee.avif" />
+                <source type="image/webp" srcset="/work/work-kids-cartoon-tee.webp" />
+                <img
+                  src="/work/work-kids-cartoon-tee.jpg"
+                  alt=""
+                  width="1037"
+                  height="633"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </figure>
             <p class="hero-badge">
               <span class="dot" aria-hidden="true"></span> Design + printing, one place
@@ -185,13 +169,18 @@
         </div>
         <div class="cards">
           <article class="card service-card reveal">
-            <img
-              src="/work/work-cartoon-tee-design.jpg"
-              alt="T-shirt graphic design with a cartoon character, big lettering, and numbered design notes"
-              width="664"
-              height="562"
-              loading="lazy"
-            />
+            <picture>
+              <source type="image/avif" srcset="/work/work-cartoon-tee-design.avif" />
+              <source type="image/webp" srcset="/work/work-cartoon-tee-design.webp" />
+              <img
+                src="/work/work-cartoon-tee-design.jpg"
+                alt="T-shirt graphic design with a cartoon character, big lettering, and numbered design notes"
+                width="664"
+                height="562"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
             <div class="card-body">
               <h3>Graphic design for garments</h3>
               <p>
@@ -203,13 +192,18 @@
             </div>
           </article>
           <article class="card service-card reveal">
-            <img
-              src="/work/work-oversized-back-print.jpg"
-              alt="Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork"
-              width="867"
-              height="584"
-              loading="lazy"
-            />
+            <picture>
+              <source type="image/avif" srcset="/work/work-oversized-back-print.avif" />
+              <source type="image/webp" srcset="/work/work-oversized-back-print.webp" />
+              <img
+                src="/work/work-oversized-back-print.jpg"
+                alt="Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork"
+                width="867"
+                height="584"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
             <div class="card-body">
               <h3>Garment printing</h3>
               <p>
@@ -221,13 +215,18 @@
             </div>
           </article>
           <article class="card service-card reveal">
-            <img
-              src="/work/work-boys-shorts-set.jpg"
-              alt="Boys' two-piece T-shirt and shorts set designs with basketball graphics in several colorways"
-              width="1400"
-              height="952"
-              loading="lazy"
-            />
+            <picture>
+              <source type="image/avif" srcset="/work/work-boys-shorts-set.avif" />
+              <source type="image/webp" srcset="/work/work-boys-shorts-set.webp" />
+              <img
+                src="/work/work-boys-shorts-set.jpg"
+                alt="Boys' two-piece T-shirt and shorts set designs with basketball graphics in several colorways"
+                width="1400"
+                height="952"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
             <div class="card-body">
               <h3>Orders for businesses, teams, and events</h3>
               <p>
@@ -270,13 +269,18 @@
         <div class="cards work-grid">
           <article class="card work-card reveal">
             <figure class="work-media">
-              <img
-                src="/work/work-cartoon-tee-design.jpg"
-                alt="T-shirt graphic design with a cartoon character, big lettering, and numbered design notes"
-                width="664"
-                height="562"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/avif" srcset="/work/work-cartoon-tee-design.avif" />
+                <source type="image/webp" srcset="/work/work-cartoon-tee-design.webp" />
+                <img
+                  src="/work/work-cartoon-tee-design.jpg"
+                  alt="T-shirt graphic design with a cartoon character, big lettering, and numbered design notes"
+                  width="664"
+                  height="562"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </figure>
             <h3>Cartoon graphic T-shirt design</h3>
             <p>
@@ -285,78 +289,108 @@
           </article>
           <article class="card work-card reveal">
             <figure class="work-media">
-              <img
-                src="/work/work-kids-cartoon-tee.jpg"
-                alt="White kids' T-shirt with a colorful cartoon print, shown on a garment next to the flat artwork"
-                width="1037"
-                height="633"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/avif" srcset="/work/work-kids-cartoon-tee.avif" />
+                <source type="image/webp" srcset="/work/work-kids-cartoon-tee.webp" />
+                <img
+                  src="/work/work-kids-cartoon-tee.jpg"
+                  alt="White kids' T-shirt with a colorful cartoon print, shown on a garment next to the flat artwork"
+                  width="1037"
+                  height="633"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </figure>
             <h3>Kids' T-shirt with cartoon print</h3>
             <p>A colorful cartoon design presented on the garment and as flat artwork.</p>
           </article>
           <article class="card work-card reveal">
             <figure class="work-media">
-              <img
-                src="/work/work-oversized-back-print.jpg"
-                alt="Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork"
-                width="867"
-                height="584"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/avif" srcset="/work/work-oversized-back-print.avif" />
+                <source type="image/webp" srcset="/work/work-oversized-back-print.webp" />
+                <img
+                  src="/work/work-oversized-back-print.jpg"
+                  alt="Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork"
+                  width="867"
+                  height="584"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </figure>
             <h3>Oversized T-shirt back print</h3>
             <p>Large back artwork mixing illustration and lettering, shown worn and flat.</p>
           </article>
           <article class="card work-card reveal">
             <figure class="work-media">
-              <img
-                src="/work/work-stay-golden-tank.jpg"
-                alt="Green tank tops with Stay Golden lettering and stars, front and back views"
-                width="1400"
-                height="932"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/avif" srcset="/work/work-stay-golden-tank.avif" />
+                <source type="image/webp" srcset="/work/work-stay-golden-tank.webp" />
+                <img
+                  src="/work/work-stay-golden-tank.jpg"
+                  alt="Green tank tops with Stay Golden lettering and stars, front and back views"
+                  width="1400"
+                  height="932"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </figure>
             <h3>Tank-top artwork, front and back</h3>
             <p>Typography-led design with star motifs designed for both sides of the garment.</p>
           </article>
           <article class="card work-card reveal">
             <figure class="work-media">
-              <img
-                src="/work/work-kids-design-sheet.jpg"
-                alt="A design sheet with several kids' garment graphics in different colorways"
-                width="1105"
-                height="1400"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/avif" srcset="/work/work-kids-design-sheet.avif" />
+                <source type="image/webp" srcset="/work/work-kids-design-sheet.webp" />
+                <img
+                  src="/work/work-kids-design-sheet.jpg"
+                  alt="A design sheet with several kids' garment graphics in different colorways"
+                  width="1105"
+                  height="1400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </figure>
             <h3>Kids' apparel design sheet</h3>
             <p>A sheet of garment graphics prepared in several designs and colorways.</p>
           </article>
           <article class="card work-card reveal">
             <figure class="work-media">
-              <img
-                src="/work/work-boys-shorts-set.jpg"
-                alt="Boys' two-piece T-shirt and shorts set designs with basketball graphics in several colorways"
-                width="1400"
-                height="952"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/avif" srcset="/work/work-boys-shorts-set.avif" />
+                <source type="image/webp" srcset="/work/work-boys-shorts-set.webp" />
+                <img
+                  src="/work/work-boys-shorts-set.jpg"
+                  alt="Boys' two-piece T-shirt and shorts set designs with basketball graphics in several colorways"
+                  width="1400"
+                  height="952"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </figure>
             <h3>Boys' two-piece set designs</h3>
             <p>Matching T-shirt and shorts graphics prepared in multiple color options.</p>
           </article>
           <article class="card work-card reveal">
             <figure class="work-media">
-              <img
-                src="/work/work-amaretto-coffee-tee.jpg"
-                alt="Navy oversized T-shirt with Amaretto Affogato coffee artwork, front and back views"
-                width="713"
-                height="514"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/avif" srcset="/work/work-amaretto-coffee-tee.avif" />
+                <source type="image/webp" srcset="/work/work-amaretto-coffee-tee.webp" />
+                <img
+                  src="/work/work-amaretto-coffee-tee.jpg"
+                  alt="Navy oversized T-shirt with Amaretto Affogato coffee artwork, front and back views"
+                  width="713"
+                  height="514"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </figure>
             <h3>Oversized T-shirt design, front and back</h3>
             <p>Coffee-themed artwork designed for both sides of the garment.</p>
@@ -416,13 +450,18 @@
             </p>
           </div>
           <figure class="reveal">
-            <img
-              src="/work/work-stay-golden-tank.jpg"
-              alt="Green tank tops with Stay Golden lettering and stars, front and back views"
-              width="1400"
-              height="932"
-              loading="lazy"
-            />
+            <picture>
+              <source type="image/avif" srcset="/work/work-stay-golden-tank.avif" />
+              <source type="image/webp" srcset="/work/work-stay-golden-tank.webp" />
+              <img
+                src="/work/work-stay-golden-tank.jpg"
+                alt="Green tank tops with Stay Golden lettering and stars, front and back views"
+                width="1400"
+                height="932"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
             <figcaption>Garment artwork designed for both sides of the piece</figcaption>
           </figure>
         </div>
@@ -451,15 +490,25 @@
                 required
                 minlength="2"
                 maxlength="80"
+                aria-describedby="err-name"
               />
+              <span class="field-error" id="err-name" hidden></span>
             </label>
             <label
               >Email or phone (with country code)
-              <input id="lead-contact" name="contact" type="text" inputmode="email" required />
+              <input
+                id="lead-contact"
+                name="contact"
+                type="text"
+                dir="ltr"
+                required
+                aria-describedby="err-contact"
+              />
+              <span class="field-error" id="err-contact" hidden></span>
             </label>
             <label
               >Garment type
-              <select id="lead-garment" name="garment" required>
+              <select id="lead-garment" name="garment" required aria-describedby="err-garment">
                 <option value="" disabled selected>Choose…</option>
                 <option value="tshirt">T-shirts</option>
                 <option value="hoodie">Hoodies</option>
@@ -467,6 +516,7 @@
                 <option value="team">Team or event clothing</option>
                 <option value="other">Something else (mention it in the note)</option>
               </select>
+              <span class="field-error" id="err-garment" hidden></span>
             </label>
             <label
               >Approximate quantity
@@ -474,31 +524,40 @@
                 id="lead-quantity"
                 name="quantity"
                 type="text"
-                inputmode="numeric"
                 placeholder="For example: 50"
                 required
                 maxlength="30"
+                aria-describedby="err-quantity"
               />
+              <span class="field-error" id="err-quantity" hidden></span>
             </label>
             <label
               >Needed by (optional)
-              <input id="lead-needed" name="neededBy" type="date" />
+              <input id="lead-needed" name="neededBy" type="date" aria-describedby="err-needed" />
+              <span class="field-error" id="err-needed" hidden></span>
             </label>
             <label
               >Your design
-              <select id="lead-design" name="designStatus" required>
+              <select id="lead-design" name="designStatus" required aria-describedby="err-design">
                 <option value="" disabled selected>Choose…</option>
                 <option value="ready">I have a ready design</option>
                 <option value="need-design">I need help with the design</option>
                 <option value="discuss">I would like to discuss the idea first</option>
               </select>
+              <span class="field-error" id="err-design" hidden></span>
             </label>
             <label
               >Note (optional)
-              <textarea id="lead-message" name="message" maxlength="500"></textarea>
+              <textarea
+                id="lead-message"
+                name="message"
+                maxlength="500"
+                aria-describedby="err-message"
+              ></textarea>
+              <span class="field-error" id="err-message" hidden></span>
             </label>
             <button type="submit">Preview my request</button>
-            <p id="lead-errors" role="alert"></p>
+            <p id="lead-errors" class="sr-only" role="alert"></p>
           </form>
           <aside class="side-panel reveal" aria-label="After you send your request">
             <h3>What happens next?</h3>
@@ -516,18 +575,20 @@
             <p>Prefer to talk first? Message us on WhatsApp:</p>
             <a
               class="btn btn-accent"
-              href="https://wa.me/201126212452"
+              href="__WHATSAPP_URL__"
+              data-whatsapp-link
               target="_blank"
               rel="noopener"
               >Chat on WhatsApp</a
             >
             <p class="side-contact">
-              <span>WhatsApp: <a href="https://wa.me/201126212452">+20 11 2621 2452</a></span>
+              <span
+                >WhatsApp:
+                <a href="__WHATSAPP_URL__" data-whatsapp-link>__WHATSAPP_DISPLAY__</a></span
+              >
               <span
                 >Email:
-                <a href="mailto:sayedelazameydesign@gmail.com"
-                  >sayedelazameydesign@gmail.com</a
-                ></span
+                <a href="mailto:__CONTACT_EMAIL__" data-contact-email>__CONTACT_EMAIL__</a></span
               >
             </p>
           </aside>
@@ -585,6 +646,8 @@
       <div id="quote-print"></div>
       <div class="dialog-actions no-print">
         <button id="btn-print" type="button">Print / Save as PDF</button>
+        <button id="btn-copy" type="button" class="secondary">Copy summary</button>
+        <p id="copy-status" class="copy-status" role="status" hidden></p>
         <label class="check"
           ><input id="consent" type="checkbox" /> I agree that Celia Print may contact me about this
           request. I will send the message myself.</label
@@ -600,7 +663,8 @@
 
     <a
       class="wa-float"
-      href="https://wa.me/201126212452"
+      href="__WHATSAPP_URL__"
+      data-whatsapp-link
       target="_blank"
       rel="noopener"
       aria-label="Chat with Celia Print on WhatsApp"
@@ -615,7 +679,12 @@
 
     <div class="mobile-cta">
       <a class="btn btn-accent" href="#quote">Request a quote</a>
-      <a class="btn secondary" href="https://wa.me/201126212452" target="_blank" rel="noopener"
+      <a
+        class="btn secondary"
+        href="__WHATSAPP_URL__"
+        data-whatsapp-link
+        target="_blank"
+        rel="noopener"
         >WhatsApp</a
       >
     </div>
@@ -640,12 +709,14 @@
         <div>
           <h3>Contact</h3>
           <ul>
-            <li><a href="https://wa.me/201126212452">WhatsApp: +20 11 2621 2452</a></li>
             <li>
-              <a href="mailto:sayedelazameydesign@gmail.com">sayedelazameydesign@gmail.com</a>
+              <a href="__WHATSAPP_URL__" data-whatsapp-link>WhatsApp: __WHATSAPP_DISPLAY__</a>
             </li>
             <li>
-              <a href="/privacy.html">Privacy</a> ·
+              <a href="mailto:__CONTACT_EMAIL__" data-contact-email>__CONTACT_EMAIL__</a>
+            </li>
+            <li>
+              <a href="/privacy">Privacy</a> ·
               <a href="/ar/" hreflang="ar" lang="ar">العربية</a>
             </li>
           </ul>

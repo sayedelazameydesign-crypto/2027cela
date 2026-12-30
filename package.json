@@ -13,6 +13,8 @@
     "typecheck": "tsc -p tsconfig.json && pnpm --filter @repo/web typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "lighthouse": "node scripts/lighthouse.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
@@ -22,7 +24,9 @@
     "run:demo": "tsx apps/cli/src/index.ts --workflow workflows/demo.ts"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@repo/cli": "workspace:*",
     "@repo/shared": "workspace:*",
     "@repo/tool-ingest": "workspace:*",
@@ -31,12 +35,13 @@
     "@types/node": "^22.5.4",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
+    "lighthouse": "^13.9.1",
     "prettier": "^3.3.3",
     "tsx": "^4.19.1",
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.79.0",
-    "vitest": "^2.1.1",
+    "vitest": "^4.1.12",
     "wrangler": "^4.177.0",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   }
 }

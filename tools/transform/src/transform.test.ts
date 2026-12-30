@@ -2,7 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { createLogger } from '@repo/shared';
 import { createTransformTool, runTransform } from './index';
 
-const ctx = { runId: 'r', stepId: 't', logger: createLogger({ level: 'error', sink: () => {} }) };
+const ctx = {
+  runId: 'r',
+  stepId: 't',
+  logger: createLogger({ level: 'error', sink: () => {} }),
+  signal: new AbortController().signal,
+};
 const tool = createTransformTool();
 
 describe('transform tool', () => {
@@ -68,6 +73,12 @@ describe('transform tool', () => {
   it('rejects invalid input (empty items) at the contract boundary', () => {
     const res = tool.inputSchema.safeParse({ datasetId: 'x', items: [] });
     expect(res.success).toBe(false);
+  });
+
+  it('handles very large inputs without RangeError (single-pass min/max)', () => {
+    const items = Array.from({ length: 250_000 }, (_, i) => ({ id: `i${i}`, value: i % 1000 }));
+    const out = runTransform({ datasetId: 'big', items }, ctx);
+    expect(out.stats).toEqual({ count: 250_000, min: 0, max: 999 });
   });
 
   it('rejects inverted thresholds at runtime with a clear message', () => {

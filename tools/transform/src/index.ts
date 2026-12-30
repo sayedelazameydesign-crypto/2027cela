@@ -1,6 +1,12 @@
 import { z } from '@repo/shared';
 import type { Tool, ToolContext } from '@repo/shared';
-import { transformInputSchema, transformOutputSchema } from './contract';
+import {
+  TRANSFORM_CONTRACT_VERSION,
+  transformInputSchema,
+  transformOutputSchema,
+} from './contract';
+
+export { TRANSFORM_CONTRACT_VERSION } from './contract';
 
 export type TransformInput = z.infer<typeof transformInputSchema>;
 export type TransformOutput = z.infer<typeof transformOutputSchema>;
@@ -12,9 +18,17 @@ const DEFAULT_THRESHOLDS = { low: 1 / 3, high: 2 / 3 };
  * step is safe (idempotent) and easy to test offline.
  */
 export function runTransform(input: TransformInput, _ctx: ToolContext): TransformOutput {
-  const values = input.items.map((i) => i.value);
-  const min = Math.min(...values);
-  const max = Math.max(...values);
+  if (input.items.length === 0) {
+    throw new Error('transform: items must not be empty');
+  }
+  // Single-pass min/max: spreading a large array into Math.min/Math.max
+  // throws RangeError (argument-count limit) on big inputs.
+  let min = Infinity;
+  let max = -Infinity;
+  for (const item of input.items) {
+    if (item.value < min) min = item.value;
+    if (item.value > max) max = item.value;
+  }
   const span = max - min;
   const t = input.thresholds ?? DEFAULT_THRESHOLDS;
 
@@ -43,7 +57,7 @@ export function createTransformTool(): Tool<
 > {
   return {
     id: 'transform',
-    version: '1.0.0',
+    version: TRANSFORM_CONTRACT_VERSION,
     description: 'Min-max normalizes values to 0..1 and assigns low/mid/high buckets.',
     inputSchema: transformInputSchema,
     outputSchema: transformOutputSchema,
