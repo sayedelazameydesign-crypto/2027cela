@@ -30,9 +30,23 @@ test.describe('print behavior', () => {
     await expect(page.locator('.dialog-actions')).toBeHidden();
   });
 
-  test('produces a non-empty PDF from the print stylesheet', async ({ page }) => {
+  test('printing the open summary produces a contentful PDF', async ({ page }) => {
     await page.goto('/');
-    const pdf = await page.pdf();
-    expect(pdf.length).toBeGreaterThan(1000);
+    // With the dialog closed the print stylesheet correctly yields a
+    // near-blank document; opening the summary must add real content.
+    const blankPdf = await page.pdf();
+    expect(blankPdf.subarray(0, 4).toString()).toBe('%PDF');
+
+    await page.fill('#lead-name', 'Sara Ali');
+    await page.fill('#lead-contact', 'sara@example.com');
+    await page.selectOption('#lead-garment', 'tshirt');
+    await page.fill('#lead-quantity', '50');
+    await page.selectOption('#lead-design', 'ready');
+    await page.locator('#lead-form button[type="submit"]').click();
+    await expect(page.locator('#quote-dialog')).toBeVisible();
+
+    const summaryPdf = await page.pdf();
+    expect(summaryPdf.subarray(0, 4).toString()).toBe('%PDF');
+    expect(summaryPdf.length).toBeGreaterThan(blankPdf.length);
   });
 });
