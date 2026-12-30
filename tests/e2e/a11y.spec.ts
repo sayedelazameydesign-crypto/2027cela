@@ -1,6 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
+test.beforeEach(async ({ page }) => {
+  // Scroll-reveal starts .reveal elements at opacity 0 and fades them in
+  // over 0.55s. Auditing mid-fade measures colours blended with the page
+  // background (e.g. --accent at partial opacity), which axe once reported
+  // as a false 3.25:1 contrast failure in CI. Reduced motion makes the
+  // stylesheet render every element at its final state, deterministically.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+});
+
 const PAGES = [
   { path: '/', label: 'EN home' },
   { path: '/ar/', label: 'AR home' },
