@@ -32,3 +32,20 @@ test('Arabic techniques guide and FAQ schema render', async ({ page }) => {
   expect(faqBlocks).toHaveLength(1);
   expect(faqBlocks[0] ?? '').toContain('كيف يُحسب السعر؟');
 });
+
+test('discovery metadata: og:site_name, hero preload, enriched Organization', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
+    'content',
+    'Celia Print',
+  );
+  await expect(page.locator('link[rel="preload"][as="image"]')).toHaveAttribute(
+    'href',
+    '/work/work-amaretto-coffee-tee.avif',
+  );
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const org = blocks.find((t) => t.includes('LocalBusiness')) ?? '';
+  expect(org).toContain('"knowsAbout"');
+  expect(org).toContain('Screen printing');
+  expect(org).toContain('Garment graphic design');
+});

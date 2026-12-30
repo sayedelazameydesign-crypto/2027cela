@@ -104,6 +104,29 @@ function siteConfigPlugin(env: Record<string, string>): Plugin {
           ? siteConfig.organizationDescription.ar
           : siteConfig.organizationDescription.en,
         __ORG_LANGS__: isAr ? '"ar", "en"' : '"en", "ar"',
+        __ORG_KNOWS_ABOUT__: JSON.stringify(
+          isAr
+            ? [
+                'سلك سكرين',
+                'DTF',
+                'فينيل',
+                'بلاستيزول',
+                'فوم',
+                'رابر',
+                'طباعة مائية',
+                'تصميم جرافيك للملابس',
+              ]
+            : [
+                'Screen printing',
+                'DTF',
+                'Vinyl',
+                'Plastisol',
+                'Foam',
+                'Rubber',
+                'Water-based printing',
+                'Garment graphic design',
+              ],
+        ),
       });
     },
     closeBundle() {
