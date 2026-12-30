@@ -526,6 +526,17 @@ summary:focus-visible {
   margin: 0;
   color: var(--muted);
 }
+.work-card .work-tag {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
 .work-card figure {
   margin: 0 0 0.8rem;
 }
