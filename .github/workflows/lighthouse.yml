@@ -1,0 +1,79 @@
+name: Lighthouse
+
+# On-demand Lighthouse measurement against the production build.
+# The first runs exist to capture real scores on GitHub runners so the
+# thresholds in scripts/lighthouse.mjs can be calibrated from data
+# instead of guesses. This workflow is report-only: the measurement step
+# is continue-on-error, scores land in the job summary, and the full JSON
+# report is uploaded as an artifact. It never runs on pull requests and
+# never blocks anything; promoting Lighthouse to a required CI gate is a
+# separate, deliberate step once thresholds are calibrated.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    name: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        # Version is read from the "packageManager" field in package.json.
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run Lighthouse against the production build (report-only)
+        continue-on-error: true
+        env:
+          LIGHTHOUSE_REPORT_DIR: ${{ github.workspace }}/lighthouse-report
+        run: |
+          set -o pipefail
+          pnpm lighthouse 2>&1 | tee lighthouse-output.txt
+
+      - name: Job summary
+        if: always()
+        run: |
+          SCORES=""
+          if [ -f lighthouse-output.txt ]; then
+            SCORES=$(grep -E '^  (performance|accessibility|best-practices|seo):' lighthouse-output.txt || true)
+          fi
+          {
+            echo "## Lighthouse measurement"
+            echo ""
+            echo '```'
+            if [ -n "$SCORES" ]; then echo "$SCORES"; else echo "no scores captured - see the run log"; fi
+            echo '```'
+            echo ""
+            echo "Full JSON report: workflow artifact \`lighthouse-report\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$SCORES" ]; then
+            echo "::notice title=Lighthouse scores::$(echo "$SCORES" | tr '\n' ' ' | sed 's/^ *//')"
+          fi
+
+      - name: Upload full report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-report
+          path: |
+            lighthouse-report/
+            lighthouse-output.txt
+          if-no-files-found: warn
