@@ -58,5 +58,8 @@ jobs:
       - name: Browser tests (Playwright + axe + print)
         run: pnpm test:e2e
 
+      - name: Lighthouse gate
+        run: pnpm lighthouse
+
       - name: Demo run (end-to-end smoke test)
         run: pnpm run:demo
