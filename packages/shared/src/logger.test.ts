@@ -73,6 +73,22 @@ describe('logger', () => {
     expect(parsed.note).not.toContain('tok_1');
   });
 
+  it('redacts sessionKey/authCode-style keys, including inside arrays', () => {
+    const lines: string[] = [];
+    const log = createLogger({ level: 'debug', sink: (l) => lines.push(l) });
+    log.info('keys', {
+      sessionKey: 'abc123',
+      authCode: 'xyz',
+      accessCode: 'q',
+      list: [{ sessionKey: 'in-array' }],
+    });
+    const parsed = JSON.parse(lines[0]!);
+    expect(parsed.sessionKey).toBe('[redacted]');
+    expect(parsed.authCode).toBe('[redacted]');
+    expect(parsed.accessCode).toBe('[redacted]');
+    expect(parsed.list[0].sessionKey).toBe('[redacted]');
+  });
+
   it('does not crash on BigInt values', () => {
     const lines: string[] = [];
     const log = createLogger({ level: 'debug', sink: (l) => lines.push(l) });

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createIngestTool } from './index';
@@ -91,6 +91,31 @@ describe('ingest tool', () => {
     );
     await expect(readItemsFromFile(file, { allowedRoot: dir, maxItems: 2 })).rejects.toThrow(
       /exceeding the 2-item limit/,
+    );
+  });
+
+  it('rejects duplicate item ids in a source file', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ingest-'));
+    const file = join(dir, 'dup.json');
+    writeFileSync(
+      file,
+      JSON.stringify([
+        { id: 'a', value: 1 },
+        { id: 'a', value: 2 },
+      ]),
+    );
+    await expect(readItemsFromFile(file, { allowedRoot: dir })).rejects.toThrow(
+      /duplicate item id "a"/,
+    );
+  });
+
+  it('rejects a symlinked source file that points outside the allowed root', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ingest-'));
+    const outside = mkdtempSync(join(tmpdir(), 'ingest-out-'));
+    writeFileSync(join(outside, 'secret.json'), JSON.stringify([{ id: 'x', value: 1 }]));
+    symlinkSync(join(outside, 'secret.json'), join(dir, 'link.json'));
+    await expect(readItemsFromFile(join(dir, 'link.json'), { allowedRoot: dir })).rejects.toThrow(
+      /escapes the allowed root/,
     );
   });
 

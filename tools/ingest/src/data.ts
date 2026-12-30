@@ -74,6 +74,7 @@ export async function readItemsFromFile(
     );
   }
 
+  const seenIds = new Set<string>();
   return parsed.map((rec, i) => {
     if (typeof rec !== 'object' || rec === null) {
       throw new Error(`ingest: item at index ${i} is not an object`);
@@ -84,6 +85,12 @@ export async function readItemsFromFile(
     if (!Number.isFinite(value)) {
       throw new Error(`ingest: item at index ${i} has non-finite value`);
     }
+    // Ids are the records' identity downstream (transform/report preserve
+    // them), so a duplicate would silently overwrite/merge two records.
+    if (seenIds.has(id)) {
+      throw new Error(`ingest: duplicate item id "${id}" at index ${i}`);
+    }
+    seenIds.add(id);
     return { id, value };
   });
 }
