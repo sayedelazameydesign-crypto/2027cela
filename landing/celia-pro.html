@@ -838,7 +838,10 @@
       }
       .footer-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        /* min(200px, 100%) + overflow-wrap below stop long unbreakable
+           content (the contact email) from forcing tracks wider than
+           the container — the 768px horizontal-overflow culprit. */
+        grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
         gap: 1.2rem;
       }
       .footer-grid h3 {
@@ -854,6 +857,7 @@
       .footer-grid a {
         text-decoration: none;
         font-weight: 600;
+        overflow-wrap: anywhere;
       }
       .footer-grid p {
         color: var(--muted);

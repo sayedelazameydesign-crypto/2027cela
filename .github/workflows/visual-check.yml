@@ -9,7 +9,12 @@ name: Visual check (temporary)
 on:
   push:
     branches: ['arena/0b3e34f6-2027cela']
-    paths: ['landing/audit/screenshots.mjs', '.github/workflows/visual-check.yml']
+    paths:
+      [
+        'landing/audit/screenshots.mjs',
+        'landing/celia-pro.html',
+        '.github/workflows/visual-check.yml',
+      ]
 
 permissions:
   contents: write
