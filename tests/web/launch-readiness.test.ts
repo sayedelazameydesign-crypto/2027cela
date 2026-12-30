@@ -444,7 +444,33 @@ describe('Organization structured data', () => {
           '__ORG_DESCRIPTION__',
           isAr ? siteConfig.organizationDescription.ar : siteConfig.organizationDescription.en,
         )
-        .replace('__ORG_LANGS__', isAr ? '"ar", "en"' : '"en", "ar"'),
+        .replace('__ORG_LANGS__', isAr ? '"ar", "en"' : '"en", "ar"')
+        .replace(
+          '__ORG_KNOWS_ABOUT__',
+          JSON.stringify(
+            isAr
+              ? [
+                  'سلك سكرين',
+                  'DTF',
+                  'فينيل',
+                  'بلاستيزول',
+                  'فوم',
+                  'رابر',
+                  'طباعة مائية',
+                  'تصميم جرافيك للملابس',
+                ]
+              : [
+                  'Screen printing',
+                  'DTF',
+                  'Vinyl',
+                  'Plastisol',
+                  'Foam',
+                  'Rubber',
+                  'Water-based printing',
+                  'Garment graphic design',
+                ],
+          ),
+        ),
     );
     const block = rendered.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     expect(block, file).not.toBeNull();
