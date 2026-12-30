@@ -98,9 +98,9 @@
     },
     {
       "shot": "hero-ar-768x1024.png",
-      "scrollWidth": 826,
+      "scrollWidth": 768,
       "innerWidth": 768,
-      "scrollHeight": 7410,
+      "scrollHeight": 7430,
       "offenders": [
         {
           "tag": "A",
@@ -108,43 +108,15 @@
           "left": 1590,
           "right": 1767,
           "width": 177
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": -58,
-          "right": 249,
-          "width": 307
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": -58,
-          "right": 249,
-          "width": 307
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "left": -58,
-          "right": 249,
-          "width": 307
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": -58,
-          "right": 249,
-          "width": 307
         }
       ],
-      "overflowX": true
+      "overflowX": false
     },
     {
       "shot": "work-ar-768x1024.png",
-      "scrollWidth": 826,
+      "scrollWidth": 768,
       "innerWidth": 768,
-      "scrollHeight": 7410,
+      "scrollHeight": 7430,
       "offenders": [
         {
           "tag": "A",
@@ -152,43 +124,15 @@
           "left": 1590,
           "right": 1767,
           "width": 177
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": -58,
-          "right": 249,
-          "width": 307
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": -58,
-          "right": 249,
-          "width": 307
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "left": -58,
-          "right": 249,
-          "width": 307
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": -58,
-          "right": 249,
-          "width": 307
         }
       ],
-      "overflowX": true
+      "overflowX": false
     },
     {
       "shot": "dialog-ar-768x1024.png",
-      "scrollWidth": 826,
+      "scrollWidth": 768,
       "innerWidth": 768,
-      "scrollHeight": 7410,
+      "scrollHeight": 7430,
       "offenders": [
         {
           "tag": "A",
@@ -196,37 +140,9 @@
           "left": 1590,
           "right": 1767,
           "width": 177
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": -58,
-          "right": 249,
-          "width": 307
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": -58,
-          "right": 249,
-          "width": 307
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "left": -58,
-          "right": 249,
-          "width": 307
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": -58,
-          "right": 249,
-          "width": 307
         }
       ],
-      "overflowX": true
+      "overflowX": false
     },
     {
       "shot": "hero-ar-1366x768.png",
@@ -422,9 +338,9 @@
     },
     {
       "shot": "hero-en-768x1024.png",
-      "scrollWidth": 826,
+      "scrollWidth": 768,
       "innerWidth": 768,
-      "scrollHeight": 7802,
+      "scrollHeight": 7814,
       "offenders": [
         {
           "tag": "A",
@@ -432,57 +348,15 @@
           "left": -999,
           "right": -832,
           "width": 167
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": 519,
-          "right": 826,
-          "width": 307
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "left": 519,
-          "right": 787,
-          "width": 268
-        },
-        {
-          "tag": "SPAN",
-          "cls": "",
-          "left": 624,
-          "right": 787,
-          "width": 164
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": 519,
-          "right": 826,
-          "width": 307
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "left": 519,
-          "right": 826,
-          "width": 307
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": 519,
-          "right": 826,
-          "width": 307
         }
       ],
-      "overflowX": true
+      "overflowX": false
     },
     {
       "shot": "work-en-768x1024.png",
-      "scrollWidth": 826,
+      "scrollWidth": 768,
       "innerWidth": 768,
-      "scrollHeight": 7802,
+      "scrollHeight": 7814,
       "offenders": [
         {
           "tag": "A",
@@ -490,57 +364,15 @@
           "left": -999,
           "right": -832,
           "width": 167
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": 519,
-          "right": 826,
-          "width": 307
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "left": 519,
-          "right": 787,
-          "width": 268
-        },
-        {
-          "tag": "SPAN",
-          "cls": "",
-          "left": 624,
-          "right": 787,
-          "width": 164
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": 519,
-          "right": 826,
-          "width": 307
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "left": 519,
-          "right": 826,
-          "width": 307
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": 519,
-          "right": 826,
-          "width": 307
         }
       ],
-      "overflowX": true
+      "overflowX": false
     },
     {
       "shot": "dialog-en-768x1024.png",
-      "scrollWidth": 826,
+      "scrollWidth": 768,
       "innerWidth": 768,
-      "scrollHeight": 7802,
+      "scrollHeight": 7814,
       "offenders": [
         {
           "tag": "A",
@@ -548,51 +380,9 @@
           "left": -999,
           "right": -832,
           "width": 167
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": 519,
-          "right": 826,
-          "width": 307
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "left": 519,
-          "right": 787,
-          "width": 268
-        },
-        {
-          "tag": "SPAN",
-          "cls": "",
-          "left": 624,
-          "right": 787,
-          "width": 164
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": 519,
-          "right": 826,
-          "width": 307
-        },
-        {
-          "tag": "A",
-          "cls": "",
-          "left": 519,
-          "right": 826,
-          "width": 307
-        },
-        {
-          "tag": "LI",
-          "cls": "",
-          "left": 519,
-          "right": 826,
-          "width": 307
         }
       ],
-      "overflowX": true
+      "overflowX": false
     },
     {
       "shot": "hero-en-1366x768.png",
