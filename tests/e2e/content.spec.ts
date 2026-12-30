@@ -10,9 +10,12 @@ test('techniques guide lists each technique with a one-liner', async ({ page }) 
 
 test('FAQPage structured data mirrors the visible FAQ (EN)', async ({ page }) => {
   await page.goto('/');
-  const schema = page.locator('script[type="application/ld+json"]', { hasText: 'FAQPage' });
-  await expect(schema).toHaveCount(1);
-  const text = await schema.textContent();
+  // Script elements have no rendered text, so hasText cannot match them;
+  // read the ld+json blocks' textContent directly instead.
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const faqBlocks = blocks.filter((t) => t.includes('FAQPage'));
+  expect(faqBlocks).toHaveLength(1);
+  const text = faqBlocks[0] ?? '';
   expect(text).toContain('"@type": "FAQPage"');
   expect(text).toContain('Do you accept small quantities?');
   expect(text).toContain('How is the price calculated?');
@@ -23,8 +26,9 @@ test('Arabic techniques guide and FAQ schema render', async ({ page }) => {
   await page.goto('/ar/');
   await expect(page.locator('.tech-defs dt')).toHaveCount(7);
   await expect(page.locator('.tech-defs').getByText('سلك سكرين')).toBeVisible();
-  await expect(page.locator('.tech-defs').getByText(/الكميات الكبيرة/)).toBeVisible();
-  const schema = page.locator('script[type="application/ld+json"]', { hasText: 'FAQPage' });
-  await expect(schema).toHaveCount(1);
-  expect(await schema.textContent()).toContain('كيف يُحسب السعر؟');
+  await expect(page.locator('.tech-defs').getByText(/من تصميم واحد/)).toBeVisible();
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const faqBlocks = blocks.filter((t) => t.includes('FAQPage'));
+  expect(faqBlocks).toHaveLength(1);
+  expect(faqBlocks[0] ?? '').toContain('كيف يُحسب السعر؟');
 });
