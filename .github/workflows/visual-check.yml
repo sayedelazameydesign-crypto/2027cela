@@ -1,11 +1,15 @@
 name: Visual check (temporary)
 
-# Temporary manual workflow used once to capture CELIA.PRO preview screenshots
+# Temporary workflow used once to capture CELIA.PRO preview screenshots
 # on a real browser (GitHub-hosted runner). Removed after the visual pass;
 # it never publishes anything and deploys nothing.
+# Push-triggered (path-filtered, this branch only) because workflow_dispatch
+# requires the file to exist on the default branch, which we must not touch.
 
 on:
-  workflow_dispatch:
+  push:
+    branches: ['arena/0b3e34f6-2027cela']
+    paths: ['landing/audit/screenshots.mjs', '.github/workflows/visual-check.yml']
 
 permissions:
   contents: read
