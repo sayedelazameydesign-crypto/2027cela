@@ -48,8 +48,10 @@ async function openPage(vp, lang) {
     width: vp.w,
     height: vp.h,
     deviceScaleFactor: 1,
-    isMobile: vp.w <= 768,
-    hasTouch: vp.w <= 768,
+    // 768px is captured as a desktop-class viewport: mobile emulation at
+    // exactly 768 distorted the visual viewport in the first pass.
+    isMobile: vp.w <= 390,
+    hasTouch: vp.w <= 390,
   });
   await page.goto(BASE, { waitUntil: 'load', timeout: 60000 });
   await page.waitForSelector('h1', { timeout: 15000 });
@@ -106,9 +108,15 @@ for (const lang of LANGS) {
       await page.select('#lead-garment', 'tshirt');
       await page.type('#lead-quantity', '50');
       await page.select('#lead-design', 'ready');
-      await page.click('#lead-form button[type="submit"]');
+      // requestSubmit (not a click) so the fixed mobile CTA bar can never
+      // intercept the tap on the submit button at smaller heights.
+      await page.evaluate(() => document.querySelector('#lead-form').requestSubmit());
       await page.waitForSelector('#quote-dialog[open]', { timeout: 8000 });
       await page.click('#consent');
+      await page.evaluate(() => {
+        const dlg = document.querySelector('#quote-dialog');
+        dlg.scrollTop = dlg.scrollHeight;
+      });
       await new Promise((r) => setTimeout(r, 600));
       ov = await overflow(page);
       await page.screenshot({ path: `${OUT}/dialog-${tag}.png` });

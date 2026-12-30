@@ -122,9 +122,15 @@ check('summary has garment label (AR)', summaryAr.includes('تيشيرتات'));
 check('summary has quantity', summaryAr.includes('50'));
 check('summary has attach hint', /لا تُرفع ملفات هنا/.test(summaryAr));
 
-// consent gating: no href before consent
+// consent gating: no href before consent, buttons visible-but-disabled
 check('before consent: WhatsApp link has NO href', !q('#btn-whatsapp').hasAttribute('href'));
 check('before consent: email link has NO href', !q('#btn-email').hasAttribute('href'));
+check(
+  'before consent: send buttons un-hidden but disabled',
+  q('#btn-whatsapp').hidden === false &&
+    q('#btn-email').hidden === false &&
+    q('#btn-whatsapp').getAttribute('aria-disabled') === 'true',
+);
 const consent = q('#consent');
 consent.checked = true;
 consent.dispatchEvent(new window.Event('change', { bubbles: true }));
@@ -143,6 +149,12 @@ check(
 check(
   'email body (AR) has fields',
   /^مرحبًا CELIA\.PRO/.test(mailBody()) && mailBody().includes('الاسم: Audit Tester'),
+);
+check(
+  'after consent: send buttons actually visible (hidden removed)',
+  q('#btn-whatsapp').hidden === false &&
+    q('#btn-email').hidden === false &&
+    q('#btn-whatsapp').getAttribute('aria-disabled') === null,
 );
 
 // ---------- regression (review P2): language switch must rebuild send links ----------

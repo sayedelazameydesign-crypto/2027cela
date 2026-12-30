@@ -761,6 +761,10 @@
         border-radius: 20px;
         padding: 1.5rem;
         width: min(100% - 2rem, 620px);
+        max-height: calc(100vh - 2rem);
+        max-height: calc(100dvh - 2rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
         box-shadow: var(--shadow-lg);
       }
       dialog::backdrop {
@@ -889,7 +893,9 @@
           inset-inline-start: 8px;
         }
         .wa-float {
-          bottom: 5.2rem;
+          /* The fixed mobile CTA bar already carries a WhatsApp button;
+             a floating pill here only overlapped content (e.g. hero text). */
+          display: none;
         }
         .mobile-cta {
           position: fixed;
@@ -2191,6 +2197,10 @@
       function updateActions() {
         var consented = currentLead !== null && consent.checked;
         consentHint.hidden = consent.checked;
+        // Buttons start hidden in the markup; un-hide them whenever a contact
+        // channel is configured (they stay disabled-styled until consent).
+        btnWhatsapp.hidden = WHATSAPP_NUMBER.replace(/\D/g, '').length < 7;
+        btnEmail.hidden = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONTACT_EMAIL);
         if (currentLead && consented) {
           var vars = messageVars(currentLead);
           setLink(
