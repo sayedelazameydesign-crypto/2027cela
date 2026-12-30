@@ -36,6 +36,7 @@ jobs:
           node screenshots.mjs
           cat "$SHOT_DIR/summary.json"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: celia-pro-visual-${{ github.sha }}
           path: visual-check-output/

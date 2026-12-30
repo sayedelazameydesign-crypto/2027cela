@@ -3,7 +3,9 @@
  * TEMPORARY screenshot script (removed after the visual pass).
  * Captures the CELIA.PRO preview at the agreed viewport widths, in Arabic
  * and English: hero, work gallery, and the quote dialog — plus a scripted
- * horizontal-overflow measurement for every combination.
+ * horizontal-overflow measurement for every combination. Each capture is
+ * isolated in try/catch so one failure never loses the rest; progress is
+ * written to summary.json incrementally.
  * Output: $SHOT_DIR (default ./visual-check-output) as PNG files + summary.json.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -23,10 +25,22 @@ const VIEWPORTS = [
 ];
 const LANGS = ['ar', 'en'];
 
-const browser = await puppeteer.launch({
-  args: ['--no-sandbox', '--disable-gpu', '--hide-scrollbars'],
-});
 const summary = [];
+function saveSummary(extra) {
+  const payload = extra ? { ...extra, summary } : { summary };
+  writeFileSync(`${OUT}/summary.json`, JSON.stringify(payload, null, 2));
+}
+
+let browser;
+try {
+  browser = await puppeteer.launch({
+    args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--hide-scrollbars'],
+  });
+} catch (error) {
+  saveSummary({ fatal: `launch failed: ${error.message}` });
+  console.error('LAUNCH FAILED', error);
+  process.exit(1);
+}
 
 async function openPage(vp, lang) {
   const page = await browser.newPage();
@@ -37,10 +51,10 @@ async function openPage(vp, lang) {
     isMobile: vp.w <= 768,
     hasTouch: vp.w <= 768,
   });
-  await page.goto(BASE, { waitUntil: 'networkidle0', timeout: 30000 });
-  await page.waitForSelector('h1');
+  await page.goto(BASE, { waitUntil: 'load', timeout: 60000 });
+  await page.waitForSelector('h1', { timeout: 15000 });
   if (lang === 'en') await page.click('#lang-toggle');
-  await new Promise((r) => setTimeout(r, 600));
+  await new Promise((r) => setTimeout(r, 800));
   return page;
 }
 
@@ -55,51 +69,75 @@ async function overflow(page) {
 for (const lang of LANGS) {
   for (const vp of VIEWPORTS) {
     const tag = `${lang}-${vp.name}x${vp.h}`;
-    // --- hero ---
-    let page = await openPage(vp, lang);
-    let ov = await overflow(page);
-    await page.screenshot({ path: `${OUT}/hero-${tag}.png` });
-    summary.push({ shot: `hero-${tag}.png`, ...ov, overflowX: ov.scrollWidth > ov.innerWidth + 1 });
+    let page;
+    try {
+      // --- hero + gallery (same page load) ---
+      page = await openPage(vp, lang);
+      let ov = await overflow(page);
+      await page.screenshot({ path: `${OUT}/hero-${tag}.png` });
+      summary.push({
+        shot: `hero-${tag}.png`,
+        ...ov,
+        overflowX: ov.scrollWidth > ov.innerWidth + 1,
+      });
 
-    // --- gallery ---
-    await page.evaluate(() => {
-      document.querySelector('#work').scrollIntoView({ behavior: 'instant', block: 'start' });
-    });
-    await new Promise((r) => setTimeout(r, 1000));
-    ov = await overflow(page);
-    await page.screenshot({ path: `${OUT}/work-${tag}.png` });
-    summary.push({ shot: `work-${tag}.png`, ...ov, overflowX: ov.scrollWidth > ov.innerWidth + 1 });
-    await page.close();
+      await page.evaluate(() => {
+        document.querySelector('#work').scrollIntoView({ behavior: 'instant', block: 'start' });
+      });
+      await new Promise((r) => setTimeout(r, 1000));
+      ov = await overflow(page);
+      await page.screenshot({ path: `${OUT}/work-${tag}.png` });
+      summary.push({
+        shot: `work-${tag}.png`,
+        ...ov,
+        overflowX: ov.scrollWidth > ov.innerWidth + 1,
+      });
+      await page.close();
+      page = undefined;
 
-    // --- quote dialog ---
-    page = await openPage(vp, lang);
-    await page.evaluate(() => {
-      document.querySelector('#quote').scrollIntoView({ behavior: 'instant' });
-    });
-    await page.type('#lead-name', 'Audit Tester');
-    await page.type('#lead-contact', 'audit@example.com');
-    await page.select('#lead-service', 'screen');
-    await page.select('#lead-garment', 'tshirt');
-    await page.type('#lead-quantity', '50');
-    await page.select('#lead-design', 'ready');
-    await page.click('#lead-form button[type="submit"]');
-    await page.waitForSelector('#quote-dialog[open]', { timeout: 5000 });
-    await page.click('#consent');
-    await new Promise((r) => setTimeout(r, 600));
-    ov = await overflow(page);
-    await page.screenshot({ path: `${OUT}/dialog-${tag}.png` });
-    summary.push({
-      shot: `dialog-${tag}.png`,
-      ...ov,
-      overflowX: ov.scrollWidth > ov.innerWidth + 1,
-    });
-    await page.close();
-    console.log(`done ${tag}`);
+      // --- quote dialog (fresh load) ---
+      page = await openPage(vp, lang);
+      await page.evaluate(() => {
+        document.querySelector('#quote').scrollIntoView({ behavior: 'instant' });
+      });
+      await page.type('#lead-name', 'Audit Tester');
+      await page.type('#lead-contact', 'audit@example.com');
+      await page.select('#lead-service', 'screen');
+      await page.select('#lead-garment', 'tshirt');
+      await page.type('#lead-quantity', '50');
+      await page.select('#lead-design', 'ready');
+      await page.click('#lead-form button[type="submit"]');
+      await page.waitForSelector('#quote-dialog[open]', { timeout: 8000 });
+      await page.click('#consent');
+      await new Promise((r) => setTimeout(r, 600));
+      ov = await overflow(page);
+      await page.screenshot({ path: `${OUT}/dialog-${tag}.png` });
+      summary.push({
+        shot: `dialog-${tag}.png`,
+        ...ov,
+        overflowX: ov.scrollWidth > ov.innerWidth + 1,
+      });
+      console.log(`done ${tag}`);
+    } catch (error) {
+      summary.push({ shot: tag, error: String(error && error.message ? error.message : error) });
+      console.error(`FAILED ${tag}:`, error && error.message ? error.message : error);
+    } finally {
+      saveSummary();
+      if (page) {
+        try {
+          await page.close();
+        } catch {
+          /* already closed */
+        }
+      }
+    }
   }
 }
 
 await browser.close();
-writeFileSync(`${OUT}/summary.json`, JSON.stringify(summary, null, 2));
+saveSummary();
 const bad = summary.filter((s) => s.overflowX);
-console.log(`\nShots captured: ${summary.length}`);
-console.log(`Horizontal overflow detected: ${bad.length ? JSON.stringify(bad) : 'none'}`);
+const errs = summary.filter((s) => s.error);
+console.log(`\nCaptures recorded: ${summary.length}`);
+console.log(`Horizontal overflow: ${bad.length ? JSON.stringify(bad) : 'none'}`);
+console.log(`Errors: ${errs.length ? JSON.stringify(errs) : 'none'}`);
