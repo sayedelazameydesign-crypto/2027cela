@@ -1,7 +1,9 @@
 /**
  * Reproducible DOM audit for ../celia-pro.html (the CELIA.PRO landing preview).
  *
- * Run:  cd landing/audit && npm install && npm test
+ * Run:  cd landing/audit && npm ci && npm test
+ *       (dependencies come from the committed package-lock.json — exact,
+ *        reproducible install including transitive deps)
  *
  * This is a manual audit script, NOT part of the vitest suite or CI (no jsdom
  * in the repo toolchain). It loads the page file directly — no server and no
@@ -50,6 +52,7 @@ const submit = () =>
 const waText = () =>
   decodeURIComponent((q('#btn-whatsapp').getAttribute('href') || '').split('?text=')[1] || '');
 const mailHref = () => q('#btn-email').getAttribute('href') || '';
+const mailBody = () => decodeURIComponent(mailHref().split('&body=')[1] || '');
 const fillValid = (contact) => {
   q('#lead-name').value = 'Audit Tester';
   q('#lead-contact').value = contact;
@@ -137,6 +140,10 @@ check(
   'after consent: email href is mailto to site email',
   mailHref().startsWith('mailto:sayedelazameydesign@gmail.com?subject='),
 );
+check(
+  'email body (AR) has fields',
+  /^مرحبًا CELIA\.PRO/.test(mailBody()) && mailBody().includes('الاسم: Audit Tester'),
+);
 
 // ---------- regression (review P2): language switch must rebuild send links ----------
 q('#lang-toggle').click(); // AR -> EN while dialog open and consent given
@@ -155,11 +162,22 @@ check(
   'email subject rebuilt in English',
   decodeURIComponent(mailHref().split('?subject=')[1].split('&')[0]) === 'Quote request — T-shirts',
 );
+check(
+  'email body rebuilt in English (no stale AR text)',
+  /^Hello CELIA\.PRO/.test(mailBody()) &&
+    mailBody().includes('Name: Audit Tester') &&
+    !mailBody().includes('الاسم:'),
+  mailBody().split('\n')[0],
+);
 q('#lang-toggle').click(); // EN -> AR
 check(
   'WhatsApp link rebuilt back in Arabic',
   /^مرحبًا CELIA\.PRO/.test(waText()),
   waText().split('\n')[0],
+);
+check(
+  'email body rebuilt back in Arabic',
+  /^مرحبًا CELIA\.PRO/.test(mailBody()) && mailBody().includes('الاسم: Audit Tester'),
 );
 
 // ---------- regression (review P3): local phone accepted, label stays truthful ----------

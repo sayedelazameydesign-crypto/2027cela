@@ -33,7 +33,7 @@ manually after any change to `celia-pro.html`:
 
 ```bash
 cd landing/audit
-npm install   # installs the pinned jsdom (node_modules/ is git-ignored)
+npm ci        # exact install from the committed package-lock.json (incl. transitive deps)
 npm test      # exit 0 = all checks passed
 ```
 
