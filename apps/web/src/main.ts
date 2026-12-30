@@ -352,6 +352,62 @@ if (revealEls.length > 0 && 'IntersectionObserver' in window) {
   revealEls.forEach((node) => io.observe(node));
 }
 
+// ---------- Work gallery: garment filters & image lightbox ----------
+// Progressive enhancement: without JS every work card stays visible and the
+// images are plain <picture> elements inside inert buttons. Filtering uses
+// aria-pressed toggle buttons plus a polite live-region count; the lightbox
+// is a native <dialog>, so Esc, focus trapping, and focus return on close
+// come from the platform.
+const workFilterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+const workCards = document.querySelectorAll<HTMLElement>('.work-card[data-category]');
+const workStatus = document.getElementById('work-status');
+
+function applyWorkFilter(category: string): void {
+  let shown = 0;
+  workCards.forEach((card) => {
+    const match = category === 'all' || card.dataset.category === category;
+    card.hidden = !match;
+    if (match) shown += 1;
+  });
+  workFilterButtons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.filter === category));
+  });
+  if (workStatus) {
+    workStatus.textContent = t(dict, 'gallery.count', {
+      n: String(shown),
+      total: String(workCards.length),
+    });
+  }
+}
+
+if (workFilterButtons.length > 0 && workCards.length > 0) {
+  workFilterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => applyWorkFilter(btn.dataset.filter ?? 'all'));
+  });
+  applyWorkFilter('all');
+}
+
+const workDialog = document.getElementById('work-dialog') as HTMLDialogElement | null;
+if (workDialog) {
+  const workDialogImg = workDialog.querySelector<HTMLImageElement>('#work-dialog-img');
+  const workDialogTitle = workDialog.querySelector<HTMLElement>('#work-dialog-title');
+  const workDialogTag = workDialog.querySelector<HTMLElement>('#work-dialog-tag');
+  const workDialogClose = workDialog.querySelector<HTMLButtonElement>('#work-dialog-close');
+  document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.work-card');
+      const img = btn.querySelector('img');
+      if (!card || !img || !workDialogImg || !workDialogTitle || !workDialogTag) return;
+      workDialogImg.src = img.currentSrc || img.src;
+      workDialogImg.alt = img.alt;
+      workDialogTitle.textContent = card.querySelector('h3')?.textContent ?? '';
+      workDialogTag.textContent = card.querySelector('.work-tag')?.textContent ?? '';
+      workDialog.showModal();
+    });
+  });
+  workDialogClose?.addEventListener('click', () => workDialog.close());
+}
+
 // Service cards can preselect the garment type in the quote form.
 document.querySelectorAll<HTMLAnchorElement>('[data-garment-set]').forEach((link) => {
   link.addEventListener('click', () => {
