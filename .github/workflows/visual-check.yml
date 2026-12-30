@@ -1,0 +1,38 @@
+name: Visual check (temporary)
+
+# Temporary manual workflow used once to capture CELIA.PRO preview screenshots
+# on a real browser (GitHub-hosted runner). Removed after the visual pass;
+# it never publishes anything and deploys nothing.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Serve preview and capture screenshots
+        env:
+          SHOT_DIR: ${{ github.workspace }}/visual-check-output
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 2
+          curl -fsS http://127.0.0.1:8000/landing/celia-pro.html -o /dev/null
+          cd landing/audit
+          npm ci --no-fund --no-audit
+          npm install --no-save --no-fund --no-audit puppeteer@23.11.1
+          node screenshots.mjs
+          cat "$SHOT_DIR/summary.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: celia-pro-visual-${{ github.sha }}
+          path: visual-check-output/
+          retention-days: 7
