@@ -41,7 +41,7 @@ test('discovery metadata: og:site_name, hero preload, enriched Organization', as
   );
   await expect(page.locator('link[rel="preload"][as="image"]')).toHaveAttribute(
     'href',
-    '/work/work-amaretto-coffee-tee.avif',
+    './work/work-amaretto-coffee-tee.avif',
   );
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
   const org = blocks.find((t) => t.includes('LocalBusiness')) ?? '';
