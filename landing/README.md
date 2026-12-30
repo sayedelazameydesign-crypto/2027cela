@@ -10,13 +10,32 @@ not be deployed to Vercel (or any host), and must not be pointed at the real
 From the repository root:
 
 ```bash
-python3 -m http.server 8000 --bind 0.0.0.0
+python3 -m http.server 8000 --bind 127.0.0.1
 # then open http://localhost:8000/landing/celia-pro.html
 ```
+
+Bind to `127.0.0.1` only — `--bind 0.0.0.0` would expose the preview to every
+device on the local network. (The Arena live-preview sandbox binds `0.0.0.0`
+inside its own isolated environment; that is platform-managed, not this file.)
 
 Opening the file directly (`file://`) also works; the portfolio photos are
 referenced relatively from `../apps/web/public/work/` (the owner's real work
 images already in the repo), so keep the folder structure intact.
+
+## DOM audit (manual, reproducible)
+
+`audit/audit.mjs` drives the real page in jsdom — language toggle (AR RTL ↔ EN
+LTR), form validation, consent gating, generated WhatsApp/mailto links
+(inspected only; **nothing is sent**), link rebuilding after a language switch,
+phone-contact handling, and XSS-safe rendering. It is deliberately **not**
+part of the repo vitest suite/CI (the repo toolchain has no jsdom); run it
+manually after any change to `celia-pro.html`:
+
+```bash
+cd landing/audit
+npm install   # installs the pinned jsdom (node_modules/ is git-ignored)
+npm test      # exit 0 = all checks passed
+```
 
 ## What's inside
 
@@ -37,13 +56,13 @@ images already in the repo), so keep the folder structure intact.
 
 ## Deliberate placeholders / pending inputs
 
-| Item                                                                     | State in this preview                                                                                                                                                                                 |
-| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Logo                                                                     | **Provisional text wordmark** (`CELIA.PRO` + gradient “C” tile). The official logo/guide files were not attached to the request, so they could not be confirmed or reused. Replace when received.     |
-| Colours                                                                  | Reused from the approved identity already in this repo (`apps/web/src/styles.css`): navy `#0e2a3f`/`#0c1a2e`, green `#0b6e4f`, orange `#ff7a1a`. Re-check against the official guide when it arrives. |
-| Domain / SEO                                                             | No canonical, no `og:url`, `noindex` — intentionally, until the owner approves publishing on the real domain.                                                                                         |
-| Prices, minimums, timelines, testimonials, working hours, delivery areas | **Not published** (none confirmed). Confirmed in writing per order instead.                                                                                                                           |
-| WhatsApp / email                                                         | The public values already configured for the current site (`201126212452`, `sayedelazameydesign@gmail.com`); edit the two constants at the top of the `<script>` if they change.                      |
+| Item                                                                     | State in this preview                                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Logo                                                                     | **Provisional text wordmark** (`CELIA.PRO` + gradient “C” tile). The official logo/guide files were not attached to the request, so they could not be confirmed or reused. Replace when received.                                                                                    |
+| Colours                                                                  | Reused from the approved identity already in this repo (`apps/web/src/styles.css`): navy `#0e2a3f`/`#0c1a2e`, green `#0b6e4f`, orange `#ff7a1a`. Re-check against the official guide when it arrives.                                                                                |
+| Domain / SEO                                                             | No canonical, no `og:url`, `noindex` — intentionally, until the owner approves publishing on the real domain. Note: `noindex` only deters search indexing; it is **not** privacy protection — anyone with the link can open the page. Do not put sensitive content in a preview URL. |
+| Prices, minimums, timelines, testimonials, working hours, delivery areas | **Not published** (none confirmed). Confirmed in writing per order instead.                                                                                                                                                                                                          |
+| WhatsApp / email                                                         | The public values already configured for the current site (`201126212452`, `sayedelazameydesign@gmail.com`); edit the two constants at the top of the `<script>` if they change.                                                                                                     |
 
 ## Before any publishing step (needs owner approval)
 

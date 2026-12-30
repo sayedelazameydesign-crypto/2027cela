@@ -1343,7 +1343,9 @@
               />
             </label>
             <label>
-              <span data-i18n="f.contact">وسيلة التواصل (بريد إلكتروني أو هاتف مع كود الدولة)</span>
+              <span data-i18n="f.contact"
+                >وسيلة التواصل (بريد إلكتروني أو رقم هاتف، ويُفضَّل بصيغة دولية مع كود الدولة)</span
+              >
               <input id="lead-contact" name="contact" type="text" inputmode="email" required />
             </label>
             <label>
@@ -1710,7 +1712,7 @@
           'quote.lead':
             'املأ النموذج المختصر وعاين ملخص طلبك. لا يُحفظ شيء على هذا الموقع ولا تُرسل أي رسالة تلقائيًا: أنت من يرسل الملخص بنفسه عبر واتساب أو البريد، ويمكنك إرفاق ملف التصميم داخل الرسالة. سنرد عليك بالسعر والموعد المؤكدين لطلبك.',
           'f.name': 'الاسم',
-          'f.contact': 'وسيلة التواصل (بريد إلكتروني أو هاتف مع كود الدولة)',
+          'f.contact': 'وسيلة التواصل (بريد إلكتروني أو رقم هاتف، ويُفضَّل بصيغة دولية مع كود الدولة)',
           'f.service': 'الخدمة المطلوبة',
           'f.choose': 'اختر…',
           'f.choose2': 'اختر…',
@@ -1783,7 +1785,7 @@
           'mail.body':
             'مرحبًا CELIA.PRO،\n\nأود طلب عرض سعر:\nالاسم: {name}\nوسيلة التواصل: {contact}\nالخدمة: {service}\nالقطعة: {garment}\nالكمية التقريبية: {quantity}\nالموعد المطلوب: {neededBy}\nحالة التصميم: {design}\nملاحظات: {message}\n\nسأرفق ملف التصميم في ردي إن وُجد.',
           'e.name': 'برجاء كتابة الاسم (حرفان على الأقل).',
-          'e.contact': 'برجاء كتابة بريد إلكتروني صحيح أو رقم هاتف بكود الدولة.',
+          'e.contact': 'برجاء كتابة بريد إلكتروني صحيح أو رقم هاتف صحيح.',
           'e.service': 'برجاء اختيار الخدمة المطلوبة.',
           'e.garment': 'برجاء اختيار نوع القطعة.',
           'e.quantity': 'برجاء كتابة الكمية التقريبية.',
@@ -1906,7 +1908,7 @@
           'quote.lead':
             'Fill in the short form and preview your request. Nothing is stored on this page and nothing is sent automatically: you send the message yourself on WhatsApp or by email, and you can attach your design file there. We reply with the confirmed price and timeline for your order.',
           'f.name': 'Name',
-          'f.contact': 'Email or phone (with country code)',
+          'f.contact': 'Email or phone (international format with country code preferred)',
           'f.service': 'Service requested',
           'f.choose': 'Choose…',
           'f.choose2': 'Choose…',
@@ -1983,7 +1985,7 @@
           'mail.body':
             'Hello CELIA.PRO,\n\nI would like a quote:\nName: {name}\nContact: {contact}\nService: {service}\nGarment: {garment}\nApproximate quantity: {quantity}\nNeeded by: {neededBy}\nDesign status: {design}\nNotes: {message}\n\nI will attach my design file in my reply if I have one.',
           'e.name': 'Please enter your name (at least 2 characters).',
-          'e.contact': 'Please enter a valid email or a phone number with country code.',
+          'e.contact': 'Please enter a valid email or a valid phone number.',
           'e.service': 'Please choose the service you need.',
           'e.garment': 'Please choose the garment type.',
           'e.quantity': 'Please enter the approximate quantity.',
@@ -2047,7 +2049,12 @@
 
         var dialog = document.getElementById('quote-dialog');
         dialog.setAttribute('aria-label', t('o.title'));
-        if (currentLead) renderPreview(currentLead);
+        if (currentLead) {
+          renderPreview(currentLead);
+          // Rebuild send links in the new language; consent state is preserved
+          // (updateActions re-checks the checkbox), so links never keep stale text.
+          updateActions();
+        }
       }
 
       // ---------- elements ----------

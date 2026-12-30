@@ -1,0 +1,12 @@
+{
+  "name": "celia-pro-landing-audit",
+  "private": true,
+  "type": "module",
+  "description": "Standalone DOM audit for ../celia-pro.html. Not part of the repo test suite or CI; run manually (see ../README.md).",
+  "scripts": {
+    "test": "node audit.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "25.0.1"
+  }
+}
