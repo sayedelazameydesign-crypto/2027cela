@@ -61,11 +61,28 @@ async function openPage(vp, lang) {
 }
 
 async function overflow(page) {
-  return page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    innerWidth: window.innerWidth,
-    scrollHeight: document.documentElement.scrollHeight,
-  }));
+  return page.evaluate(() => {
+    const offenders = [];
+    document.querySelectorAll('body *').forEach((el) => {
+      if (el.closest('.strip')) return; // marquee track is clipped by design
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && (r.right > window.innerWidth + 1 || r.left < -1)) {
+        offenders.push({
+          tag: el.tagName,
+          cls: String(el.className || '').slice(0, 60),
+          left: Math.round(r.left),
+          right: Math.round(r.right),
+          width: Math.round(r.width),
+        });
+      }
+    });
+    return {
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      scrollHeight: document.documentElement.scrollHeight,
+      offenders: offenders.slice(0, 8),
+    };
+  });
 }
 
 for (const lang of LANGS) {
