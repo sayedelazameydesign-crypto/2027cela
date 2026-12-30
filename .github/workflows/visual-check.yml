@@ -12,7 +12,7 @@ on:
     paths: ['landing/audit/screenshots.mjs', '.github/workflows/visual-check.yml']
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   screenshots:
@@ -35,6 +35,15 @@ jobs:
           npm install --no-save --no-fund --no-audit puppeteer@23.11.1
           node screenshots.mjs
           cat "$SHOT_DIR/summary.json"
+      - name: Commit screenshots back to branch (temporary)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add visual-check-output
+          if git diff --cached --quiet; then echo "no screenshots to commit"; exit 0; fi
+          git commit -m "Temporary visual-check screenshots (to be removed)"
+          git push origin HEAD:arena/0b3e34f6-2027cela
       - uses: actions/upload-artifact@v4
         if: always()
         with:
