@@ -18,7 +18,7 @@ pnpm run:demo                                  # runs ingest -> transform -> rep
 pnpm run:demo -- --input my-trigger.json        # optional: custom trigger input (see below)
 pnpm test                                      # unit + contract + integration tests
 pnpm test:e2e                                  # Playwright + axe + print checks (needs: pnpm exec playwright install chromium)
-pnpm lighthouse                                # Lighthouse category gate against the built site
+pnpm lighthouse                                # Lighthouse category gate (also runs in CI) against the built site
 pnpm typecheck && pnpm format:check            # the same gates CI runs
 ```
 
