@@ -33,8 +33,10 @@ const TRUNCATED = '[truncated]';
 const MAX_DEPTH = 10;
 
 // Keys that are very likely to carry secrets. Matched case-insensitively.
+// Deliberately broad on security-adjacent names (sessionKey, authCode, ...):
+// an occasional over-redaction in logs is cheaper than a leaked credential.
 const SECRET_KEY_PATTERN =
-  /(secret|token|api[_-]?key|password|passwd|authorization|credential|private[_-]?key|cookie|session[_-]?id|access[_-]?key|credit[_-]?card|cvv)/i;
+  /(secret|token|api[_-]?key|password|passwd|authorization|credential|private[_-]?key|cookie|session[_-]?id|session[_-]?key|auth[_-]?code|access[_-]?code|access[_-]?key|credit[_-]?card|cvv)/i;
 
 // Secret-looking substrings inside free-form text, e.g. "Authorization:
 // Bearer abc123" or "api_key=xyz.789". The captured prefix is kept so the

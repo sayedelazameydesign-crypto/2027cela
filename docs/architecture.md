@@ -71,12 +71,17 @@ trigger ──> [ingest] ──items──> [transform] ──items──> [repo
   and reported as structured failed steps in the `WorkflowResult`.
 - **Filesystem isolation.** `ingest` (read) and `report` (write) confine paths to an
   allowed root via `resolveWithinRoot` (default: working directory, overridable at
-  tool creation). Ingest additionally caps file size (5 MiB) and item count
-  (`MAX_ITEMS = 100_000`, also enforced in the schemas) and rejects an empty JSON
-  array immediately. `report` writes atomically (temp file + rename).
+  tool creation). The guard canonicalizes root and target with `realpath`, so
+  symlinks escaping the real root are rejected for existing and not-yet-existing
+  targets alike (a residual check-then-use race remains on short-lived local files;
+  see the comment in `packages/shared/src/paths.ts`). Ingest additionally caps file
+  size (5 MiB) and item count (`MAX_ITEMS = 100_000`, also enforced in the schemas),
+  rejects an empty JSON array immediately, and rejects duplicate item `id`s.
+  `report` writes atomically (temp file + rename).
 - **Logger depth.** Redaction now walks arrays and nested objects, scrubs
   credential-looking substrings from messages/string values/`Error` objects, and
-  renders cycles as `[circular]` instead of recursing forever.
+  renders cycles as `[circular]` instead of recursing forever. The secret-key
+  pattern also covers compound names such as `sessionKey` and `authCode`.
 - **CLI output separation.** Logs go to stderr; stdout carries the human summary or,
   with `--json`, a single structured result object. `--help`/`-h` prints usage;
   `--flag=value` is accepted alongside `--flag value`. Exit codes: 0 ok, 1 workflow

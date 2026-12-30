@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createLogger } from '@repo/shared';
@@ -49,6 +49,17 @@ describe('report tool', () => {
     const dir = mkdtempSync(join(tmpdir(), 'report-'));
     await expect(
       runReport({ datasetId: 'ds', items, outputPath: '../escape.md' }, ctx, {
+        allowedRoot: dir,
+      }),
+    ).rejects.toThrow(/escapes the allowed root/);
+  });
+
+  it('rejects a report path that escapes via a symlinked directory', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'report-'));
+    const outside = mkdtempSync(join(tmpdir(), 'report-out-'));
+    symlinkSync(outside, join(dir, 'link'), 'dir');
+    await expect(
+      runReport({ datasetId: 'ds', items, outputPath: join(dir, 'link', 'report.md') }, ctx, {
         allowedRoot: dir,
       }),
     ).rejects.toThrow(/escapes the allowed root/);
