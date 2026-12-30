@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test';
+
+test('techniques guide lists each technique with a one-liner', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.tech-defs dt')).toHaveCount(7);
+  await expect(page.locator('.tech-defs').getByText('Screen printing')).toBeVisible();
+  await expect(page.locator('.tech-defs').getByText(/photo-like artwork/)).toBeVisible();
+  await expect(page.locator('.tech-defs').getByText(/vintage look/)).toBeVisible();
+});
+
+test('FAQPage structured data mirrors the visible FAQ (EN)', async ({ page }) => {
+  await page.goto('/');
+  // Script elements have no rendered text, so hasText cannot match them;
+  // read the ld+json blocks' textContent directly instead.
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const faqBlocks = blocks.filter((t) => t.includes('FAQPage'));
+  expect(faqBlocks).toHaveLength(1);
+  const text = faqBlocks[0] ?? '';
+  expect(text).toContain('"@type": "FAQPage"');
+  expect(text).toContain('Do you accept small quantities?');
+  expect(text).toContain('How is the price calculated?');
+  expect(text).toContain('How long does production take');
+});
+
+test('Arabic techniques guide and FAQ schema render', async ({ page }) => {
+  await page.goto('/ar/');
+  await expect(page.locator('.tech-defs dt')).toHaveCount(7);
+  await expect(page.locator('.tech-defs').getByText('سلك سكرين')).toBeVisible();
+  await expect(page.locator('.tech-defs').getByText(/من تصميم واحد/)).toBeVisible();
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const faqBlocks = blocks.filter((t) => t.includes('FAQPage'));
+  expect(faqBlocks).toHaveLength(1);
+  expect(faqBlocks[0] ?? '').toContain('كيف يُحسب السعر؟');
+});
