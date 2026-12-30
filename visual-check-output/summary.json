@@ -1,0 +1,208 @@
+{
+  "summary": [
+    {
+      "shot": "hero-ar-360x740.png",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "scrollHeight": 10884,
+      "overflowX": false
+    },
+    {
+      "shot": "work-ar-360x740.png",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "scrollHeight": 10884,
+      "overflowX": false
+    },
+    {
+      "shot": "dialog-ar-360x740.png",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "scrollHeight": 10884,
+      "overflowX": false
+    },
+    {
+      "shot": "hero-ar-390x844.png",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "scrollHeight": 10591,
+      "overflowX": false
+    },
+    {
+      "shot": "work-ar-390x844.png",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "scrollHeight": 10591,
+      "overflowX": false
+    },
+    {
+      "shot": "dialog-ar-390x844.png",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "scrollHeight": 10591,
+      "overflowX": false
+    },
+    {
+      "shot": "hero-ar-768x1024.png",
+      "scrollWidth": 826,
+      "innerWidth": 826,
+      "scrollHeight": 7410,
+      "overflowX": false
+    },
+    {
+      "shot": "work-ar-768x1024.png",
+      "scrollWidth": 826,
+      "innerWidth": 826,
+      "scrollHeight": 7410,
+      "overflowX": false
+    },
+    {
+      "shot": "ar-768x1024",
+      "error": "Node is either not clickable or not an Element"
+    },
+    {
+      "shot": "hero-ar-1366x768.png",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "scrollHeight": 5447,
+      "overflowX": false
+    },
+    {
+      "shot": "work-ar-1366x768.png",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "scrollHeight": 5447,
+      "overflowX": false
+    },
+    {
+      "shot": "dialog-ar-1366x768.png",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "scrollHeight": 5447,
+      "overflowX": false
+    },
+    {
+      "shot": "hero-ar-1440x900.png",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 5447,
+      "overflowX": false
+    },
+    {
+      "shot": "work-ar-1440x900.png",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 5447,
+      "overflowX": false
+    },
+    {
+      "shot": "dialog-ar-1440x900.png",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 5447,
+      "overflowX": false
+    },
+    {
+      "shot": "hero-en-360x740.png",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "scrollHeight": 12013,
+      "overflowX": false
+    },
+    {
+      "shot": "work-en-360x740.png",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "scrollHeight": 12013,
+      "overflowX": false
+    },
+    {
+      "shot": "dialog-en-360x740.png",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "scrollHeight": 12013,
+      "overflowX": false
+    },
+    {
+      "shot": "hero-en-390x844.png",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "scrollHeight": 11442,
+      "overflowX": false
+    },
+    {
+      "shot": "work-en-390x844.png",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "scrollHeight": 11442,
+      "overflowX": false
+    },
+    {
+      "shot": "dialog-en-390x844.png",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "scrollHeight": 11442,
+      "overflowX": false
+    },
+    {
+      "shot": "hero-en-768x1024.png",
+      "scrollWidth": 826,
+      "innerWidth": 826,
+      "scrollHeight": 7802,
+      "overflowX": false
+    },
+    {
+      "shot": "work-en-768x1024.png",
+      "scrollWidth": 826,
+      "innerWidth": 826,
+      "scrollHeight": 7802,
+      "overflowX": false
+    },
+    {
+      "shot": "en-768x1024",
+      "error": "Waiting for selector `#quote-dialog[open]` failed: Waiting failed: 8000ms exceeded"
+    },
+    {
+      "shot": "hero-en-1366x768.png",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "scrollHeight": 5955,
+      "overflowX": false
+    },
+    {
+      "shot": "work-en-1366x768.png",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "scrollHeight": 5955,
+      "overflowX": false
+    },
+    {
+      "shot": "dialog-en-1366x768.png",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "scrollHeight": 5955,
+      "overflowX": false
+    },
+    {
+      "shot": "hero-en-1440x900.png",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 5955,
+      "overflowX": false
+    },
+    {
+      "shot": "work-en-1440x900.png",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 5955,
+      "overflowX": false
+    },
+    {
+      "shot": "dialog-en-1440x900.png",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 5955,
+      "overflowX": false
+    }
+  ]
+}
