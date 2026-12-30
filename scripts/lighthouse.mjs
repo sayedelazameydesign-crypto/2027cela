@@ -9,6 +9,11 @@
  *      (install once with: pnpm exec playwright install chromium).
  *   3. chrome-launcher's own system-Chrome detection.
  *
+ * Env: LIGHTHOUSE_REPORT_DIR — when set, the full JSON report is also
+ * copied to <dir>/lighthouse-report.json. The CI measurement workflow
+ * (.github/workflows/lighthouse.yml) uses this to attach the report as
+ * a workflow artifact.
+ *
  * Run with: corepack pnpm lighthouse
  */
 import { spawn, spawnSync } from 'node:child_process';
