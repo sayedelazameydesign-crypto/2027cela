@@ -1,0 +1,2283 @@
+<!doctype html>
+<!--
+  CELIA.PRO — standalone landing-page preview (NOT published).
+
+  Status & sources (read before publishing anywhere):
+  - This is a single self-contained preview file built on the owner's go-ahead.
+    It deliberately has NO canonical / og:url and is marked noindex: do not
+    point it at a real domain or deploy it (Vercel or otherwise) until the
+    owner approves the domain and hosting in a separate step.
+  - The wordmark below is PROVISIONAL (plain text). The official logo and
+    brand-guide files were not attached to the request, so they could not be
+    confirmed or reused here; drop the official files in and replace the
+    .brand-mark / wordmark when they arrive.
+  - Colours are the already-approved print identity from the existing site in
+    this repo (apps/web/src/styles.css): ink navy #0e2a3f / #0c1a2e, brand
+    green #0b6e4f, accent orange #ff7a1a.
+  - Portfolio photos are the owner's real work images already in
+    apps/web/public/work/ (referenced relatively, not copied or invented).
+  - No prices, minimum quantities, timelines, testimonials, client names, or
+    stats are published: they are confirmed in writing per order.
+  - Contact values (WhatsApp / email) are the public ones already configured
+    for the current site (.env.example); they are constants in the script
+    below — change them there if they ever change. Nothing is stored or sent
+    automatically: the visitor previews a summary and sends it themselves.
+-->
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CELIA.PRO | طباعة ملابس وتصميم جرافيك في القاهرة</title>
+    <meta
+      id="meta-desc"
+      name="description"
+      content="CELIA.PRO — طباعة بالشاشة الحريرية وDTF وتصميم ملابس ومنتجات في القاهرة. اطلب عرض سعر عبر واتساب أو البريد الإلكتروني."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#0e2a3f" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230c1a2e'/%3E%3Cstop offset='1' stop-color='%230b4f3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23m)'/%3E%3Cpath d='M43.8 41.2A15 15 0 1 0 43.8 22.8' fill='none' stroke='%23ffffff' stroke-width='7.5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --ink: #0e1726;
+        --ink-soft: #243145;
+        --muted: #5b6470;
+        --navy: #0e2a3f;
+        --brand: #0b6e4f;
+        --brand-dark: #08553d;
+        --accent: #ff7a1a;
+        --accent-dark: #e56a0d;
+        --accent-soft: #fff1e5;
+        --bg: #ffffff;
+        --panel: #f4f6f8;
+        --panel-warm: #fdf6ee;
+        --line: #d9dee5;
+        --hero-grad: linear-gradient(135deg, #0c1a2e 0%, #0e2a3f 55%, #0b4f3a 130%);
+        --shadow: 0 12px 32px rgb(14 23 38 / 0.1);
+        --shadow-lg: 0 24px 48px rgb(14 23 38 / 0.18);
+        --radius: 16px;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          'Noto Sans',
+          'Noto Sans Arabic',
+          'Helvetica Neue',
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.65;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+      }
+      img,
+      svg {
+        max-width: 100%;
+      }
+      a {
+        color: var(--brand);
+      }
+      ::selection {
+        background: var(--accent);
+        color: #fff;
+      }
+      header,
+      main,
+      footer {
+        margin-inline: auto;
+        width: min(100% - 2rem, 1120px);
+      }
+      main {
+        padding-bottom: 2rem;
+      }
+      section {
+        padding-block: 2.2rem;
+      }
+      h1 {
+        font-size: clamp(2rem, 5.2vw, 3.3rem);
+        font-weight: 800;
+        line-height: 1.28;
+        margin: 0 0 1rem;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 800;
+        line-height: 1.35;
+        margin: 0 0 0.6rem;
+      }
+      h3 {
+        font-weight: 700;
+      }
+      [dir='rtl'] .eyebrow,
+      [dir='rtl'] .section-eyebrow {
+        letter-spacing: normal;
+      }
+      .lead {
+        font-size: clamp(1.05rem, 2vw, 1.25rem);
+        color: var(--muted);
+        max-width: 62ch;
+      }
+      .section-head {
+        max-width: 720px;
+        margin-bottom: 1.6rem;
+      }
+      .section-head .lead {
+        margin-top: 0.2rem;
+      }
+      .section-eyebrow {
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 0.9rem;
+        margin: 0 0 0.3rem;
+        text-transform: uppercase;
+      }
+      .note,
+      .small {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      /* ---------- preview notice ---------- */
+      .preview-bar {
+        background: var(--accent-soft);
+        border-bottom: 1px solid #f0ddc4;
+        color: #7a3c05;
+        font-size: 0.9rem;
+      }
+      .preview-bar-inner {
+        width: min(100% - 2rem, 1120px);
+        margin-inline: auto;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        justify-content: space-between;
+        padding-block: 0.45rem;
+      }
+      .preview-bar p {
+        margin: 0;
+      }
+      .preview-close {
+        flex: 0 0 auto;
+        min-height: 32px;
+        padding: 0.15rem 0.7rem;
+        border-radius: 999px;
+        background: transparent;
+        color: #7a3c05;
+        border-color: #e3b98a;
+        font-weight: 700;
+      }
+      .preview-close:hover {
+        background: #fff;
+        box-shadow: none;
+        transform: none;
+      }
+
+      /* ---------- skip link & header ---------- */
+      .skip {
+        position: absolute;
+        inset-inline-start: -999px;
+      }
+      .skip:focus {
+        inset-inline-start: 1rem;
+        top: 1rem;
+        background: #fff;
+        padding: 0.5rem;
+        z-index: 100;
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem 1.2rem;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 0.8rem;
+        background: rgb(255 255 255 / 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 900;
+        font-size: 1.2rem;
+        letter-spacing: 0.02em;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .brand .dot-pro {
+        color: var(--accent);
+      }
+      .brand-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        background: var(--hero-grad);
+        color: #fff;
+        font-weight: 900;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.1rem;
+        align-items: center;
+      }
+      nav a {
+        text-decoration: none;
+        font-weight: 600;
+        color: var(--ink-soft);
+        padding-block: 0.3rem;
+      }
+      nav a:hover {
+        color: var(--brand);
+      }
+      .header-cta {
+        margin-inline-start: 0.4rem;
+      }
+      .btn-small {
+        padding: 0.45rem 1rem;
+        min-height: 40px;
+      }
+      .lang-toggle {
+        background: #fff;
+        color: var(--ink-soft);
+        border-color: var(--line);
+        font-weight: 700;
+      }
+      .lang-toggle:hover {
+        background: var(--panel);
+        transform: none;
+        box-shadow: none;
+      }
+
+      /* ---------- buttons & form controls ---------- */
+      input,
+      select,
+      textarea,
+      button,
+      .btn {
+        font: inherit;
+        padding: 0.6rem 0.7rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        min-height: 44px;
+      }
+      textarea {
+        min-height: 96px;
+      }
+      input[type='checkbox'] {
+        min-height: auto;
+        width: 1.2rem;
+        height: 1.2rem;
+      }
+      button,
+      .btn {
+        background: var(--brand);
+        color: #fff;
+        border-color: var(--brand);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        font-weight: 700;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease,
+          background 0.18s ease;
+      }
+      button:hover,
+      .btn:hover {
+        background: var(--brand-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+      }
+      button.secondary,
+      .btn.secondary {
+        background: rgb(255 255 255 / 0.08);
+        color: inherit;
+        border-color: var(--line);
+      }
+      button.secondary:hover,
+      .btn.secondary:hover {
+        background: rgb(255 255 255 / 0.16);
+      }
+      .btn-accent {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .btn-accent:hover {
+        background: var(--accent-dark);
+        border-color: var(--accent-dark);
+      }
+      .btn[hidden],
+      button[hidden],
+      [hidden] {
+        display: none !important;
+      }
+      button:disabled,
+      .btn.is-disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        margin-top: 1.2rem;
+        border-radius: 28px;
+        background: var(--hero-grad);
+        color: #fff;
+        padding: clamp(1.6rem, 4vw, 3.2rem);
+        overflow: hidden;
+        position: relative;
+      }
+      .hero::after {
+        content: '';
+        position: absolute;
+        inset-inline-end: -120px;
+        top: -120px;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgb(255 122 26 / 0.35), transparent 65%);
+        pointer-events: none;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: clamp(1.4rem, 4vw, 3rem);
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+      .hero .lead {
+        color: rgb(255 255 255 / 0.82);
+      }
+      .eyebrow {
+        display: inline-block;
+        background: rgb(255 255 255 / 0.12);
+        border: 1px solid rgb(255 255 255 / 0.22);
+        border-radius: 999px;
+        padding: 0.25rem 0.9rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin: 0 0 1.1rem;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        margin-block: 1.4rem 1.1rem;
+      }
+      .hero-actions .btn {
+        padding: 0.8rem 1.6rem;
+        font-size: 1.05rem;
+        border-radius: 14px;
+      }
+      .hero-actions .btn.secondary {
+        color: #fff;
+        border-color: rgb(255 255 255 / 0.4);
+      }
+      .hero-chips {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+      .hero-chips li {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-weight: 600;
+        color: rgb(255 255 255 / 0.92);
+      }
+      .hero-chips .tick {
+        flex: 0 0 auto;
+        display: inline-flex;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 900;
+      }
+      .hero-visual {
+        position: relative;
+      }
+      .hero-main-img {
+        display: block;
+        width: 100%;
+        height: clamp(260px, 38vw, 430px);
+        object-fit: cover;
+        border-radius: 22px;
+        border: 1px solid rgb(255 255 255 / 0.25);
+        box-shadow: var(--shadow-lg);
+      }
+      .hero-mini {
+        margin: 0;
+        position: absolute;
+        inset-inline-start: -14px;
+        bottom: 54px;
+        width: 42%;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 3px solid #fff;
+        box-shadow: var(--shadow-lg);
+        transform: rotate(-3deg);
+      }
+      .hero-mini img {
+        display: block;
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+      }
+      .hero-badge {
+        margin: 0;
+        position: absolute;
+        inset-inline-end: 14px;
+        bottom: -16px;
+        background: #fff;
+        color: var(--ink);
+        border-radius: 14px;
+        padding: 0.65rem 1rem;
+        box-shadow: var(--shadow-lg);
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+      }
+      .hero-badge .dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: 0 0 auto;
+      }
+
+      /* ---------- techniques strip ---------- */
+      .strip {
+        margin-top: 1.2rem;
+        background: var(--ink);
+        color: #fff;
+        border-radius: 18px;
+        padding: 0.9rem 0;
+        overflow: hidden;
+      }
+      .strip-track {
+        direction: ltr;
+        display: flex;
+        width: max-content;
+        animation: strip-scroll 26s linear infinite;
+      }
+      .strip:hover .strip-track {
+        animation-play-state: paused;
+      }
+      .strip ul {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0 1.25rem;
+        font-weight: 800;
+        font-size: 1.05rem;
+        white-space: nowrap;
+      }
+      .strip li::before {
+        content: '✦ ';
+        color: var(--accent);
+      }
+      @keyframes strip-scroll {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ---------- cards & services ---------- */
+      .cards {
+        display: grid;
+        gap: 1.1rem;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.1rem;
+      }
+      .service-card {
+        background: #fff;
+        padding: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+      .service-card img {
+        display: block;
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+      }
+      .service-card .card-body {
+        padding: 1.1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        flex: 1;
+      }
+      .service-card h3 {
+        margin: 0;
+        font-size: 1.15rem;
+      }
+      .service-card p {
+        margin: 0;
+        color: var(--muted);
+        flex: 1;
+      }
+      .card-cta {
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .card-cta:hover {
+        color: var(--accent);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        list-style: none;
+        margin: 1rem 0;
+        padding: 0;
+      }
+      .chips li {
+        background: var(--panel-warm);
+        border: 1px solid #f0ddc4;
+        border-radius: 999px;
+        padding: 0.35rem 0.95rem;
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+
+      /* ---------- work ---------- */
+      .work-card {
+        background: #fff;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .work-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+      .work-card h3 {
+        margin: 0.2rem 0 0.3rem;
+      }
+      .work-card p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .work-card figure {
+        margin: 0 0 0.8rem;
+      }
+      .work-media img {
+        display: block;
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
+        background: #f7f9fa;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        transition: transform 0.3s ease;
+      }
+      .work-card:hover .work-media img {
+        transform: scale(1.03);
+      }
+      .work-media {
+        overflow: hidden;
+        border-radius: 12px;
+      }
+
+      /* ---------- process ---------- */
+      .steps {
+        display: grid;
+        gap: 1.1rem;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: step;
+      }
+      .steps li {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.3rem 1.1rem 1.1rem;
+        counter-increment: step;
+        position: relative;
+      }
+      .steps li::before {
+        content: counter(step);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--brand);
+        color: #fff;
+        font-weight: 900;
+        font-size: 1.1rem;
+        margin-bottom: 0.7rem;
+      }
+      .steps strong {
+        display: block;
+        font-size: 1.08rem;
+        margin-bottom: 0.3rem;
+      }
+      .steps span {
+        color: var(--muted);
+      }
+
+      /* ---------- quote form ---------- */
+      .quote-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 1.2rem;
+        align-items: start;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.3rem;
+      }
+      .grid-form {
+        display: grid;
+        gap: 0.9rem;
+      }
+      .grid-form label {
+        display: grid;
+        gap: 0.3rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+      .grid-form input,
+      .grid-form select,
+      .grid-form textarea {
+        font-weight: 400;
+        width: 100%;
+      }
+      .form-errors {
+        color: #b3261e;
+        font-weight: 700;
+        margin: 0;
+        min-height: 1.4em;
+      }
+      .side-panel {
+        background: var(--navy);
+        color: #fff;
+        border-radius: var(--radius);
+        padding: 1.3rem;
+      }
+      .side-panel a {
+        color: #ffb37a;
+      }
+      .side-panel .btn {
+        color: #fff;
+        margin-block: 0.6rem 1rem;
+      }
+      .side-steps {
+        margin: 0.6rem 0 1rem;
+        padding-inline-start: 1.2rem;
+        display: grid;
+        gap: 0.5rem;
+        color: rgb(255 255 255 / 0.88);
+      }
+      .side-contact {
+        display: grid;
+        gap: 0.3rem;
+        font-size: 0.95rem;
+        margin: 0;
+      }
+
+      /* ---------- faq ---------- */
+      details {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0.9rem 1.1rem;
+        margin-bottom: 0.8rem;
+        background: #fff;
+      }
+      details summary {
+        font-weight: 800;
+        cursor: pointer;
+      }
+      details p {
+        color: var(--muted);
+        margin: 0.5rem 0 0.2rem;
+      }
+
+      /* ---------- dialog ---------- */
+      dialog {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 1.5rem;
+        width: min(100% - 2rem, 620px);
+        box-shadow: var(--shadow-lg);
+      }
+      dialog::backdrop {
+        background: rgb(14 23 38 / 0.55);
+      }
+      .quote-meta {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.35rem 1rem;
+        margin-block: 1rem;
+      }
+      .quote-meta dt {
+        font-weight: 800;
+        color: var(--ink-soft);
+      }
+      .quote-meta dd {
+        margin: 0;
+      }
+      .disclaimer {
+        background: var(--accent-soft);
+        border: 1px solid #f0ddc4;
+        border-radius: 12px;
+        padding: 0.7rem 0.9rem;
+        font-size: 0.92rem;
+      }
+      .dialog-actions {
+        display: grid;
+        gap: 0.8rem;
+        margin-top: 1.2rem;
+      }
+      .dialog-actions .check {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+        font-weight: 600;
+      }
+
+      /* ---------- floating & mobile cta ---------- */
+      .wa-float {
+        position: fixed;
+        inset-inline-end: 1rem;
+        bottom: 1rem;
+        z-index: 60;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #128c4b;
+        color: #fff;
+        border-radius: 999px;
+        padding: 0.7rem 1.1rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: var(--shadow-lg);
+      }
+      .wa-float svg {
+        width: 22px;
+        height: 22px;
+      }
+      .wa-float:hover {
+        background: #0e7540;
+      }
+      .mobile-cta {
+        display: none;
+      }
+
+      /* ---------- footer ---------- */
+      .site-footer {
+        border-top: 1px solid var(--line);
+        padding-block: 2rem 1.4rem;
+        margin-top: 1rem;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.2rem;
+      }
+      .footer-grid h3 {
+        margin-top: 0;
+      }
+      .footer-grid ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.4rem;
+      }
+      .footer-grid a {
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .footer-grid p {
+        color: var(--muted);
+        margin: 0.3rem 0 0;
+      }
+      .fine {
+        color: var(--muted);
+        font-size: 0.88rem;
+        border-top: 1px solid var(--line);
+        margin-top: 1.4rem;
+        padding-top: 1rem;
+      }
+
+      /* ---------- reveal (JS enhancement only) ---------- */
+      .reveal-on .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.55s ease,
+          transform 0.55s ease;
+      }
+      .reveal-on .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 860px) {
+        .hero-grid,
+        .quote-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          margin-top: 0.8rem;
+        }
+        .hero-mini {
+          inset-inline-start: 8px;
+        }
+        .wa-float {
+          bottom: 5.2rem;
+        }
+        .mobile-cta {
+          position: fixed;
+          inset-inline: 0;
+          bottom: 0;
+          z-index: 55;
+          display: flex;
+          gap: 0.6rem;
+          padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+          background: rgb(255 255 255 / 0.96);
+          backdrop-filter: blur(10px);
+          border-top: 1px solid var(--line);
+        }
+        .mobile-cta .btn {
+          flex: 1;
+        }
+        .mobile-cta .btn.secondary {
+          background: #fff;
+          color: var(--ink);
+        }
+        body {
+          padding-bottom: 4.6rem;
+        }
+        section {
+          padding-block: 1.6rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .strip-track {
+          animation: none;
+        }
+        .reveal-on .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .service-card:hover,
+        .work-card:hover,
+        button:hover,
+        .btn:hover {
+          transform: none;
+        }
+        .work-card:hover .work-media img {
+          transform: none;
+        }
+      }
+
+      @media print {
+        .site-header,
+        .wa-float,
+        .mobile-cta,
+        .preview-bar,
+        .dialog-actions,
+        .hero-actions {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى الرئيسي</a>
+
+    <div class="preview-bar" id="preview-bar" role="note">
+      <div class="preview-bar-inner">
+        <p data-i18n="notice">
+          نسخة معاينة مستقلة: الشعار النصي هنا مؤقت لحين استلام ملفات الشعار والدليل الرسمية، ولم
+          تُنشر على أي نطاق أو استضافة بعد.
+        </p>
+        <button
+          type="button"
+          class="preview-close"
+          id="preview-close"
+          aria-label="إخفاء تنبيه المعاينة"
+          data-i18n-aria="notice.close"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#main" aria-label="CELIA.PRO">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span dir="ltr">CELIA<span class="dot-pro">.PRO</span></span>
+      </a>
+      <nav id="main-nav" aria-label="التنقل الرئيسي" data-i18n-aria="nav.label">
+        <a href="#services" data-i18n="nav.services">الخدمات</a>
+        <a href="#work" data-i18n="nav.work">الأعمال</a>
+        <a href="#process" data-i18n="nav.process">طريقة الطلب</a>
+        <a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a>
+        <button
+          type="button"
+          class="lang-toggle btn-small"
+          id="lang-toggle"
+          aria-label="Switch language to English"
+        >
+          English
+        </button>
+        <a class="btn btn-small header-cta" href="#quote" data-i18n="nav.quote">اطلب عرض سعر</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow" data-i18n="hero.eyebrow">CELIA.PRO · القاهرة، مصر</p>
+            <h1 data-i18n="hero.title">
+              تصميم وطباعة ملابس تليق بعلامتك، من الفكرة إلى القطعة الجاهزة
+            </h1>
+            <p class="lead" data-i18n="hero.lead">
+              في CELIA.PRO نجمع تصميم الجرافيك وطباعة الملابس في مكان واحد: الطباعة بالشاشة
+              الحريرية، وDTF، وتصميم الملابس والمنتجات — للشركات والفرق والفعاليات والأفراد في
+              القاهرة. السعر والموعد يُؤكَّدان معك كتابةً قبل بدء الإنتاج.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-accent" href="#quote" data-i18n="hero.ctaQuote">اطلب عرض سعر</a>
+              <a class="btn secondary" href="#work" data-i18n="hero.ctaWork">شاهد الأعمال</a>
+            </div>
+            <ul class="hero-chips">
+              <li>
+                <span class="tick" aria-hidden="true">✓</span>
+                <span data-i18n="hero.chip1">تصميم وطباعة في مكان واحد وبنقطة تواصل واحدة</span>
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">✓</span>
+                <span data-i18n="hero.chip2">تقنية الطباعة تُختار حسب القطعة والتصميم والكمية</span>
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">✓</span>
+                <span data-i18n="hero.chip3"
+                  >لا يبدأ الإنتاج إلا بعد اعتمادك التصميم والسعر كتابةً</span
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="hero-visual">
+            <img
+              class="hero-main-img"
+              src="../apps/web/public/work/work-amaretto-coffee-tee.jpg"
+              alt="تيشيرت أوفر سايز كحلي برسمة قهوة من الأمام والخلف"
+              data-i18n-alt="hero.imgAlt"
+              width="713"
+              height="514"
+            />
+            <figure class="hero-mini" aria-hidden="true">
+              <img
+                src="../apps/web/public/work/work-kids-cartoon-tee.jpg"
+                alt=""
+                width="1037"
+                height="633"
+              />
+            </figure>
+            <p class="hero-badge">
+              <span class="dot" aria-hidden="true"></span>
+              <span data-i18n="hero.badge">تصميم + طباعة، في مكان واحد</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="strip" aria-hidden="true">
+        <div class="strip-track">
+          <ul>
+            <li>Screen printing</li>
+            <li>DTF</li>
+            <li>Vinyl</li>
+            <li>Plastisol</li>
+            <li>Foam</li>
+            <li>Rubber</li>
+            <li>Water-based</li>
+          </ul>
+          <ul>
+            <li>Screen printing</li>
+            <li>DTF</li>
+            <li>Vinyl</li>
+            <li>Plastisol</li>
+            <li>Foam</li>
+            <li>Rubber</li>
+            <li>Water-based</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <section id="services">
+        <div class="section-head reveal">
+          <p class="section-eyebrow" data-i18n="services.eyebrow">ماذا نقدّم</p>
+          <h2 data-i18n="services.title">الخدمات</h2>
+          <p class="lead" data-i18n="services.lead">
+            ثلاث خدمات رئيسية تغطّي ما تحتاجه قطعة الملابس من أول رسمة حتى آخر طبعة.
+          </p>
+        </div>
+        <div class="cards">
+          <article class="card service-card reveal">
+            <img
+              src="../apps/web/public/work/work-oversized-back-print.jpg"
+              alt="تيشيرت أوفر سايز من الخلف بطبعة كبيرة ملونة، بجانب الرسمة المسطحة"
+              data-i18n-alt="svc1.alt"
+              width="867"
+              height="584"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3 data-i18n="svc1.title">الطباعة بالشاشة الحريرية</h3>
+              <p data-i18n="svc1.text">
+                طباعة على التيشيرتات والهوديز وملابس العمل والفرق والفعاليات. نتفق معك على الخامة
+                وعدد ألوان التصميم ومواضع الطباعة (أمام، ظهر، أكمام) قبل أي تنفيذ.
+              </p>
+              <a class="card-cta" href="#quote" data-service-set="screen" data-i18n="svc1.cta">
+                اطبع تصميمك بالشاشة الحريرية ←
+              </a>
+            </div>
+          </article>
+          <article class="card service-card reveal">
+            <img
+              src="../apps/web/public/work/work-kids-cartoon-tee.jpg"
+              alt="تيشيرت أطفال أبيض بطبعة كرتونية ملونة، معروضًا على قطعة وبجانبه الرسمة المسطحة"
+              data-i18n-alt="svc2.alt"
+              width="1037"
+              height="633"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3 data-i18n="svc2.title">الطباعة بـ DTF</h3>
+              <p data-i18n="svc2.text">
+                تنفيذ للتصاميم متعددة الألوان والتفاصيل على قطع ملابس مختلفة الخامات. نؤكد معك
+                ملاءمة التقنية لخامة القطعة وتصميمك ضمن عرض السعر قبل التنفيذ.
+              </p>
+              <a class="card-cta" href="#quote" data-service-set="dtf" data-i18n="svc2.cta">
+                اسأل عن DTF لتصميمك ←
+              </a>
+            </div>
+          </article>
+          <article class="card service-card reveal">
+            <img
+              src="../apps/web/public/work/work-cartoon-tee-design.jpg"
+              alt="تصميم جرافيك لتيشيرت بشخصية كرتونية وحروف كبيرة وملاحظات تصميم مرقمة"
+              data-i18n-alt="svc3.alt"
+              width="664"
+              height="562"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3 data-i18n="svc3.title">تصميم الملابس والمنتجات</h3>
+              <p data-i18n="svc3.text">
+                شعارات ورسومات وحروف مصممة خصيصًا للملابس من الأمام والخلف والأكمام، وتجهيز الملف
+                للطباعة. لديك تصميم جاهز؟ أرسله وسنقول لك بصراحة ما يحتاجه قبل الطباعة.
+              </p>
+              <a class="card-cta" href="#quote" data-service-set="design" data-i18n="svc3.cta">
+                ابدأ بتصميم جديد ←
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="reveal" data-i18n="tech.title">تقنيات طباعة أخرى متاحة</h3>
+        <ul class="chips reveal" data-i18n-aria="tech.label" aria-label="تقنيات الطباعة">
+          <li>سلك سكرين</li>
+          <li>فوم</li>
+          <li>رابر</li>
+          <li>مائي</li>
+          <li>بلاستيزول</li>
+          <li>فينيل</li>
+          <li dir="ltr">DTF</li>
+        </ul>
+        <p class="note reveal" data-i18n="tech.note">
+          التقنية المناسبة تتوقف على نوع القطعة والتصميم وعدد الألوان والكمية — نوصي بها ونؤكدها معك
+          عند طلب عرض السعر.
+        </p>
+      </section>
+
+      <!-- Work -->
+      <section id="work">
+        <div class="section-head reveal">
+          <p class="section-eyebrow" data-i18n="work.eyebrow">معرض الأعمال</p>
+          <h2 data-i18n="work.title">نماذج من أعمالنا</h2>
+          <p class="note" data-i18n="work.note">
+            نماذج حقيقية من تصاميم ملابس ومطبوعات قمنا بتنفيذها. أخبرنا بالقطعة والتصميم اللذين في
+            ذهنك وسنؤكد لك تقنية الطباعة المناسبة ضمن عرض السعر. الرسومات الكرتونية في بعض الأعمال
+            أُعيد رسمها وتصميمها من جديد مع إضافات ولمسات خاصة بنا.
+          </p>
+        </div>
+        <div class="cards work-grid">
+          <article class="card work-card reveal">
+            <figure class="work-media">
+              <img
+                src="../apps/web/public/work/work-cartoon-tee-design.jpg"
+                alt="تصميم جرافيك لتيشيرت بشخصية كرتونية وحروف كبيرة وملاحظات تصميم مرقمة"
+                data-i18n-alt="w1.alt"
+                width="664"
+                height="562"
+                loading="lazy"
+              />
+            </figure>
+            <h3 data-i18n="w1.title">تصميم تيشيرت برسمة كرتونية</h3>
+            <p data-i18n="w1.text">
+              رسمة كاملة للقطعة تجمع شخصية كرتونية وحروفًا كبيرة وتفاصيل مكتوبة.
+            </p>
+          </article>
+          <article class="card work-card reveal">
+            <figure class="work-media">
+              <img
+                src="../apps/web/public/work/work-kids-cartoon-tee.jpg"
+                alt="تيشيرت أطفال أبيض بطبعة كرتونية ملونة، معروضًا على قطعة وبجانبه الرسمة المسطحة"
+                data-i18n-alt="w2.alt"
+                width="1037"
+                height="633"
+                loading="lazy"
+              />
+            </figure>
+            <h3 data-i18n="w2.title">تيشيرت أطفال بطبعة كرتونية</h3>
+            <p data-i18n="w2.text">
+              تصميم كرتوني ملون معروض على القطعة نفسها وبجانبه الرسمة المسطحة.
+            </p>
+          </article>
+          <article class="card work-card reveal">
+            <figure class="work-media">
+              <img
+                src="../apps/web/public/work/work-oversized-back-print.jpg"
+                alt="تيشيرت أوفر سايز من الخلف بطبعة كبيرة ملونة، بجانب الرسمة المسطحة"
+                data-i18n-alt="w3.alt"
+                width="867"
+                height="584"
+                loading="lazy"
+              />
+            </figure>
+            <h3 data-i18n="w3.title">طبعة ظهر لتيشيرت أوفر سايز</h3>
+            <p data-i18n="w3.text">رسمة ظهر كبيرة تجمع رسمًا وحروفًا، معروضة ملبوسة ومسطحة.</p>
+          </article>
+          <article class="card work-card reveal">
+            <figure class="work-media">
+              <img
+                src="../apps/web/public/work/work-stay-golden-tank.jpg"
+                alt="تانك توب خضراء بحروف ونقوش نجوم، من الأمام والخلف"
+                data-i18n-alt="w4.alt"
+                width="1400"
+                height="932"
+                loading="lazy"
+              />
+            </figure>
+            <h3 data-i18n="w4.title">رسمة تانك توب من الأمام والخلف</h3>
+            <p data-i18n="w4.text">تصميم يعتمد على الحروف مع نجوم، مصمم لوجهي القطعة معًا.</p>
+          </article>
+          <article class="card work-card reveal">
+            <figure class="work-media">
+              <img
+                src="../apps/web/public/work/work-kids-design-sheet.jpg"
+                alt="شيت تصاميم يضم عدة رسومات لملابس أطفال بألوان مختلفة"
+                data-i18n-alt="w5.alt"
+                width="1105"
+                height="1400"
+                loading="lazy"
+              />
+            </figure>
+            <h3 data-i18n="w5.title">شيت تصاميم ملابس أطفال</h3>
+            <p data-i18n="w5.text">مجموعة رسومات لملابس أطفال مُعدّة بعدة تصاميم وخيارات ألوان.</p>
+          </article>
+          <article class="card work-card reveal">
+            <figure class="work-media">
+              <img
+                src="../apps/web/public/work/work-boys-shorts-set.jpg"
+                alt="تصاميم طقم أولادي قطعتين (تيشيرت وشورت) برسومات رياضية بعدة ألوان"
+                data-i18n-alt="w6.alt"
+                width="1400"
+                height="952"
+                loading="lazy"
+              />
+            </figure>
+            <h3 data-i18n="w6.title">تصاميم أطقم أولادي من قطعتين</h3>
+            <p data-i18n="w6.text">رسومات متطابقة لتيشيرت وشورت مُعدّة بعدة خيارات ألوان.</p>
+          </article>
+          <article class="card work-card reveal">
+            <figure class="work-media">
+              <img
+                src="../apps/web/public/work/work-amaretto-coffee-tee.jpg"
+                alt="تيشيرت أوفر سايز كحلي برسمة قهوة من الأمام والخلف"
+                data-i18n-alt="w7.alt"
+                width="713"
+                height="514"
+                loading="lazy"
+              />
+            </figure>
+            <h3 data-i18n="w7.title">تصميم تيشيرت أوفر سايز من الأمام والخلف</h3>
+            <p data-i18n="w7.text">رسمة مستوحاة من القهوة مصممة لوجهي القطعة معًا.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section id="process">
+        <div class="section-head reveal">
+          <p class="section-eyebrow" data-i18n="process.eyebrow">خطوة بخطوة</p>
+          <h2 data-i18n="process.title">طريقة الطلب</h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal">
+            <strong data-i18n="p1.title">اختر المنتج</strong>
+            <span data-i18n="p1.text">
+              تيشيرت، هودي، ملابس عمل، أو ملابس لفريق أو فعالية — أو أي قطعة أخرى في ذهنك.
+            </span>
+          </li>
+          <li class="reveal">
+            <strong data-i18n="p2.title">حدّد المواصفات</strong>
+            <span data-i18n="p2.text">
+              المقاسات، الألوان، الكمية التقريبية، ومواضع الطباعة (أمام / ظهر / أكمام).
+            </span>
+          </li>
+          <li class="reveal">
+            <strong data-i18n="p3.title">أرسل التصميم</strong>
+            <span data-i18n="p3.text">
+              أرفق ملف التصميم الجاهز في رسالة واتساب، أو اطلب مساعدتنا في التصميم من البداية.
+            </span>
+          </li>
+          <li class="reveal">
+            <strong data-i18n="p4.title">اطلب عرض السعر</strong>
+            <span data-i18n="p4.text">
+              نؤكد السعر والموعد كتابةً، ولا يبدأ الإنتاج إلا بعد اعتمادك التصميم النهائي.
+            </span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Quote -->
+      <section id="quote">
+        <div class="section-head reveal">
+          <p class="section-eyebrow" data-i18n="quote.eyebrow">احصل على سعرك</p>
+          <h2 data-i18n="quote.title">اطلب عرض سعر</h2>
+          <p class="lead" data-i18n="quote.lead">
+            املأ النموذج المختصر وعاين ملخص طلبك. لا يُحفظ شيء على هذا الموقع ولا تُرسل أي رسالة
+            تلقائيًا: أنت من يرسل الملخص بنفسه عبر واتساب أو البريد، ويمكنك إرفاق ملف التصميم داخل
+            الرسالة. سنرد عليك بالسعر والموعد المؤكدين لطلبك.
+          </p>
+        </div>
+        <div class="quote-grid">
+          <form id="lead-form" class="panel grid-form" novalidate>
+            <label>
+              <span data-i18n="f.name">الاسم</span>
+              <input
+                id="lead-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                maxlength="80"
+              />
+            </label>
+            <label>
+              <span data-i18n="f.contact">وسيلة التواصل (بريد إلكتروني أو هاتف مع كود الدولة)</span>
+              <input id="lead-contact" name="contact" type="text" inputmode="email" required />
+            </label>
+            <label>
+              <span data-i18n="f.service">الخدمة المطلوبة</span>
+              <select id="lead-service" name="service" required>
+                <option value="" disabled selected data-i18n="f.choose">اختر…</option>
+                <option value="screen" data-i18n="f.service.screen">
+                  الطباعة بالشاشة الحريرية (سلك سكرين)
+                </option>
+                <option value="dtf" data-i18n="f.service.dtf">الطباعة بـ DTF</option>
+                <option value="design" data-i18n="f.service.design">تصميم ملابس / منتجات</option>
+                <option value="discuss" data-i18n="f.service.discuss">
+                  أحتاج مناقشة الفكرة أولًا
+                </option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="f.garment">نوع القطعة</span>
+              <select id="lead-garment" name="garment" required>
+                <option value="" disabled selected data-i18n="f.choose2">اختر…</option>
+                <option value="tshirt" data-i18n="f.garment.tshirt">تيشيرتات</option>
+                <option value="hoodie" data-i18n="f.garment.hoodie">هوديز</option>
+                <option value="workwear" data-i18n="f.garment.workwear">ملابس عمل / زي موحد</option>
+                <option value="team" data-i18n="f.garment.team">ملابس فريق أو فعالية</option>
+                <option value="other" data-i18n="f.garment.other">
+                  قطعة أخرى (اذكرها في الملاحظة)
+                </option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="f.quantity">الكمية التقريبية</span>
+              <input
+                id="lead-quantity"
+                name="quantity"
+                type="text"
+                inputmode="numeric"
+                data-i18n-ph="f.quantityPh"
+                placeholder="مثال: 50"
+                required
+                maxlength="30"
+              />
+            </label>
+            <label>
+              <span data-i18n="f.needed">الموعد المطلوب (اختياري)</span>
+              <input id="lead-needed" name="neededBy" type="date" />
+            </label>
+            <label>
+              <span data-i18n="f.design">حالة التصميم</span>
+              <select id="lead-design" name="designStatus" required>
+                <option value="" disabled selected data-i18n="f.choose3">اختر…</option>
+                <option value="ready" data-i18n="f.design.ready">لديّ تصميم جاهز</option>
+                <option value="need-design" data-i18n="f.design.need">
+                  أحتاج مساعدة في التصميم
+                </option>
+                <option value="discuss" data-i18n="f.design.discuss">
+                  أريد مناقشة الفكرة أولًا
+                </option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="f.note">ملاحظة (اختياري): المقاسات أو الألوان أو مواضع الطباعة</span>
+              <textarea
+                id="lead-message"
+                name="message"
+                maxlength="500"
+                data-i18n-ph="f.notePh"
+                placeholder="أي تفاصيل تساعدنا نرد بسعر أدق…"
+              ></textarea>
+            </label>
+            <button type="submit" data-i18n="f.submit">عاين ملخص الطلب</button>
+            <p id="lead-errors" class="form-errors" role="alert"></p>
+          </form>
+
+          <aside
+            class="side-panel reveal"
+            data-i18n-aria="side.label"
+            aria-label="ماذا يحدث بعد إرسال الطلب"
+          >
+            <h3 data-i18n="side.title">ماذا يحدث بعد الإرسال؟</h3>
+            <ol class="side-steps">
+              <li data-i18n="side.s1">
+                ترسل الملخص بنفسك — وأرفق ملف التصميم داخل واتساب أو البريد إن وُجد.
+              </li>
+              <li data-i18n="side.s2">
+                نناقش معك القطعة والتقنية والألوان والكمية ومواضع الطباعة.
+              </li>
+              <li data-i18n="side.s3">
+                تستلم السعر والموعد المؤكدين كتابةً، وتعتمد التصميم النهائي قبل بدء الإنتاج.
+              </li>
+            </ol>
+            <p data-i18n="side.talk">تفضّل الحديث أولًا؟ راسلنا على واتساب:</p>
+            <a
+              class="btn btn-accent wa-link"
+              href="https://wa.me/201126212452"
+              target="_blank"
+              rel="noopener"
+              data-i18n="side.whatsapp"
+            >
+              تحدث على واتساب
+            </a>
+            <p class="side-contact">
+              <span>
+                <span data-i18n="side.waLabel">واتساب:</span>
+                <a href="https://wa.me/201126212452" dir="ltr">+20 11 2621 2452</a>
+              </span>
+              <span>
+                <span data-i18n="side.mailLabel">البريد الإلكتروني:</span>
+                <a href="mailto:sayedelazameydesign@gmail.com">sayedelazameydesign@gmail.com</a>
+              </span>
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="section-head reveal">
+          <p class="section-eyebrow" data-i18n="faq.eyebrow">معلومات مفيدة</p>
+          <h2 data-i18n="faq.title">الأسئلة الشائعة</h2>
+        </div>
+        <details class="reveal">
+          <summary data-i18n="q1">هل توجد أسعار منشورة أو حد أدنى للكمية؟</summary>
+          <p data-i18n="a1">
+            لا ننشر أسعارًا أو حدًا أدنى ثابتًا، لأن السعر يعتمد على القطعة والتقنية وعدد الألوان
+            والمواضع والكمية. أرسل الكمية التقريبية وسنؤكد لك إمكانية التنفيذ والسعر كتابةً.
+          </p>
+        </details>
+        <details class="reveal">
+          <summary data-i18n="q2">ما الملف الذي تحتاجونه مني؟</summary>
+          <p data-i18n="a2">
+            أرسل ما لديك — هذه الصفحة لا تستقبل رفع ملفات، لذا تُرفق التصميم بنفسك داخل رسالة واتساب
+            أو البريد. إن لم يوجد تصميم بعد، اختر «أحتاج مساعدة في التصميم» في النموذج.
+          </p>
+        </details>
+        <details class="reveal">
+          <summary data-i18n="q3">هل يمكنكم تنفيذ تصميم جاهز لديّ؟</summary>
+          <p data-i18n="a3">
+            نعم. أرسل التصميم وسنخبرك بصراحة بما يحتاجه ليكون جاهزًا للطباعة، ونؤكد التقنية المناسبة
+            له قبل أي تنفيذ.
+          </p>
+        </details>
+        <details class="reveal">
+          <summary data-i18n="q4">كم تستغرق الطلبات وكيف أستلمها؟</summary>
+          <p data-i18n="a4">
+            المدة تتوقف على الكمية والتقنية وتُؤكَّد كتابةً مع السعر قبل الاعتماد. طريقة الاستلام أو
+            التوصيل تُتفق عليها عند تأكيد الطلب، ولا يبدأ الإنتاج إلا بعد اعتمادك التصميم النهائي.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <dialog id="quote-dialog" aria-label="ملخص الطلب">
+      <div id="quote-print"></div>
+      <div class="dialog-actions no-print">
+        <button
+          id="btn-print"
+          type="button"
+          class="secondary"
+          data-i18n="o.print"
+          style="color: var(--ink)"
+        >
+          طباعة / حفظ PDF
+        </button>
+        <label class="check">
+          <input id="consent" type="checkbox" />
+          <span data-i18n="o.consent">
+            أوافق على أن تتواصل معي CELIA.PRO بخصوص هذا الطلب، وسأرسل الرسالة بنفسي.
+          </span>
+        </label>
+        <p id="consent-hint" class="small" data-i18n="o.consentHint">
+          فعّل موافقتك لتفعيل أزرار الإرسال.
+        </p>
+        <p class="disclaimer" style="margin: 0" data-i18n="o.attachStep">
+          ملحوظة: روابط واتساب والبريد لا تُرفق الملفات تلقائيًا. بعد فتح التطبيق، أرفق صورة/ملف
+          التصميم يدويًا من زر الإرفاق ثم أرسل الرسالة.
+        </p>
+        <a
+          id="btn-whatsapp"
+          class="btn btn-accent"
+          target="_blank"
+          rel="noopener"
+          hidden
+          data-i18n="o.wa"
+        >
+          إرسال عبر واتساب (أنت من يضغط إرسال)
+        </a>
+        <a id="btn-email" class="btn" hidden data-i18n="o.mail">
+          إرسال عبر البريد (أنت من يضغط إرسال)
+        </a>
+        <button
+          id="btn-close"
+          type="button"
+          class="secondary"
+          style="color: var(--ink)"
+          data-i18n="o.close"
+        >
+          إغلاق
+        </button>
+      </div>
+    </dialog>
+
+    <a
+      class="wa-float"
+      href="https://wa.me/201126212452"
+      target="_blank"
+      rel="noopener"
+      data-i18n-aria="float.label"
+      aria-label="تحدث مع CELIA.PRO على واتساب"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path
+          d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.6.4 0 .1 0 .6-.2 1.1z"
+        />
+      </svg>
+      <span data-i18n="float.wa">واتساب</span>
+    </a>
+
+    <div class="mobile-cta">
+      <a class="btn btn-accent" href="#quote" data-i18n="mobile.quote">اطلب عرض سعر</a>
+      <a
+        class="btn secondary"
+        href="https://wa.me/201126212452"
+        target="_blank"
+        rel="noopener"
+        data-i18n="mobile.wa"
+      >
+        واتساب
+      </a>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <h3 dir="ltr">CELIA<span style="color: var(--accent)">.PRO</span></h3>
+          <p data-i18n="footer.desc">
+            طباعة ملابس وتصميم جرافيك للشركات والفرق والفعاليات والأفراد — القاهرة، مصر.
+          </p>
+        </div>
+        <div>
+          <h3 data-i18n="footer.explore">استكشف</h3>
+          <ul>
+            <li><a href="#services" data-i18n="nav.services">الخدمات</a></li>
+            <li><a href="#work" data-i18n="nav.work">الأعمال</a></li>
+            <li><a href="#process" data-i18n="nav.process">طريقة الطلب</a></li>
+            <li><a href="#quote" data-i18n="nav.quote">اطلب عرض سعر</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="footer.contact">التواصل</h3>
+          <ul>
+            <li>
+              <a href="https://wa.me/201126212452">
+                <span data-i18n="side.waLabel2">واتساب:</span>
+                <span dir="ltr">+20 11 2621 2452</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:sayedelazameydesign@gmail.com">sayedelazameydesign@gmail.com</a>
+            </li>
+            <li><span data-i18n="footer.city">القاهرة، مصر</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine" data-i18n="footer.fine">
+        © 2026 CELIA.PRO · القاهرة، مصر · صفحة معاينة مستقلة — الشعار الرسمي والنطاق الفعلي يُعتمدان
+        في مرحلة نشر منفصلة بموافقة المالك. لا تتبع ولا ملفات تعريف ارتباط في هذه النسخة.
+      </p>
+    </footer>
+
+    <script>
+      // Public contact values (already configured for the current site — see
+      // .env.example). These are not secrets; nothing is sent automatically.
+      var WHATSAPP_NUMBER = '201126212452';
+      var CONTACT_EMAIL = 'sayedelazameydesign@gmail.com';
+
+      var I18N = {
+        ar: {
+          'meta.title': 'CELIA.PRO | طباعة ملابس وتصميم جرافيك في القاهرة',
+          'meta.desc':
+            'CELIA.PRO — طباعة بالشاشة الحريرية وDTF وتصميم ملابس ومنتجات في القاهرة. اطلب عرض سعر عبر واتساب أو البريد الإلكتروني.',
+          skip: 'تخطَّ إلى المحتوى الرئيسي',
+          notice:
+            'نسخة معاينة مستقلة: الشعار النصي هنا مؤقت لحين استلام ملفات الشعار والدليل الرسمية، ولم تُنشر على أي نطاق أو استضافة بعد.',
+          'notice.close': 'إخفاء تنبيه المعاينة',
+          'nav.label': 'التنقل الرئيسي',
+          'nav.services': 'الخدمات',
+          'nav.work': 'الأعمال',
+          'nav.process': 'طريقة الطلب',
+          'nav.faq': 'الأسئلة الشائعة',
+          'nav.quote': 'اطلب عرض سعر',
+          'hero.eyebrow': 'CELIA.PRO · القاهرة، مصر',
+          'hero.title': 'تصميم وطباعة ملابس تليق بعلامتك، من الفكرة إلى القطعة الجاهزة',
+          'hero.lead':
+            'في CELIA.PRO نجمع تصميم الجرافيك وطباعة الملابس في مكان واحد: الطباعة بالشاشة الحريرية، وDTF، وتصميم الملابس والمنتجات — للشركات والفرق والفعاليات والأفراد في القاهرة. السعر والموعد يُؤكَّدان معك كتابةً قبل بدء الإنتاج.',
+          'hero.ctaQuote': 'اطلب عرض سعر',
+          'hero.ctaWork': 'شاهد الأعمال',
+          'hero.chip1': 'تصميم وطباعة في مكان واحد وبنقطة تواصل واحدة',
+          'hero.chip2': 'تقنية الطباعة تُختار حسب القطعة والتصميم والكمية',
+          'hero.chip3': 'لا يبدأ الإنتاج إلا بعد اعتمادك التصميم والسعر كتابةً',
+          'hero.badge': 'تصميم + طباعة، في مكان واحد',
+          'hero.imgAlt': 'تيشيرت أوفر سايز كحلي برسمة قهوة من الأمام والخلف',
+          'services.eyebrow': 'ماذا نقدّم',
+          'services.title': 'الخدمات',
+          'services.lead':
+            'ثلاث خدمات رئيسية تغطّي ما تحتاجه قطعة الملابس من أول رسمة حتى آخر طبعة.',
+          'svc1.title': 'الطباعة بالشاشة الحريرية',
+          'svc1.text':
+            'طباعة على التيشيرتات والهوديز وملابس العمل والفرق والفعاليات. نتفق معك على الخامة وعدد ألوان التصميم ومواضع الطباعة (أمام، ظهر، أكمام) قبل أي تنفيذ.',
+          'svc1.cta': 'اطبع تصميمك بالشاشة الحريرية ←',
+          'svc1.alt': 'تيشيرت أوفر سايز من الخلف بطبعة كبيرة ملونة، بجانب الرسمة المسطحة',
+          'svc2.title': 'الطباعة بـ DTF',
+          'svc2.text':
+            'تنفيذ للتصاميم متعددة الألوان والتفاصيل على قطع ملابس مختلفة الخامات. نؤكد معك ملاءمة التقنية لخامة القطعة وتصميمك ضمن عرض السعر قبل التنفيذ.',
+          'svc2.cta': 'اسأل عن DTF لتصميمك ←',
+          'svc2.alt':
+            'تيشيرت أطفال أبيض بطبعة كرتونية ملونة، معروضًا على قطعة وبجانبه الرسمة المسطحة',
+          'svc3.title': 'تصميم الملابس والمنتجات',
+          'svc3.text':
+            'شعارات ورسومات وحروف مصممة خصيصًا للملابس من الأمام والخلف والأكمام، وتجهيز الملف للطباعة. لديك تصميم جاهز؟ أرسله وسنقول لك بصراحة ما يحتاجه قبل الطباعة.',
+          'svc3.cta': 'ابدأ بتصميم جديد ←',
+          'svc3.alt': 'تصميم جرافيك لتيشيرت بشخصية كرتونية وحروف كبيرة وملاحظات تصميم مرقمة',
+          'tech.title': 'تقنيات طباعة أخرى متاحة',
+          'tech.label': 'تقنيات الطباعة',
+          'tech.note':
+            'التقنية المناسبة تتوقف على نوع القطعة والتصميم وعدد الألوان والكمية — نوصي بها ونؤكدها معك عند طلب عرض السعر.',
+          'work.eyebrow': 'معرض الأعمال',
+          'work.title': 'نماذج من أعمالنا',
+          'work.note':
+            'نماذج حقيقية من تصاميم ملابس ومطبوعات قمنا بتنفيذها. أخبرنا بالقطعة والتصميم اللذين في ذهنك وسنؤكد لك تقنية الطباعة المناسبة ضمن عرض السعر. الرسومات الكرتونية في بعض الأعمال أُعيد رسمها وتصميمها من جديد مع إضافات ولمسات خاصة بنا.',
+          'w1.title': 'تصميم تيشيرت برسمة كرتونية',
+          'w1.text': 'رسمة كاملة للقطعة تجمع شخصية كرتونية وحروفًا كبيرة وتفاصيل مكتوبة.',
+          'w1.alt': 'تصميم جرافيك لتيشيرت بشخصية كرتونية وحروف كبيرة وملاحظات تصميم مرقمة',
+          'w2.title': 'تيشيرت أطفال بطبعة كرتونية',
+          'w2.text': 'تصميم كرتوني ملون معروض على القطعة نفسها وبجانبه الرسمة المسطحة.',
+          'w2.alt': 'تيشيرت أطفال أبيض بطبعة كرتونية ملونة، معروضًا على قطعة وبجانبه الرسمة المسطحة',
+          'w3.title': 'طبعة ظهر لتيشيرت أوفر سايز',
+          'w3.text': 'رسمة ظهر كبيرة تجمع رسمًا وحروفًا، معروضة ملبوسة ومسطحة.',
+          'w3.alt': 'تيشيرت أوفر سايز من الخلف بطبعة كبيرة ملونة، بجانب الرسمة المسطحة',
+          'w4.title': 'رسمة تانك توب من الأمام والخلف',
+          'w4.text': 'تصميم يعتمد على الحروف مع نجوم، مصمم لوجهي القطعة معًا.',
+          'w4.alt': 'تانك توب خضراء بحروف ونقوش نجوم، من الأمام والخلف',
+          'w5.title': 'شيت تصاميم ملابس أطفال',
+          'w5.text': 'مجموعة رسومات لملابس أطفال مُعدّة بعدة تصاميم وخيارات ألوان.',
+          'w5.alt': 'شيت تصاميم يضم عدة رسومات لملابس أطفال بألوان مختلفة',
+          'w6.title': 'تصاميم أطقم أولادي من قطعتين',
+          'w6.text': 'رسومات متطابقة لتيشيرت وشورت مُعدّة بعدة خيارات ألوان.',
+          'w6.alt': 'تصاميم طقم أولادي قطعتين (تيشيرت وشورت) برسومات رياضية بعدة ألوان',
+          'w7.title': 'تصميم تيشيرت أوفر سايز من الأمام والخلف',
+          'w7.text': 'رسمة مستوحاة من القهوة مصممة لوجهي القطعة معًا.',
+          'w7.alt': 'تيشيرت أوفر سايز كحلي برسمة قهوة من الأمام والخلف',
+          'process.eyebrow': 'خطوة بخطوة',
+          'process.title': 'طريقة الطلب',
+          'p1.title': 'اختر المنتج',
+          'p1.text': 'تيشيرت، هودي، ملابس عمل، أو ملابس لفريق أو فعالية — أو أي قطعة أخرى في ذهنك.',
+          'p2.title': 'حدّد المواصفات',
+          'p2.text': 'المقاسات، الألوان، الكمية التقريبية، ومواضع الطباعة (أمام / ظهر / أكمام).',
+          'p3.title': 'أرسل التصميم',
+          'p3.text':
+            'أرفق ملف التصميم الجاهز في رسالة واتساب، أو اطلب مساعدتنا في التصميم من البداية.',
+          'p4.title': 'اطلب عرض السعر',
+          'p4.text': 'نؤكد السعر والموعد كتابةً، ولا يبدأ الإنتاج إلا بعد اعتمادك التصميم النهائي.',
+          'quote.eyebrow': 'احصل على سعرك',
+          'quote.title': 'اطلب عرض سعر',
+          'quote.lead':
+            'املأ النموذج المختصر وعاين ملخص طلبك. لا يُحفظ شيء على هذا الموقع ولا تُرسل أي رسالة تلقائيًا: أنت من يرسل الملخص بنفسه عبر واتساب أو البريد، ويمكنك إرفاق ملف التصميم داخل الرسالة. سنرد عليك بالسعر والموعد المؤكدين لطلبك.',
+          'f.name': 'الاسم',
+          'f.contact': 'وسيلة التواصل (بريد إلكتروني أو هاتف مع كود الدولة)',
+          'f.service': 'الخدمة المطلوبة',
+          'f.choose': 'اختر…',
+          'f.choose2': 'اختر…',
+          'f.choose3': 'اختر…',
+          'f.service.screen': 'الطباعة بالشاشة الحريرية (سلك سكرين)',
+          'f.service.dtf': 'الطباعة بـ DTF',
+          'f.service.design': 'تصميم ملابس / منتجات',
+          'f.service.discuss': 'أحتاج مناقشة الفكرة أولًا',
+          'f.garment': 'نوع القطعة',
+          'f.garment.tshirt': 'تيشيرتات',
+          'f.garment.hoodie': 'هوديز',
+          'f.garment.workwear': 'ملابس عمل / زي موحد',
+          'f.garment.team': 'ملابس فريق أو فعالية',
+          'f.garment.other': 'قطعة أخرى (اذكرها في الملاحظة)',
+          'f.quantity': 'الكمية التقريبية',
+          'f.quantityPh': 'مثال: 50',
+          'f.needed': 'الموعد المطلوب (اختياري)',
+          'f.design': 'حالة التصميم',
+          'f.design.ready': 'لديّ تصميم جاهز',
+          'f.design.need': 'أحتاج مساعدة في التصميم',
+          'f.design.discuss': 'أريد مناقشة الفكرة أولًا',
+          'f.note': 'ملاحظة (اختياري): المقاسات أو الألوان أو مواضع الطباعة',
+          'f.notePh': 'أي تفاصيل تساعدنا نرد بسعر أدق…',
+          'f.submit': 'عاين ملخص الطلب',
+          'side.label': 'ماذا يحدث بعد إرسال الطلب',
+          'side.title': 'ماذا يحدث بعد الإرسال؟',
+          'side.s1': 'ترسل الملخص بنفسك — وأرفق ملف التصميم داخل واتساب أو البريد إن وُجد.',
+          'side.s2': 'نناقش معك القطعة والتقنية والألوان والكمية ومواضع الطباعة.',
+          'side.s3': 'تستلم السعر والموعد المؤكدين كتابةً، وتعتمد التصميم النهائي قبل بدء الإنتاج.',
+          'side.talk': 'تفضّل الحديث أولًا؟ راسلنا على واتساب:',
+          'side.whatsapp': 'تحدث على واتساب',
+          'side.waLabel': 'واتساب:',
+          'side.waLabel2': 'واتساب:',
+          'side.mailLabel': 'البريد الإلكتروني:',
+          'faq.eyebrow': 'معلومات مفيدة',
+          'faq.title': 'الأسئلة الشائعة',
+          q1: 'هل توجد أسعار منشورة أو حد أدنى للكمية؟',
+          a1: 'لا ننشر أسعارًا أو حدًا أدنى ثابتًا، لأن السعر يعتمد على القطعة والتقنية وعدد الألوان والمواضع والكمية. أرسل الكمية التقريبية وسنؤكد لك إمكانية التنفيذ والسعر كتابةً.',
+          q2: 'ما الملف الذي تحتاجونه مني؟',
+          a2: 'أرسل ما لديك — هذه الصفحة لا تستقبل رفع ملفات، لذا تُرفق التصميم بنفسك داخل رسالة واتساب أو البريد. إن لم يوجد تصميم بعد، اختر «أحتاج مساعدة في التصميم» في النموذج.',
+          q3: 'هل يمكنكم تنفيذ تصميم جاهز لديّ؟',
+          a3: 'نعم. أرسل التصميم وسنخبرك بصراحة بما يحتاجه ليكون جاهزًا للطباعة، ونؤكد التقنية المناسبة له قبل أي تنفيذ.',
+          q4: 'كم تستغرق الطلبات وكيف أستلمها؟',
+          a4: 'المدة تتوقف على الكمية والتقنية وتُؤكَّد كتابةً مع السعر قبل الاعتماد. طريقة الاستلام أو التوصيل تُتفق عليها عند تأكيد الطلب، ولا يبدأ الإنتاج إلا بعد اعتمادك التصميم النهائي.',
+          'o.title': 'ملخص طلبك',
+          'o.name': 'الاسم',
+          'o.contact': 'وسيلة التواصل',
+          'o.service': 'الخدمة المطلوبة',
+          'o.garment': 'نوع القطعة',
+          'o.quantity': 'الكمية التقريبية',
+          'o.needed': 'الموعد المطلوب',
+          'o.design': 'حالة التصميم',
+          'o.notes': 'ملاحظات',
+          'o.notSet': 'غير مذكور',
+          'o.disclaimer':
+            'هذا الملخص للمعاينة فقط. يُؤكَّد السعر والموعد النهائيان كتابةً مع CELIA.PRO قبل بدء الإنتاج، ولا توجد أي رسوم أو التزامات قبل هذا التأكيد.',
+          'o.attachHint':
+            'لا تُرفع ملفات هنا: أرفق ملف التصميم بنفسك داخل رسالة واتساب أو البريد بعد الضغط على زر الإرسال.',
+          'o.consent': 'أوافق على أن تتواصل معي CELIA.PRO بخصوص هذا الطلب، وسأرسل الرسالة بنفسي.',
+          'o.consentHint': 'فعّل موافقتك لتفعيل أزرار الإرسال.',
+          'o.attachStep':
+            'ملحوظة: روابط واتساب والبريد لا تُرفق الملفات تلقائيًا. بعد فتح التطبيق، أرفق صورة/ملف التصميم يدويًا من زر الإرفاق ثم أرسل الرسالة.',
+          'o.print': 'طباعة / حفظ PDF',
+          'o.wa': 'إرسال عبر واتساب (أنت من يضغط إرسال)',
+          'o.mail': 'إرسال عبر البريد (أنت من يضغط إرسال)',
+          'o.close': 'إغلاق',
+          'wa.text':
+            'مرحبًا CELIA.PRO، أود طلب عرض سعر:\nالاسم: {name}\nالخدمة: {service}\nالقطعة: {garment}\nالكمية التقريبية: {quantity}\nالموعد المطلوب: {neededBy}\nحالة التصميم: {design}\nملاحظات: {message}',
+          'mail.subject': 'طلب عرض سعر — {garment}',
+          'mail.body':
+            'مرحبًا CELIA.PRO،\n\nأود طلب عرض سعر:\nالاسم: {name}\nوسيلة التواصل: {contact}\nالخدمة: {service}\nالقطعة: {garment}\nالكمية التقريبية: {quantity}\nالموعد المطلوب: {neededBy}\nحالة التصميم: {design}\nملاحظات: {message}\n\nسأرفق ملف التصميم في ردي إن وُجد.',
+          'e.name': 'برجاء كتابة الاسم (حرفان على الأقل).',
+          'e.contact': 'برجاء كتابة بريد إلكتروني صحيح أو رقم هاتف بكود الدولة.',
+          'e.service': 'برجاء اختيار الخدمة المطلوبة.',
+          'e.garment': 'برجاء اختيار نوع القطعة.',
+          'e.quantity': 'برجاء كتابة الكمية التقريبية.',
+          'e.date': 'برجاء اختيار تاريخ صحيح أو ترك الخانة فارغة.',
+          'e.design': 'برجاء توضيح حالة التصميم.',
+          'e.message': 'الملاحظة طويلة جدًا (500 حرف كحد أقصى).',
+          'float.label': 'تحدث مع CELIA.PRO على واتساب',
+          'float.wa': 'واتساب',
+          'mobile.quote': 'اطلب عرض سعر',
+          'mobile.wa': 'واتساب',
+          'footer.desc':
+            'طباعة ملابس وتصميم جرافيك للشركات والفرق والفعاليات والأفراد — القاهرة، مصر.',
+          'footer.explore': 'استكشف',
+          'footer.contact': 'التواصل',
+          'footer.city': 'القاهرة، مصر',
+          'footer.fine':
+            '© 2026 CELIA.PRO · القاهرة، مصر · صفحة معاينة مستقلة — الشعار الرسمي والنطاق الفعلي يُعتمدان في مرحلة نشر منفصلة بموافقة المالك. لا تتبع ولا ملفات تعريف ارتباط في هذه النسخة.',
+          'lang.toggleLabel': 'التبديل إلى الإنجليزية',
+        },
+        en: {
+          'meta.title': 'CELIA.PRO | Garment Printing & Graphic Design in Cairo',
+          'meta.desc':
+            'CELIA.PRO — screen printing, DTF, and garment & product design in Cairo. Request a quote on WhatsApp or by email.',
+          skip: 'Skip to main content',
+          notice:
+            'Standalone preview: the text wordmark here is temporary until the official logo and brand-guide files arrive, and nothing has been published to any domain or host yet.',
+          'notice.close': 'Hide preview notice',
+          'nav.label': 'Main navigation',
+          'nav.services': 'Services',
+          'nav.work': 'Work',
+          'nav.process': 'How to order',
+          'nav.faq': 'FAQ',
+          'nav.quote': 'Request a quote',
+          'hero.eyebrow': 'CELIA.PRO · Cairo, Egypt',
+          'hero.title':
+            'Garment design and printing worthy of your brand, from first idea to finished piece',
+          'hero.lead':
+            'At CELIA.PRO, graphic design and garment printing live under one roof: screen printing, DTF, and garment & product design — for businesses, teams, events, and individuals in Cairo. Price and timeline are confirmed with you in writing before production starts.',
+          'hero.ctaQuote': 'Request a quote',
+          'hero.ctaWork': 'See our work',
+          'hero.chip1': 'Design and printing in one place, with one point of contact',
+          'hero.chip2': 'The print technique is chosen per garment, design, and quantity',
+          'hero.chip3':
+            'Production never starts before you approve the design and price in writing',
+          'hero.badge': 'Design + printing, one place',
+          'hero.imgAlt': 'Navy oversized T-shirt with coffee artwork, front and back views',
+          'services.eyebrow': 'What we do',
+          'services.title': 'Services',
+          'services.lead':
+            'Three core services covering everything a garment needs, from first sketch to final print.',
+          'svc1.title': 'Screen printing',
+          'svc1.text':
+            'Printing on T-shirts, hoodies, workwear, and team or event clothing. We agree the fabric, number of design colors, and print positions (front, back, sleeves) with you before anything is produced.',
+          'svc1.cta': 'Print my design by screen →',
+          'svc1.alt':
+            'Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork',
+          'svc2.title': 'DTF printing',
+          'svc2.text':
+            'For multi-color, detailed designs on garments in different fabrics. We confirm with you that the technique suits your garment and design in your quote, before production.',
+          'svc2.cta': 'Ask about DTF for my design →',
+          'svc2.alt':
+            "White kids' T-shirt with a colorful cartoon print, shown on a garment next to the flat artwork",
+          'svc3.title': 'Garment & product design',
+          'svc3.text':
+            'Logos, artwork, and lettering designed specifically for clothing — front, back, and sleeves — with the file prepared for print. Already have a design? Send it and we will tell you honestly what it needs before printing.',
+          'svc3.cta': 'Start with a new design →',
+          'svc3.alt':
+            'T-shirt graphic design with a cartoon character, big lettering, and numbered design notes',
+          'tech.title': 'Other print techniques available',
+          'tech.label': 'Print techniques',
+          'tech.note':
+            'The right technique depends on the garment, the design, the number of colors, and the quantity — we recommend it and confirm it with you in your quote.',
+          'work.eyebrow': 'Portfolio',
+          'work.title': 'Samples of our work',
+          'work.note':
+            'Real samples of garment designs and prints we have produced. Tell us the garment and design you have in mind and we will confirm the right print technique in your quote. The cartoon artwork in some pieces was redrawn and re-designed by us, with our own additions.',
+          'w1.title': 'Cartoon graphic T-shirt design',
+          'w1.text':
+            'Full garment artwork combining a cartoon character, big lettering, and slogan details.',
+          'w1.alt':
+            'T-shirt graphic design with a cartoon character, big lettering, and numbered design notes',
+          'w2.title': "Kids' T-shirt with cartoon print",
+          'w2.text': 'A colorful cartoon design presented on the garment and as flat artwork.',
+          'w2.alt':
+            "White kids' T-shirt with a colorful cartoon print, shown on a garment next to the flat artwork",
+          'w3.title': 'Oversized T-shirt back print',
+          'w3.text': 'Large back artwork mixing illustration and lettering, shown worn and flat.',
+          'w3.alt':
+            'Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork',
+          'w4.title': 'Tank-top artwork, front and back',
+          'w4.text':
+            'Typography-led design with star motifs designed for both sides of the garment.',
+          'w4.alt': 'Green tank tops with lettering and stars, front and back views',
+          'w5.title': "Kids' apparel design sheet",
+          'w5.text': 'A sheet of garment graphics prepared in several designs and colorways.',
+          'w5.alt': "A design sheet with several kids' garment graphics in different colorways",
+          'w6.title': "Boys' two-piece set designs",
+          'w6.text': 'Matching T-shirt and shorts graphics prepared in multiple color options.',
+          'w6.alt':
+            "Boys' two-piece T-shirt and shorts set designs with sport graphics in several colorways",
+          'w7.title': 'Oversized T-shirt design, front and back',
+          'w7.text': 'Coffee-themed artwork designed for both sides of the garment.',
+          'w7.alt': 'Navy oversized T-shirt with coffee artwork, front and back views',
+          'process.eyebrow': 'Step by step',
+          'process.title': 'How to order',
+          'p1.title': 'Choose the product',
+          'p1.text':
+            'T-shirts, hoodies, workwear, or team/event clothing — or any other garment you have in mind.',
+          'p2.title': 'Set the specifications',
+          'p2.text':
+            'Sizes, colors, approximate quantity, and print positions (front / back / sleeves).',
+          'p3.title': 'Send the design',
+          'p3.text':
+            'Attach your ready design file in the WhatsApp message, or ask us to help with the design from scratch.',
+          'p4.title': 'Request your quote',
+          'p4.text':
+            'We confirm price and timeline in writing, and production starts only after you approve the final design.',
+          'quote.eyebrow': 'Get your price',
+          'quote.title': 'Request a quote',
+          'quote.lead':
+            'Fill in the short form and preview your request. Nothing is stored on this page and nothing is sent automatically: you send the message yourself on WhatsApp or by email, and you can attach your design file there. We reply with the confirmed price and timeline for your order.',
+          'f.name': 'Name',
+          'f.contact': 'Email or phone (with country code)',
+          'f.service': 'Service requested',
+          'f.choose': 'Choose…',
+          'f.choose2': 'Choose…',
+          'f.choose3': 'Choose…',
+          'f.service.screen': 'Screen printing',
+          'f.service.dtf': 'DTF printing',
+          'f.service.design': 'Garment / product design',
+          'f.service.discuss': 'I would like to discuss the idea first',
+          'f.garment': 'Garment type',
+          'f.garment.tshirt': 'T-shirts',
+          'f.garment.hoodie': 'Hoodies',
+          'f.garment.workwear': 'Workwear / uniforms',
+          'f.garment.team': 'Team or event clothing',
+          'f.garment.other': 'Something else (mention it in the note)',
+          'f.quantity': 'Approximate quantity',
+          'f.quantityPh': 'For example: 50',
+          'f.needed': 'Needed by (optional)',
+          'f.design': 'Your design',
+          'f.design.ready': 'I have a ready design',
+          'f.design.need': 'I need help with the design',
+          'f.design.discuss': 'I would like to discuss the idea first',
+          'f.note': 'Note (optional): sizes, colors, or print positions',
+          'f.notePh': 'Anything that helps us quote more accurately…',
+          'f.submit': 'Preview my request',
+          'side.label': 'After you send your request',
+          'side.title': 'What happens next?',
+          'side.s1':
+            'You send the summary yourself — and attach your design file in WhatsApp or email if you have one.',
+          'side.s2':
+            'We discuss garment, technique, colors, quantity, and print positions with you.',
+          'side.s3':
+            'You receive the confirmed price and timeline in writing, then approve the final design before production.',
+          'side.talk': 'Prefer to talk first? Message us on WhatsApp:',
+          'side.whatsapp': 'Chat on WhatsApp',
+          'side.waLabel': 'WhatsApp:',
+          'side.waLabel2': 'WhatsApp:',
+          'side.mailLabel': 'Email:',
+          'faq.eyebrow': 'Good to know',
+          'faq.title': 'Frequently asked questions',
+          q1: 'Are prices or a minimum quantity published?',
+          a1: 'We deliberately publish neither: price depends on the garment, technique, number of colors and positions, and quantity. Send your approximate quantity and we will confirm feasibility and price in writing.',
+          q2: 'What file do you need from me?',
+          a2: 'Send whatever you already have — this page accepts no uploads, so you attach your design yourself inside the WhatsApp or email message. If you do not have a design yet, choose “I need help with the design” in the form.',
+          q3: 'Can you print a design I already have?',
+          a3: 'Yes. Send the design and we will tell you honestly what it needs to be print-ready, and confirm the right technique before anything is produced.',
+          q4: 'How long do orders take, and how do I receive them?',
+          a4: 'Timing depends on quantity and technique and is confirmed in writing with the price. Pickup or delivery is agreed when your order is confirmed — production starts only after you approve the final design.',
+          'o.title': 'Your request summary',
+          'o.name': 'Name',
+          'o.contact': 'Contact',
+          'o.service': 'Service requested',
+          'o.garment': 'Garment type',
+          'o.quantity': 'Approximate quantity',
+          'o.needed': 'Needed by',
+          'o.design': 'Design status',
+          'o.notes': 'Notes',
+          'o.notSet': 'Not specified',
+          'o.disclaimer':
+            'This summary is a preview only. The final price and timeline are confirmed in writing with CELIA.PRO before production — no fees or obligations apply before that confirmation.',
+          'o.attachHint':
+            'No files are uploaded here: attach your design yourself in the WhatsApp or email message after pressing a send button.',
+          'o.consent':
+            'I agree that CELIA.PRO may contact me about this request. I will send the message myself.',
+          'o.consentHint': 'Tick the consent box to enable the send buttons.',
+          'o.attachStep':
+            'Note: WhatsApp and email links cannot attach files automatically. After the app opens, attach your design image/file manually with the attach button, then send.',
+          'o.print': 'Print / save as PDF',
+          'o.wa': 'Send via WhatsApp (you press send)',
+          'o.mail': 'Send via email (you press send)',
+          'o.close': 'Close',
+          'wa.text':
+            'Hello CELIA.PRO, I would like a quote:\nName: {name}\nService: {service}\nGarment: {garment}\nApproximate quantity: {quantity}\nNeeded by: {neededBy}\nDesign status: {design}\nNotes: {message}',
+          'mail.subject': 'Quote request — {garment}',
+          'mail.body':
+            'Hello CELIA.PRO,\n\nI would like a quote:\nName: {name}\nContact: {contact}\nService: {service}\nGarment: {garment}\nApproximate quantity: {quantity}\nNeeded by: {neededBy}\nDesign status: {design}\nNotes: {message}\n\nI will attach my design file in my reply if I have one.',
+          'e.name': 'Please enter your name (at least 2 characters).',
+          'e.contact': 'Please enter a valid email or a phone number with country code.',
+          'e.service': 'Please choose the service you need.',
+          'e.garment': 'Please choose the garment type.',
+          'e.quantity': 'Please enter the approximate quantity.',
+          'e.date': 'Please pick a valid date or leave it empty.',
+          'e.design': 'Please tell us the design status.',
+          'e.message': 'That note is too long (500 characters max).',
+          'float.label': 'Chat with CELIA.PRO on WhatsApp',
+          'float.wa': 'WhatsApp',
+          'mobile.quote': 'Request a quote',
+          'mobile.wa': 'WhatsApp',
+          'footer.desc':
+            'Garment printing and graphic design for businesses, teams, events, and individuals — Cairo, Egypt.',
+          'footer.explore': 'Explore',
+          'footer.contact': 'Contact',
+          'footer.city': 'Cairo, Egypt',
+          'footer.fine':
+            '© 2026 CELIA.PRO · Cairo, Egypt · Standalone preview page — the official logo and real domain will be approved in a separate publishing step by the owner. No tracking or cookies in this version.',
+          'lang.toggleLabel': 'Switch language to Arabic',
+        },
+      };
+
+      var LANGS = ['ar', 'en'];
+      var lang = 'ar';
+      var currentLead = null;
+
+      function t(key, vars) {
+        var text = (I18N[lang] && I18N[lang][key]) || I18N.ar[key] || key;
+        if (vars) {
+          Object.keys(vars).forEach(function (k) {
+            text = text.split('{' + k + '}').join(vars[k] == null ? '' : String(vars[k]));
+          });
+        }
+        return text;
+      }
+
+      function applyLang(next) {
+        lang = LANGS.indexOf(next) >= 0 ? next : 'ar';
+        var dict = I18N[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.title = dict['meta.title'];
+        var desc = document.getElementById('meta-desc');
+        if (desc) desc.setAttribute('content', dict['meta.desc']);
+
+        document.querySelectorAll('[data-i18n]').forEach(function (node) {
+          node.textContent = t(node.getAttribute('data-i18n'));
+        });
+        document.querySelectorAll('[data-i18n-ph]').forEach(function (node) {
+          node.setAttribute('placeholder', t(node.getAttribute('data-i18n-ph')));
+        });
+        document.querySelectorAll('[data-i18n-alt]').forEach(function (node) {
+          node.setAttribute('alt', t(node.getAttribute('data-i18n-alt')));
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (node) {
+          node.setAttribute('aria-label', t(node.getAttribute('data-i18n-aria')));
+        });
+
+        var toggle = document.getElementById('lang-toggle');
+        toggle.textContent = lang === 'ar' ? 'English' : 'العربية';
+        toggle.setAttribute('aria-label', t('lang.toggleLabel'));
+
+        var dialog = document.getElementById('quote-dialog');
+        dialog.setAttribute('aria-label', t('o.title'));
+        if (currentLead) renderPreview(currentLead);
+      }
+
+      // ---------- elements ----------
+      function el(id) {
+        return document.getElementById(id);
+      }
+      var form = el('lead-form');
+      var nameInput = el('lead-name');
+      var contactInput = el('lead-contact');
+      var serviceInput = el('lead-service');
+      var garmentInput = el('lead-garment');
+      var quantityInput = el('lead-quantity');
+      var neededByInput = el('lead-needed');
+      var designInput = el('lead-design');
+      var messageInput = el('lead-message');
+      var leadErrors = el('lead-errors');
+      var dialog = el('quote-dialog');
+      var printArea = el('quote-print');
+      var consent = el('consent');
+      var consentHint = el('consent-hint');
+      var btnWhatsapp = el('btn-whatsapp');
+      var btnEmail = el('btn-email');
+
+      function optionLabel(select, value) {
+        for (var i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === value) return select.options[i].textContent;
+        }
+        return value;
+      }
+
+      function validateLead(raw) {
+        var errors = [];
+        var name = raw.name.trim();
+        var contact = raw.contact.trim();
+        var message = raw.message.trim();
+        if (name.length < 2 || name.length > 80) errors.push(t('e.name'));
+        var phone = contact.replace(/[\s()-]/g, '');
+        var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+        var isPhone = /^\+?\d{7,15}$/.test(phone);
+        if (!isEmail && !isPhone) errors.push(t('e.contact'));
+        if (!raw.service) errors.push(t('e.service'));
+        if (!raw.garment) errors.push(t('e.garment'));
+        if (raw.quantity.trim().length < 1 || raw.quantity.trim().length > 30) {
+          errors.push(t('e.quantity'));
+        }
+        if (raw.neededBy.trim() !== '') {
+          var parsed = /^\d{4}-\d{2}-\d{2}$/.test(raw.neededBy)
+            ? new Date(raw.neededBy + 'T00:00:00Z')
+            : null;
+          if (
+            !parsed ||
+            isNaN(parsed.getTime()) ||
+            parsed.toISOString().slice(0, 10) !== raw.neededBy
+          ) {
+            errors.push(t('e.date'));
+          }
+        }
+        if (!raw.designStatus) errors.push(t('e.design'));
+        if (message.length > 500) errors.push(t('e.message'));
+        if (errors.length > 0) return { ok: false, errors: errors };
+        return {
+          ok: true,
+          value: {
+            name: name,
+            contact: isEmail ? contact : phone,
+            service: raw.service,
+            garment: raw.garment,
+            quantity: raw.quantity.trim(),
+            neededBy: raw.neededBy.trim(),
+            designStatus: raw.designStatus,
+            message: message,
+          },
+        };
+      }
+
+      function messageVars(lead) {
+        return {
+          name: lead.name,
+          contact: lead.contact,
+          service: optionLabel(serviceInput, lead.service),
+          garment: optionLabel(garmentInput, lead.garment),
+          quantity: lead.quantity,
+          neededBy: lead.neededBy === '' ? t('o.notSet') : lead.neededBy,
+          design: optionLabel(designInput, lead.designStatus),
+          message: lead.message === '' ? t('o.notSet') : lead.message,
+        };
+      }
+
+      function h(tag, text, className) {
+        var node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text; // never innerHTML with user input
+        if (className) node.className = className;
+        return node;
+      }
+
+      function renderPreview(lead) {
+        var vars = messageVars(lead);
+        printArea.textContent = '';
+        printArea.appendChild(h('h2', t('o.title')));
+        var meta = h('dl', undefined, 'quote-meta');
+        function addMeta(k, v) {
+          meta.appendChild(h('dt', k));
+          meta.appendChild(h('dd', v));
+        }
+        addMeta(t('o.name'), vars.name);
+        addMeta(t('o.contact'), vars.contact);
+        addMeta(t('o.service'), vars.service);
+        addMeta(t('o.garment'), vars.garment);
+        addMeta(t('o.quantity'), vars.quantity);
+        addMeta(t('o.needed'), vars.neededBy);
+        addMeta(t('o.design'), vars.design);
+        printArea.appendChild(meta);
+        if (lead.message !== '') {
+          printArea.appendChild(h('h3', t('o.notes')));
+          printArea.appendChild(h('p', lead.message));
+        }
+        printArea.appendChild(h('p', t('o.disclaimer'), 'disclaimer'));
+        printArea.appendChild(h('p', t('o.attachHint'), 'small'));
+      }
+
+      function setLink(a, href) {
+        if (href) {
+          a.href = href;
+          a.removeAttribute('aria-disabled');
+          a.classList.remove('is-disabled');
+        } else {
+          a.removeAttribute('href');
+          a.setAttribute('aria-disabled', 'true');
+          a.classList.add('is-disabled');
+        }
+      }
+
+      /** Sending needs the visitor's consent; the visitor presses send themselves. */
+      function updateActions() {
+        var consented = currentLead !== null && consent.checked;
+        consentHint.hidden = consent.checked;
+        if (currentLead && consented) {
+          var vars = messageVars(currentLead);
+          setLink(
+            btnWhatsapp,
+            'https://wa.me/' +
+              WHATSAPP_NUMBER.replace(/\D/g, '') +
+              '?text=' +
+              encodeURIComponent(t('wa.text', vars)),
+          );
+          setLink(
+            btnEmail,
+            'mailto:' +
+              CONTACT_EMAIL +
+              '?subject=' +
+              encodeURIComponent(t('mail.subject', vars)) +
+              '&body=' +
+              encodeURIComponent(t('mail.body', vars)),
+          );
+        } else {
+          setLink(btnWhatsapp, null);
+          setLink(btnEmail, null);
+        }
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var result = validateLead({
+          name: nameInput.value,
+          contact: contactInput.value,
+          service: serviceInput.value,
+          garment: garmentInput.value,
+          quantity: quantityInput.value,
+          neededBy: neededByInput.value,
+          designStatus: designInput.value,
+          message: messageInput.value,
+        });
+        if (!result.ok) {
+          leadErrors.textContent = result.errors.join(' ');
+          return;
+        }
+        leadErrors.textContent = '';
+        currentLead = result.value;
+        renderPreview(currentLead);
+        consent.checked = false;
+        updateActions();
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
+      });
+
+      consent.addEventListener('change', updateActions);
+      el('btn-print').addEventListener('click', function () {
+        window.print();
+      });
+      el('btn-close').addEventListener('click', function () {
+        dialog.close();
+      });
+
+      // ---------- language toggle & preview bar ----------
+      el('lang-toggle').addEventListener('click', function () {
+        applyLang(lang === 'ar' ? 'en' : 'ar');
+      });
+      el('preview-close').addEventListener('click', function () {
+        el('preview-bar').hidden = true;
+      });
+
+      // ---------- service shortcuts preselect the form ----------
+      document.querySelectorAll('[data-service-set]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var value = link.getAttribute('data-service-set');
+          if (value) serviceInput.value = value;
+        });
+      });
+
+      // ---------- scroll reveal (progressive enhancement) ----------
+      var revealEls = document.querySelectorAll('.reveal');
+      if (revealEls.length > 0 && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('reveal-on');
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        revealEls.forEach(function (node) {
+          io.observe(node);
+        });
+      }
+
+      applyLang('ar');
+    </script>
+  </body>
+</html>
