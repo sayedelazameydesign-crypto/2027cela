@@ -266,21 +266,43 @@
             re-designed by us, with our own additions and touches.
           </p>
         </div>
+        <div class="work-filters" role="group" aria-label="Filter works by garment type">
+          <button type="button" class="work-filter" data-filter="all" aria-pressed="true">
+            All works
+          </button>
+          <button type="button" class="work-filter" data-filter="tshirts" aria-pressed="false">
+            T-shirts
+          </button>
+          <button type="button" class="work-filter" data-filter="kids" aria-pressed="false">
+            Kids
+          </button>
+          <button type="button" class="work-filter" data-filter="tank" aria-pressed="false">
+            Tank top
+          </button>
+        </div>
+        <p class="work-status" id="work-status" role="status"></p>
         <div class="cards work-grid">
-          <article class="card work-card reveal">
+          <article class="card work-card reveal" data-category="tshirts">
             <figure class="work-media">
-              <picture>
-                <source type="image/avif" srcset="/work/work-cartoon-tee-design.avif" />
-                <source type="image/webp" srcset="/work/work-cartoon-tee-design.webp" />
-                <img
-                  src="/work/work-cartoon-tee-design.jpg"
-                  alt="T-shirt graphic design with a cartoon character, big lettering, and numbered design notes"
-                  width="664"
-                  height="562"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <button
+                type="button"
+                class="work-zoom"
+                data-zoom
+                aria-label="Enlarge image: Cartoon graphic T-shirt design"
+              >
+                <picture>
+                  <source type="image/avif" srcset="/work/work-cartoon-tee-design.avif" />
+                  <source type="image/webp" srcset="/work/work-cartoon-tee-design.webp" />
+                  <img
+                    src="/work/work-cartoon-tee-design.jpg"
+                    alt="T-shirt graphic design with a cartoon character, big lettering, and numbered design notes"
+                    width="664"
+                    height="562"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </button>
             </figure>
             <h3>Cartoon graphic T-shirt design</h3>
             <p class="work-tag">T-shirt · Graphic design</p>
@@ -288,115 +310,157 @@
               Full garment artwork combining a cartoon character, big lettering, and slogan details.
             </p>
           </article>
-          <article class="card work-card reveal">
+          <article class="card work-card reveal" data-category="kids">
             <figure class="work-media">
-              <picture>
-                <source type="image/avif" srcset="/work/work-kids-cartoon-tee.avif" />
-                <source type="image/webp" srcset="/work/work-kids-cartoon-tee.webp" />
-                <img
-                  src="/work/work-kids-cartoon-tee.jpg"
-                  alt="White kids' T-shirt with a colorful cartoon print, shown on a garment next to the flat artwork"
-                  width="1037"
-                  height="633"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <button
+                type="button"
+                class="work-zoom"
+                data-zoom
+                aria-label="Enlarge image: Kids' T-shirt with cartoon print"
+              >
+                <picture>
+                  <source type="image/avif" srcset="/work/work-kids-cartoon-tee.avif" />
+                  <source type="image/webp" srcset="/work/work-kids-cartoon-tee.webp" />
+                  <img
+                    src="/work/work-kids-cartoon-tee.jpg"
+                    alt="White kids' T-shirt with a colorful cartoon print, shown on a garment next to the flat artwork"
+                    width="1037"
+                    height="633"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </button>
             </figure>
             <h3>Kids' T-shirt with cartoon print</h3>
             <p class="work-tag">Kids' T-shirt · Print + artwork</p>
             <p>A colorful cartoon design presented on the garment and as flat artwork.</p>
           </article>
-          <article class="card work-card reveal">
+          <article class="card work-card reveal" data-category="tshirts">
             <figure class="work-media">
-              <picture>
-                <source type="image/avif" srcset="/work/work-oversized-back-print.avif" />
-                <source type="image/webp" srcset="/work/work-oversized-back-print.webp" />
-                <img
-                  src="/work/work-oversized-back-print.jpg"
-                  alt="Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork"
-                  width="867"
-                  height="584"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <button
+                type="button"
+                class="work-zoom"
+                data-zoom
+                aria-label="Enlarge image: Oversized T-shirt back print"
+              >
+                <picture>
+                  <source type="image/avif" srcset="/work/work-oversized-back-print.avif" />
+                  <source type="image/webp" srcset="/work/work-oversized-back-print.webp" />
+                  <img
+                    src="/work/work-oversized-back-print.jpg"
+                    alt="Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork"
+                    width="867"
+                    height="584"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </button>
             </figure>
             <h3>Oversized T-shirt back print</h3>
             <p class="work-tag">Oversized T-shirt · Back print</p>
             <p>Large back artwork mixing illustration and lettering, shown worn and flat.</p>
           </article>
-          <article class="card work-card reveal">
+          <article class="card work-card reveal" data-category="tank">
             <figure class="work-media">
-              <picture>
-                <source type="image/avif" srcset="/work/work-stay-golden-tank.avif" />
-                <source type="image/webp" srcset="/work/work-stay-golden-tank.webp" />
-                <img
-                  src="/work/work-stay-golden-tank.jpg"
-                  alt="Green tank tops with Stay Golden lettering and stars, front and back views"
-                  width="1400"
-                  height="932"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <button
+                type="button"
+                class="work-zoom"
+                data-zoom
+                aria-label="Enlarge image: Tank-top artwork, front and back"
+              >
+                <picture>
+                  <source type="image/avif" srcset="/work/work-stay-golden-tank.avif" />
+                  <source type="image/webp" srcset="/work/work-stay-golden-tank.webp" />
+                  <img
+                    src="/work/work-stay-golden-tank.jpg"
+                    alt="Green tank tops with Stay Golden lettering and stars, front and back views"
+                    width="1400"
+                    height="932"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </button>
             </figure>
             <h3>Tank-top artwork, front and back</h3>
             <p class="work-tag">Tank top · Front + back</p>
             <p>Typography-led design with star motifs designed for both sides of the garment.</p>
           </article>
-          <article class="card work-card reveal">
+          <article class="card work-card reveal" data-category="kids">
             <figure class="work-media">
-              <picture>
-                <source type="image/avif" srcset="/work/work-kids-design-sheet.avif" />
-                <source type="image/webp" srcset="/work/work-kids-design-sheet.webp" />
-                <img
-                  src="/work/work-kids-design-sheet.jpg"
-                  alt="A design sheet with several kids' garment graphics in different colorways"
-                  width="1105"
-                  height="1400"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <button
+                type="button"
+                class="work-zoom"
+                data-zoom
+                aria-label="Enlarge image: Kids' apparel design sheet"
+              >
+                <picture>
+                  <source type="image/avif" srcset="/work/work-kids-design-sheet.avif" />
+                  <source type="image/webp" srcset="/work/work-kids-design-sheet.webp" />
+                  <img
+                    src="/work/work-kids-design-sheet.jpg"
+                    alt="A design sheet with several kids' garment graphics in different colorways"
+                    width="1105"
+                    height="1400"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </button>
             </figure>
             <h3>Kids' apparel design sheet</h3>
             <p class="work-tag">Kids' apparel · Design sheet</p>
             <p>A sheet of garment graphics prepared in several designs and colorways.</p>
           </article>
-          <article class="card work-card reveal">
+          <article class="card work-card reveal" data-category="kids">
             <figure class="work-media">
-              <picture>
-                <source type="image/avif" srcset="/work/work-boys-shorts-set.avif" />
-                <source type="image/webp" srcset="/work/work-boys-shorts-set.webp" />
-                <img
-                  src="/work/work-boys-shorts-set.jpg"
-                  alt="Boys' two-piece T-shirt and shorts set designs with basketball graphics in several colorways"
-                  width="1400"
-                  height="952"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <button
+                type="button"
+                class="work-zoom"
+                data-zoom
+                aria-label="Enlarge image: Boys' two-piece set designs"
+              >
+                <picture>
+                  <source type="image/avif" srcset="/work/work-boys-shorts-set.avif" />
+                  <source type="image/webp" srcset="/work/work-boys-shorts-set.webp" />
+                  <img
+                    src="/work/work-boys-shorts-set.jpg"
+                    alt="Boys' two-piece T-shirt and shorts set designs with basketball graphics in several colorways"
+                    width="1400"
+                    height="952"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </button>
             </figure>
             <h3>Boys' two-piece set designs</h3>
             <p class="work-tag">Kids' two-piece set · Color options</p>
             <p>Matching T-shirt and shorts graphics prepared in multiple color options.</p>
           </article>
-          <article class="card work-card reveal">
+          <article class="card work-card reveal" data-category="tshirts">
             <figure class="work-media">
-              <picture>
-                <source type="image/avif" srcset="/work/work-amaretto-coffee-tee.avif" />
-                <source type="image/webp" srcset="/work/work-amaretto-coffee-tee.webp" />
-                <img
-                  src="/work/work-amaretto-coffee-tee.jpg"
-                  alt="Navy oversized T-shirt with Amaretto Affogato coffee artwork, front and back views"
-                  width="713"
-                  height="514"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <button
+                type="button"
+                class="work-zoom"
+                data-zoom
+                aria-label="Enlarge image: Oversized T-shirt design, front and back"
+              >
+                <picture>
+                  <source type="image/avif" srcset="/work/work-amaretto-coffee-tee.avif" />
+                  <source type="image/webp" srcset="/work/work-amaretto-coffee-tee.webp" />
+                  <img
+                    src="/work/work-amaretto-coffee-tee.jpg"
+                    alt="Navy oversized T-shirt with Amaretto Affogato coffee artwork, front and back views"
+                    width="713"
+                    height="514"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </button>
             </figure>
             <h3>Oversized T-shirt design, front and back</h3>
             <p class="work-tag">Oversized T-shirt · Front + back</p>
@@ -667,6 +731,15 @@
         <a id="btn-email" class="btn" hidden>Send via email (you press send)</a>
         <button id="btn-close" type="button" class="secondary">Close</button>
       </div>
+    </dialog>
+
+    <dialog id="work-dialog" aria-labelledby="work-dialog-title">
+      <div class="work-dialog-head">
+        <h3 id="work-dialog-title"></h3>
+        <button id="work-dialog-close" type="button" class="secondary">Close</button>
+      </div>
+      <img id="work-dialog-img" alt="" />
+      <p id="work-dialog-tag" class="work-tag"></p>
     </dialog>
 
     <a
