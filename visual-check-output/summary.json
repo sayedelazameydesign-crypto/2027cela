@@ -45,20 +45,23 @@
     {
       "shot": "hero-ar-768x1024.png",
       "scrollWidth": 826,
-      "innerWidth": 826,
+      "innerWidth": 768,
       "scrollHeight": 7410,
-      "overflowX": false
+      "overflowX": true
     },
     {
       "shot": "work-ar-768x1024.png",
       "scrollWidth": 826,
-      "innerWidth": 826,
+      "innerWidth": 768,
       "scrollHeight": 7410,
-      "overflowX": false
+      "overflowX": true
     },
     {
-      "shot": "ar-768x1024",
-      "error": "Node is either not clickable or not an Element"
+      "shot": "dialog-ar-768x1024.png",
+      "scrollWidth": 826,
+      "innerWidth": 768,
+      "scrollHeight": 7410,
+      "overflowX": true
     },
     {
       "shot": "hero-ar-1366x768.png",
@@ -147,20 +150,23 @@
     {
       "shot": "hero-en-768x1024.png",
       "scrollWidth": 826,
-      "innerWidth": 826,
+      "innerWidth": 768,
       "scrollHeight": 7802,
-      "overflowX": false
+      "overflowX": true
     },
     {
       "shot": "work-en-768x1024.png",
       "scrollWidth": 826,
-      "innerWidth": 826,
+      "innerWidth": 768,
       "scrollHeight": 7802,
-      "overflowX": false
+      "overflowX": true
     },
     {
-      "shot": "en-768x1024",
-      "error": "Waiting for selector `#quote-dialog[open]` failed: Waiting failed: 8000ms exceeded"
+      "shot": "dialog-en-768x1024.png",
+      "scrollWidth": 826,
+      "innerWidth": 768,
+      "scrollHeight": 7802,
+      "overflowX": true
     },
     {
       "shot": "hero-en-1366x768.png",
