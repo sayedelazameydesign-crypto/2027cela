@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { validateLead, type LeadInput } from './lead';
+import { describe, it, expect, vi } from 'vitest';
+import { localTodayISODate, validateLead, type LeadInput } from './lead';
 
 const base: LeadInput = {
   name: 'Sara Ali',
@@ -81,5 +81,57 @@ describe('validateLead', () => {
   it('limits the note to 500 characters', () => {
     const r = validateLead({ ...base, message: 'x'.repeat(501) });
     expect(r).toEqual({ ok: false, errors: { message: 'form.messageTooLong' } });
+  });
+
+  it('requires an international phone number with a country code', () => {
+    expect(validateLead({ ...base, contact: '0100 123 4567' })).toEqual({
+      ok: false,
+      errors: { contact: 'form.contactInvalid' },
+    });
+    expect(validateLead({ ...base, contact: '+1234567' }).ok).toBe(false);
+    expect(validateLead({ ...base, contact: '0020 100 123 4567' })).toEqual({
+      ok: true,
+      value: { ...base, contact: '+201001234567' },
+    });
+  });
+
+  it('accepts only plausible quantities: a positive amount, a range, or an amount with +', () => {
+    for (const quantity of [
+      '1',
+      '50+',
+      '1,000',
+      '50-100',
+      '50 - 100',
+      '50 to 100',
+      '50 إلى 100',
+      '٥٠',
+    ]) {
+      expect(validateLead({ ...base, quantity }).ok, quantity).toBe(true);
+    }
+    for (const quantity of ['0', '0-10', '100-50', 'abc', '-5', '5.5']) {
+      const r = validateLead({ ...base, quantity });
+      expect(r.ok, quantity).toBe(false);
+      if (!r.ok) expect(r.errors.quantity, quantity).toBe('form.quantityRequired');
+    }
+  });
+
+  it('rejects past needed-by dates but accepts today and future dates', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 30)); // 2026-12-30 local time
+    try {
+      expect(validateLead({ ...base, neededBy: '2026-12-29' })).toEqual({
+        ok: false,
+        errors: { neededBy: 'form.dateInvalid' },
+      });
+      expect(validateLead({ ...base, neededBy: '2026-12-30' }).ok).toBe(true);
+      expect(validateLead({ ...base, neededBy: '2027-01-15' }).ok).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('formats the local today as an ISO date', () => {
+    expect(localTodayISODate(new Date(2026, 0, 5))).toBe('2026-01-05');
+    expect(localTodayISODate(new Date(2026, 11, 30, 23, 59))).toBe('2026-12-30');
   });
 });

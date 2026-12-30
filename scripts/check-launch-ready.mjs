@@ -6,11 +6,15 @@ import { fileURLToPath } from 'node:url';
 
 // Production launch guard. `pnpm build:prod` runs this before building and
 // fails if any launch placeholder remains in the shipped site sources.
-// Scope is deliberately narrow (the six launch text files): tests simulate
-// replacements in memory and docs mention placeholders as instructions, so
-// neither may trip the guard. The garment-printing site publishes no prices,
-// minimum quantities, or timelines — those are confirmed per order — so
-// there is no pricing config for this guard to verify anymore.
+// Scope is deliberately narrow (the six launch text files plus the single
+// site config): tests simulate replacements in memory and docs mention
+// placeholders as instructions, so neither may trip the guard. The static
+// HTML/public files are templates whose __TOKEN__ placeholders are resolved
+// from apps/web/site.config.json during the Vite build; this guard verifies
+// that config and rejects literal origin/contact values (or unknown tokens)
+// leaking back into those templates. The garment-printing site publishes no
+// prices, minimum quantities, or timelines — those are confirmed per order —
+// so there is no pricing config for this guard to verify.
 // Usage: node scripts/check-launch-ready.mjs [rootDir]  (rootDir defaults to
 // the repository root; the optional arg exists for fixture verification).
 
@@ -22,6 +26,15 @@ const TEXT_FILES = [
   'apps/web/public/robots.txt',
   'apps/web/public/sitemap.xml',
 ];
+
+const SITE_CONFIG_REL = 'apps/web/site.config.json';
+const ALLOWED_TOKENS = new Set([
+  '__SITE_ORIGIN__',
+  '__CONTACT_EMAIL__',
+  '__WHATSAPP_NUMBER__',
+  '__WHATSAPP_DISPLAY__',
+  '__WHATSAPP_URL__',
+]);
 
 const PRIVACY_FILES = new Set(['apps/web/privacy.html', 'apps/web/ar/privacy.html']);
 
@@ -36,7 +49,50 @@ function readLines(root, rel) {
   return readFileSync(full, 'utf8').split('\n');
 }
 
-function checkTextFiles(root) {
+function checkSiteConfig(root) {
+  const full = join(root, SITE_CONFIG_REL);
+  if (!existsSync(full)) {
+    findings.push(`${SITE_CONFIG_REL}: missing required site config`);
+    return null;
+  }
+
+  let config;
+  try {
+    config = JSON.parse(readFileSync(full, 'utf8'));
+  } catch (err) {
+    findings.push(
+      `${SITE_CONFIG_REL}: invalid JSON (${err instanceof Error ? err.message : String(err)})`,
+    );
+    return null;
+  }
+
+  if (!/^https:\/\/[^/]+$/.test(config.origin ?? '')) {
+    findings.push(`${SITE_CONFIG_REL}: origin must be an https origin without a path`);
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.email ?? '')) {
+    findings.push(`${SITE_CONFIG_REL}: email must be a valid public contact email`);
+  }
+  if (!/^\d{7,15}$/.test(config.whatsappNumber ?? '')) {
+    findings.push(
+      `${SITE_CONFIG_REL}: whatsappNumber must be digits only with country code (7-15 digits)`,
+    );
+  }
+  if (!config.whatsappDisplay || /__[A-Z0-9_]+__/.test(String(config.whatsappDisplay))) {
+    findings.push(`${SITE_CONFIG_REL}: whatsappDisplay must be a non-empty display value`);
+  }
+  return config;
+}
+
+function checkTextFiles(root, config) {
+  const literals = config
+    ? [
+        [config.origin, 'literal origin'],
+        [config.email, 'literal contact email'],
+        [config.whatsappNumber, 'literal WhatsApp number'],
+        [config.whatsappDisplay, 'literal WhatsApp display number'],
+      ].filter(([literal]) => typeof literal === 'string' && literal !== '')
+    : [];
+
   for (const rel of TEXT_FILES) {
     const lines = readLines(root, rel);
     if (lines === null) continue;
@@ -47,6 +103,16 @@ function checkTextFiles(root) {
       }
       if (/\b(TODO|FIXME)\b/.test(line)) {
         findings.push(`${at}: unresolved TODO/FIXME marker`);
+      }
+      for (const match of line.matchAll(/__[A-Z0-9_]+__/g)) {
+        if (!ALLOWED_TOKENS.has(match[0])) {
+          findings.push(`${at}: unknown site config token ${match[0]}`);
+        }
+      }
+      for (const [literal, label] of literals) {
+        if (line.includes(literal)) {
+          findings.push(`${at}: ${label} present; use the site.config.json token instead`);
+        }
       }
       if (PRIVACY_FILES.has(rel) && /\[[^\]]+\]/.test(line)) {
         findings.push(`${at}: bracketed operator/contact placeholder still present`);
@@ -59,7 +125,8 @@ const root = process.argv[2]
   ? resolve(process.argv[2])
   : resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-checkTextFiles(root);
+const siteConfig = checkSiteConfig(root);
+checkTextFiles(root, siteConfig);
 
 if (findings.length > 0) {
   error(`Launch guard BLOCKED the production build (${findings.length} finding(s)):`);

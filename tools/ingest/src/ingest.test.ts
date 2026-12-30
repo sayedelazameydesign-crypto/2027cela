@@ -11,6 +11,7 @@ const ctx = {
   runId: 'test-run',
   stepId: 'ingest',
   logger: createLogger({ level: 'error', sink: () => {} }),
+  signal: new AbortController().signal,
 };
 
 describe('ingest tool', () => {
@@ -40,7 +41,7 @@ describe('ingest tool', () => {
         { id: 'y', value: 9 },
       ]),
     );
-    const items = await readItemsFromFile(file);
+    const items = await readItemsFromFile(file, { allowedRoot: dir });
     expect(items).toEqual([
       { id: 'x', value: 5 },
       { id: 'y', value: 9 },
@@ -48,9 +49,58 @@ describe('ingest tool', () => {
   });
 
   it('throws when the source file is missing', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ingest-'));
+    const fileTool = createIngestTool({ allowedRoot: dir });
     await expect(
-      tool.run({ source: 'file', file: { path: '/no/such/file.json' } }, ctx),
+      fileTool.run({ source: 'file', file: { path: join(dir, 'missing.json') } }, ctx),
     ).rejects.toThrow(/cannot read source file/);
+  });
+
+  it('rejects paths that escape the allowed root (traversal guard)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ingest-'));
+    await expect(readItemsFromFile('../outside.json', { allowedRoot: dir })).rejects.toThrow(
+      /escapes the allowed root/,
+    );
+    await expect(readItemsFromFile('/etc/hosts', { allowedRoot: dir })).rejects.toThrow(
+      /escapes the allowed root/,
+    );
+  });
+
+  it('rejects an empty JSON array early at ingest', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ingest-'));
+    const file = join(dir, 'empty.json');
+    writeFileSync(file, '[]');
+    await expect(readItemsFromFile(file, { allowedRoot: dir })).rejects.toThrow(
+      /must not be empty/,
+    );
+  });
+
+  it('enforces the file-size and item-count limits', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ingest-'));
+    const file = join(dir, 'data.json');
+    writeFileSync(
+      file,
+      JSON.stringify([
+        { id: 'a', value: 1 },
+        { id: 'b', value: 2 },
+        { id: 'c', value: 3 },
+      ]),
+    );
+    await expect(readItemsFromFile(file, { allowedRoot: dir, maxFileBytes: 10 })).rejects.toThrow(
+      /exceeding the 10-byte limit/,
+    );
+    await expect(readItemsFromFile(file, { allowedRoot: dir, maxItems: 2 })).rejects.toThrow(
+      /exceeding the 2-item limit/,
+    );
+  });
+
+  it('caps generate.count at the contract limit', () => {
+    const res = tool.inputSchema.safeParse({
+      source: 'generated',
+      generate: { count: 100_001, seed: 1 },
+    });
+    expect(res.success).toBe(false);
+    expect(() => generateItems(100_001, 1)).toThrow(/exceeds the .* limit/);
   });
 
   it('rejects invalid input (count must be positive)', () => {

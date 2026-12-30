@@ -2,15 +2,19 @@ name: Deploy
 
 # Deploys the web app to Cloudflare Pages.
 # Separate from CI on purpose (see docs/ci-and-github-setup.md): CI never
-# deploys and has `contents: read` only. This workflow is manual and uses the
-# protected `production` environment, which holds the Cloudflare secrets.
+# deploys and has `contents: read` only. This workflow is manual, restricted
+# to main, and re-runs the quality gates on the exact commit it deploys
+# before using the protected `production` environment secrets.
 #
 # Run it from the Actions tab (Workflow dispatch) or via:
-#   gh workflow run deploy.yml --ref <branch>
+#   gh workflow run deploy.yml --ref main
 #
 # Required secrets in the `production` environment:
 #   CLOUDFLARE_API_TOKEN   - token with Pages:Edit (and Account:Read) scopes
 #   CLOUDFLARE_ACCOUNT_ID  - the target Cloudflare account id
+#
+# The production branch is fixed to main in code below; dispatching this
+# workflow from any other ref fails before install/build/deploy.
 
 on:
   workflow_dispatch:
@@ -19,10 +23,6 @@ on:
         description: Cloudflare Pages project name
         required: false
         default: '2027cela'
-      branch:
-        description: Production branch passed to `wrangler pages deploy`
-        required: false
-        default: 'main'
 
 permissions:
   contents: read
@@ -41,12 +41,19 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: pnpm/action-setup@v4
+      - name: Require main branch
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "Deploy workflow is restricted to refs/heads/main (current: $GITHUB_REF)." >&2
+            exit 1
+          fi
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         # Version is read from the "packageManager" field in package.json.
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: pnpm
@@ -54,25 +61,38 @@ jobs:
       - name: Install (frozen lockfile)
         run: pnpm install --frozen-lockfile
 
+      - name: Dependency audit
+        run: pnpm audit
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit + contract + integration tests
+        run: pnpm test
+
       - name: Build production bundle
         run: pnpm build:prod
 
       - name: Ensure Cloudflare Pages project exists
         env:
           PROJECT_NAME: ${{ inputs.project_name }}
-          PRODUCTION_BRANCH: ${{ inputs.branch }}
         run: |
           projects="$(pnpm wrangler pages project list --json)"
           if ! jq -e --arg name "$PROJECT_NAME" 'any(.[]; .["Project Name"] == $name)' <<<"$projects" >/dev/null; then
             pnpm wrangler pages project create "$PROJECT_NAME" \
-              --production-branch="$PRODUCTION_BRANCH"
+              --production-branch="main"
           fi
 
       - name: Deploy to Cloudflare Pages
         env:
           PROJECT_NAME: ${{ inputs.project_name }}
-          PRODUCTION_BRANCH: ${{ inputs.branch }}
         run: >-
           pnpm wrangler pages deploy apps/web/dist
           --project-name="$PROJECT_NAME"
-          --branch="$PRODUCTION_BRANCH"
+          --branch="main"

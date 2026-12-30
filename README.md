@@ -17,6 +17,8 @@ pnpm install
 pnpm run:demo                                  # runs ingest -> transform -> report
 pnpm run:demo -- --input my-trigger.json        # optional: custom trigger input (see below)
 pnpm test                                      # unit + contract + integration tests
+pnpm test:e2e                                  # Playwright + axe + print checks (needs: pnpm exec playwright install chromium)
+pnpm lighthouse                                # Lighthouse category gate against the built site
 pnpm typecheck && pnpm format:check            # the same gates CI runs
 ```
 
@@ -35,8 +37,9 @@ pnpm run:demo -- --input /tmp/bad.json
 
 ## Configuration
 
-Runtime config comes only from environment variables. Copy `.env.example` to `.env` for local
-use (`.env` is git-ignored). Never commit real values.
+Runtime config comes from environment variables. For local CLI use, copy `.env.example` to the
+repo-root `.env` (`.env` is git-ignored); the CLI loads that file explicitly, but shell/production
+environment variables always take precedence. Never commit real values.
 
 | Variable            | Default | Meaning                                                               |
 | ------------------- | ------- | --------------------------------------------------------------------- |

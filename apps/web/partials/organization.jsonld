@@ -1,0 +1,33 @@
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "__SITE_ORIGIN__/#organization",
+        "name": "Celia Print",
+        "alternateName": "سيليا برنت",
+        "url": "__SITE_ORIGIN__/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "__SITE_ORIGIN__/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "__SITE_ORIGIN__/og-image.jpg",
+        "description": "__ORG_DESCRIPTION__",
+        "email": "__CONTACT_EMAIL__",
+        "telephone": "+__WHATSAPP_NUMBER__",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Cairo",
+          "addressCountry": "EG"
+        },
+        "areaServed": { "@type": "City", "name": "Cairo" },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+__WHATSAPP_NUMBER__",
+          "email": "__CONTACT_EMAIL__",
+          "availableLanguage": [__ORG_LANGS__]
+        }
+      }
+    </script>

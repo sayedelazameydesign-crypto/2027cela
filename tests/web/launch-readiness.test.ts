@@ -4,6 +4,7 @@ import { mailtoUrl, whatsappUrl } from '../../apps/web/src/lib/whatsapp';
 import { validateLead } from '../../apps/web/src/lib/lead';
 import { t } from '../../apps/web/src/lib/i18n';
 import en from '../../apps/web/src/i18n/en.json';
+import siteConfig from '../../apps/web/site.config.json';
 
 /**
  * Launch verification for the garment-printing site. The site publishes no
@@ -29,13 +30,15 @@ const SITE_FILES = [
 const PAGES: { file: string; path: string }[] = [
   { file: 'apps/web/index.html', path: '/' },
   { file: 'apps/web/ar/index.html', path: '/ar/' },
-  { file: 'apps/web/privacy.html', path: '/privacy.html' },
-  { file: 'apps/web/ar/privacy.html', path: '/ar/privacy.html' },
+  // Cloudflare Pages serves clean URLs; canonicals use /privacy, not /privacy.html.
+  { file: 'apps/web/privacy.html', path: '/privacy' },
+  { file: 'apps/web/ar/privacy.html', path: '/ar/privacy' },
 ];
 
-const LAUNCH_ORIGIN = 'https://2027cela.pages.dev';
-const OPERATOR_EMAIL = 'sayedelazameydesign@gmail.com';
-const OPERATOR_WHATSAPP_DIGITS = '201126212452';
+const LAUNCH_ORIGIN = siteConfig.origin;
+const OPERATOR_EMAIL = siteConfig.email;
+const OPERATOR_WHATSAPP_DIGITS = siteConfig.whatsappNumber;
+const OPERATOR_WHATSAPP_DISPLAY = siteConfig.whatsappDisplay;
 
 const WORK_FILES = [
   'work-cartoon-tee-design.jpg',
@@ -47,8 +50,28 @@ const WORK_FILES = [
   'work-amaretto-coffee-tee.jpg',
 ] as const;
 
-function readSiteFile(file: string): string {
+function readRawFile(file: string): string {
   return readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+}
+
+/** Site HTML/public files are templates: __TOKEN__ placeholders are resolved from site.config.json at build time. */
+function renderSiteTemplate(content: string): string {
+  const values: Record<string, string> = {
+    __SITE_ORIGIN__: LAUNCH_ORIGIN.replace(/\/+$/, ''),
+    __CONTACT_EMAIL__: OPERATOR_EMAIL,
+    __WHATSAPP_NUMBER__: OPERATOR_WHATSAPP_DIGITS,
+    __WHATSAPP_DISPLAY__: OPERATOR_WHATSAPP_DISPLAY,
+    __WHATSAPP_URL__:
+      OPERATOR_WHATSAPP_DIGITS.length >= 7 ? `https://wa.me/${OPERATOR_WHATSAPP_DIGITS}` : '#',
+  };
+  return content.replace(/__[A-Z0-9_]+__/g, (token) => {
+    if (!(token in values)) throw new Error(`Unknown site config token ${token} in test template`);
+    return values[token]!;
+  });
+}
+
+function readSiteFile(file: string): string {
+  return renderSiteTemplate(readRawFile(file));
 }
 
 interface OrganizationLd {
@@ -219,7 +242,9 @@ describe('garment-printing offer (both languages)', () => {
         content.indexOf('id="work"'),
         content.indexOf('id="process"'),
       );
-      expect(workSection.match(/\/work\//g), name).toHaveLength(WORK_FILES.length);
+      // <picture> serves AVIF/WebP sources with the JPEG as fallback, so
+      // count the JPEG fallbacks: exactly one per portfolio image.
+      expect(workSection.match(/\/work\/[\w-]+\.jpg/g), name).toHaveLength(WORK_FILES.length);
       expect(content, name).not.toContain('slot-badge');
       expect(content, name).not.toContain('slot-art');
       for (const file of WORK_FILES) {
@@ -247,7 +272,7 @@ describe('garment-printing offer (both languages)', () => {
       expect(content, name).toContain('mobile-cta');
       expect(content, name).toContain('data-garment-set=');
       expect(
-        content.match(/https:\/\/wa\.me\/201126212452/g)?.length ?? 0,
+        content.match(new RegExp(`https://wa\\.me/${OPERATOR_WHATSAPP_DIGITS}`, 'g'))?.length ?? 0,
         name,
       ).toBeGreaterThanOrEqual(3);
     }
@@ -263,6 +288,26 @@ describe('garment-printing offer (both languages)', () => {
 });
 
 describe('canonical / sitemap / robots consistency', () => {
+  it('keeps origin and contact values in site.config.json, not icon literals in templates or main.ts', () => {
+    for (const file of SITE_FILES) {
+      const raw = readRawFile(file);
+      expect(raw, file).toContain('__SITE_ORIGIN__');
+      expect(raw, file).not.toContain(LAUNCH_ORIGIN);
+      expect(raw, file).not.toContain(OPERATOR_EMAIL);
+      expect(raw, file).not.toContain(OPERATOR_WHATSAPP_DIGITS);
+      expect(raw, file).not.toContain(OPERATOR_WHATSAPP_DISPLAY);
+    }
+
+    const main = readRawFile('apps/web/src/main.ts');
+    expect(main).toContain('siteConfig.whatsappNumber');
+    expect(main).toContain('siteConfig.email');
+    expect(main).not.toContain(OPERATOR_WHATSAPP_DIGITS);
+    expect(main).not.toContain(OPERATOR_EMAIL);
+    // Empty explicitly-set VITE_* values must not fall back with || to a literal default.
+    expect(main).not.toContain('VITE_WHATSAPP_NUMBER ||');
+    expect(main).not.toContain('VITE_CONTACT_EMAIL ||');
+  });
+
   it('uses only the launched origin (plus the wa.me contact link) and no placeholder', () => {
     for (const file of SITE_FILES) {
       const content = readSiteFile(file);
@@ -314,7 +359,7 @@ describe('canonical / sitemap / robots consistency', () => {
       ['ar', ar],
     ] as const) {
       expect(content, name).not.toMatch(/\[[^\]]+\]/);
-      expect(content, name).toContain('2027cela');
+      expect(content, name).toContain(LAUNCH_ORIGIN);
       expect(content, name).toContain(OPERATOR_EMAIL);
       expect(content, name).toContain(`https://wa.me/${OPERATOR_WHATSAPP_DIGITS}`);
     }
@@ -388,10 +433,20 @@ describe('site icons and social preview', () => {
 });
 
 describe('Organization structured data', () => {
+  // Both homepages inject the same shared partial at build time; render it
+  // here with each language's description/language order, exactly as the
+  // Vite plugin does, so the assertions pin the shipped structured data.
   const organization = (file: string): OrganizationLd => {
-    const block = readSiteFile(file).match(
-      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
+    const isAr = file.startsWith('apps/web/ar/');
+    const rendered = renderSiteTemplate(
+      readRawFile('apps/web/partials/organization.jsonld')
+        .replace(
+          '__ORG_DESCRIPTION__',
+          isAr ? siteConfig.organizationDescription.ar : siteConfig.organizationDescription.en,
+        )
+        .replace('__ORG_LANGS__', isAr ? '"ar", "en"' : '"en", "ar"'),
     );
+    const block = rendered.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     expect(block, file).not.toBeNull();
     return JSON.parse(block?.[1] ?? '{}') as OrganizationLd;
   };
@@ -485,5 +540,95 @@ describe('Cloudflare Pages static config (public/_headers and _redirects)', () =
     expect(page).toContain('href="/"');
     expect(page).toContain('href="/ar/"');
     expect(page).toContain('noindex');
+  });
+});
+
+describe('Phase 2 accessibility, form reliability, and assets', () => {
+  const css = readRawFile('apps/web/src/styles.css');
+  const HOME_PAGES = ['apps/web/index.html', 'apps/web/ar/index.html'] as const;
+
+  it('uses WCAG AA contrast colours for accent text and the WhatsApp float', () => {
+    // --accent #b94e00: 5.06:1 on white, 4.67:1 on the panel colour.
+    // WhatsApp float #0e7c3f with white text: 5.29:1 (hover #0b6e3f: 6.33:1).
+    expect(css).toContain('--accent: #b94e00;');
+    expect(css).toContain('--accent-on-dark: #ff8a3d;');
+    expect(css).toContain('background: #0e7c3f;');
+    expect(css).toContain('background: #0b6e3f;');
+    expect(css).not.toContain('#ff7a1a');
+    expect(css).not.toContain('#1faa55');
+  });
+
+  it('keeps anchored sections clear of the sticky header on desktop and mobile', () => {
+    expect(css).toContain('scroll-padding-top: 5.25rem;');
+    expect(css).toContain('scroll-padding-top: 7rem;');
+  });
+
+  it('prints only an open summary dialog, never a blank page', () => {
+    const printBlock = css.slice(css.indexOf('@media print'));
+    expect(printBlock).toContain('#quote-dialog {\n    display: none;');
+    expect(printBlock).toContain('#quote-dialog[open] {');
+  });
+
+  it('wires a per-field error slot and describedby for every form field, in both languages', () => {
+    for (const file of HOME_PAGES) {
+      const content = readRawFile(file);
+      for (const id of [
+        'err-name',
+        'err-contact',
+        'err-garment',
+        'err-quantity',
+        'err-needed',
+        'err-design',
+        'err-message',
+      ]) {
+        expect(content, `${file}#${id}`).toContain(`id="${id}"`);
+        expect(content, `${file} describedby ${id}`).toContain(`aria-describedby="${id}"`);
+      }
+      expect(content, file).toContain('id="btn-copy"');
+      expect(content, file).toContain('id="copy-status"');
+      expect(content, file).toContain('class="sr-only" role="alert"');
+      expect(content, file).not.toContain('inputmode="email"');
+      expect(content, file).not.toContain('inputmode="numeric"');
+    }
+  });
+
+  it('serves AVIF/WebP via <picture> with the JPEG fallback kept, and tuned hero loading', () => {
+    for (const file of HOME_PAGES) {
+      const content = readRawFile(file);
+      expect(content.match(/<picture>/g)?.length, file).toBe(13);
+      expect(content, file).toContain('type="image/avif"');
+      expect(content, file).toContain('type="image/webp"');
+      expect(content, file).toContain('fetchpriority="high"');
+    }
+    for (const jpg of WORK_FILES) {
+      const base = jpg.replace(/\.jpg$/, '');
+      const webp = readFileSync(
+        new URL(`../../apps/web/public/work/${base}.webp`, import.meta.url),
+      );
+      expect(webp.subarray(0, 4).toString(), base).toBe('RIFF');
+      expect(webp.subarray(8, 12).toString(), base).toBe('WEBP');
+      const avif = readFileSync(
+        new URL(`../../apps/web/public/work/${base}.avif`, import.meta.url),
+      );
+      expect(avif.subarray(4, 8).toString(), base).toBe('ftyp');
+      expect(avif.subarray(8, 12).toString(), base).toBe('avif');
+    }
+  });
+
+  it('caches portfolio images instead of revalidating them on every visit', () => {
+    const headers = readRawFile('apps/web/public/_headers');
+    expect(headers).toContain('/work/*');
+    expect(headers).toContain('max-age=2592000');
+  });
+
+  it('injects one shared Organization JSON-LD partial into both homepages', () => {
+    for (const file of HOME_PAGES) {
+      expect(readRawFile(file), file).toContain('<!--ORG_JSONLD-->');
+    }
+    const partial = readRawFile('apps/web/partials/organization.jsonld');
+    expect(partial).toContain('application/ld+json');
+    expect(partial).not.toContain(LAUNCH_ORIGIN);
+    expect(partial).not.toContain(OPERATOR_EMAIL);
+    expect(partial).not.toContain(OPERATOR_WHATSAPP_DIGITS);
   });
 });

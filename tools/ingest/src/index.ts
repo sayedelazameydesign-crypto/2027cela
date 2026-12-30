@@ -1,8 +1,10 @@
 import { z } from '@repo/shared';
 import type { Tool, ToolContext } from '@repo/shared';
-import { ingestInputSchema, ingestOutputSchema } from './contract';
+import { INGEST_CONTRACT_VERSION, ingestInputSchema, ingestOutputSchema } from './contract';
+
+export { INGEST_CONTRACT_VERSION } from './contract';
+import { readItemsFromFile, generateItems, type RawItem, type ReadItemsOptions } from './data';
 import { createHash } from 'node:crypto';
-import { readItemsFromFile, generateItems, type RawItem } from './data';
 
 /**
  * Content-derived id: the same records always get the same datasetId, so
@@ -16,11 +18,18 @@ export function datasetIdFor(items: RawItem[]): string {
 export type IngestInput = z.infer<typeof ingestInputSchema>;
 export type IngestOutput = z.infer<typeof ingestOutputSchema>;
 
-export async function runIngest(input: IngestInput, _ctx: ToolContext): Promise<IngestOutput> {
+/** Bound at tool creation; file sources are confined to `allowedRoot`. */
+export type IngestToolOptions = ReadItemsOptions;
+
+export async function runIngest(
+  input: IngestInput,
+  _ctx: ToolContext,
+  opts: IngestToolOptions = {},
+): Promise<IngestOutput> {
   let items;
   if (input.source === 'file') {
     if (!input.file) throw new Error('ingest: file.path is required when source="file"');
-    items = await readItemsFromFile(input.file.path);
+    items = await readItemsFromFile(input.file.path, opts);
   } else {
     if (!input.generate) throw new Error('ingest: generate is required when source="generated"');
     items = generateItems(input.generate.count, input.generate.seed);
@@ -33,13 +42,15 @@ export async function runIngest(input: IngestInput, _ctx: ToolContext): Promise<
   };
 }
 
-export function createIngestTool(): Tool<typeof ingestInputSchema, typeof ingestOutputSchema> {
+export function createIngestTool(
+  opts: IngestToolOptions = {},
+): Tool<typeof ingestInputSchema, typeof ingestOutputSchema> {
   return {
     id: 'ingest',
-    version: '1.0.0',
+    version: INGEST_CONTRACT_VERSION,
     description: 'Loads raw records from a file or generates a deterministic sample dataset.',
     inputSchema: ingestInputSchema,
     outputSchema: ingestOutputSchema,
-    run: runIngest,
+    run: (input, ctx) => runIngest(input, ctx, opts),
   };
 }

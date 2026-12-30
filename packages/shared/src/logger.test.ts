@@ -36,4 +36,47 @@ describe('logger', () => {
   it('redact() returns undefined for undefined input', () => {
     expect(redact(undefined)).toBeUndefined();
   });
+
+  it('redacts secrets inside arrays and nested arrays', () => {
+    const lines: string[] = [];
+    const log = createLogger({ level: 'debug', sink: (l) => lines.push(l) });
+    log.info('arrays', { list: [{ token: 'x' }, [{ password: 'p' }], 'ok'] });
+    const parsed = JSON.parse(lines[0]!);
+    expect(parsed.list[0].token).toBe('[redacted]');
+    expect(parsed.list[1][0].password).toBe('[redacted]');
+    expect(parsed.list[2]).toBe('ok');
+  });
+
+  it('handles cyclic objects without throwing and marks the cycle', () => {
+    const lines: string[] = [];
+    const log = createLogger({ level: 'debug', sink: (l) => lines.push(l) });
+    const obj: Record<string, unknown> = { name: 'x' };
+    obj.self = obj;
+    expect(() => log.info('cycle', { obj })).not.toThrow();
+    const parsed = JSON.parse(lines[0]!);
+    expect(parsed.obj.name).toBe('x');
+    expect(parsed.obj.self).toBe('[circular]');
+  });
+
+  it('scrubs credentials out of messages, strings, and Error objects', () => {
+    const lines: string[] = [];
+    const log = createLogger({ level: 'debug', sink: (l) => lines.push(l) });
+    log.error('failed Bearer abc123', {
+      err: new Error('request failed with api_key=xyz.789'),
+      note: 'Authorization: Bearer tok_1',
+    });
+    const parsed = JSON.parse(lines[0]!);
+    expect(parsed.msg).not.toContain('abc123');
+    expect(parsed.msg).toContain('[redacted]');
+    expect(parsed.err.name).toBe('Error');
+    expect(parsed.err.message).not.toContain('xyz.789');
+    expect(parsed.note).not.toContain('tok_1');
+  });
+
+  it('does not crash on BigInt values', () => {
+    const lines: string[] = [];
+    const log = createLogger({ level: 'debug', sink: (l) => lines.push(l) });
+    expect(() => log.info('big', { n: 10n })).not.toThrow();
+    expect(JSON.parse(lines[0]!).n).toBe('10');
+  });
 });

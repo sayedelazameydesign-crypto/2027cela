@@ -46,17 +46,19 @@ Local development: copy `.env.example` to `.env` (git-ignored) and fill in value
 
 Deployment is a **separate, manual** workflow, so CI still never deploys:
 
-- Trigger: `workflow_dispatch` only (Actions tab, or `gh workflow run deploy.yml --ref main`).
-- Inputs: `project_name` (default `2027cela`) and `branch` (default `main`, the Pages
-  production branch).
+- Trigger: `workflow_dispatch` only, restricted in code to `refs/heads/main` (Actions tab, or
+  `gh workflow run deploy.yml --ref main`); dispatching from another ref fails before deploy.
+- Inputs: `project_name` only (default `2027cela`). The Pages production branch is fixed to `main`
+  in the workflow.
 - Job: `deploy`, on the protected `production` environment, with a 20-minute timeout and
   `contents: read`.
-- Steps: frozen install → `pnpm build:prod` (the launch-placeholder guard plus the site
-  build) → create the Pages project if it does not exist → deploy `apps/web/dist` with
-  `wrangler pages deploy`.
+- Steps: frozen install → `pnpm audit` → `format:check` → `lint` → `typecheck` → `test` →
+  `pnpm build:prod` (the launch-placeholder/site-config guard plus the site build) → create the
+  Pages project if it does not exist → deploy `apps/web/dist` with `wrangler pages deploy`. The
+  gates re-run on the exact commit being deployed; they are not assumed from a separate CI run.
 - Secrets used (environment `production`): `CLOUDFLARE_API_TOKEN` (Pages:Edit and
-  Account:Read) and `CLOUDFLARE_ACCOUNT_ID`. Nothing else is needed; the public contact
-  values fall back to the defaults in `apps/web/src/main.ts`.
+  Account:Read) and `CLOUDFLARE_ACCOUNT_ID`. Nothing else is needed; the public contact values are
+  sourced from `apps/web/site.config.json` (optional `VITE_*` build overrides aside).
 - Approvals: add required reviewers on the `production` environment if deploys should need
   a second pair of eyes (Settings -> Environments -> production).
 

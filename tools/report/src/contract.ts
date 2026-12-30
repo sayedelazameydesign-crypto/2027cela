@@ -1,4 +1,4 @@
-import { z } from '@repo/shared';
+import { MAX_ITEMS, z } from '@repo/shared';
 
 /**
  * Contract version 1.0.0 of the report tool.
@@ -12,12 +12,13 @@ export const reportInputSchema = z.object({
     .array(
       z.object({
         id: z.string().min(1),
-        value: z.number(),
-        normalized: z.number().min(0).max(1),
+        value: z.number().finite(),
+        normalized: z.number().finite().min(0).max(1),
         bucket: z.enum(['low', 'mid', 'high']),
       }),
     )
-    .min(1),
+    .min(1)
+    .max(MAX_ITEMS),
   /**
    * Optional file to write the markdown report to. Writing is idempotent:
    * the same input always produces the same file content (overwrite, never append).
@@ -27,13 +28,13 @@ export const reportInputSchema = z.object({
 
 export const reportOutputSchema = z.object({
   datasetId: z.string().min(1),
-  total: z.number().int().positive(),
+  total: z.number().finite().int().positive(),
   buckets: z.object({
-    low: z.number().int().min(0),
-    mid: z.number().int().min(0),
-    high: z.number().int().min(0),
+    low: z.number().finite().int().min(0),
+    mid: z.number().finite().int().min(0),
+    high: z.number().finite().int().min(0),
   }),
-  mean: z.number(),
+  mean: z.number().finite(),
   markdown: z.string().min(1),
   writtenTo: z.string().min(1).optional(),
 });

@@ -1,12 +1,49 @@
-import { validateLead, type DesignStatusId, type GarmentId, type LeadInput } from './lib/lead';
+import {
+  validateLead,
+  localTodayISODate,
+  type DesignStatusId,
+  type GarmentId,
+  type LeadInput,
+} from './lib/lead';
 import { mailtoUrl, whatsappUrl } from './lib/whatsapp';
 import { dictFor, t, type Dict, type Lang } from './lib/i18n';
+import siteConfig from '../site.config.json';
 
 // Public contact values (embedded in the bundle, so they are NOT secrets).
-// Hosting env vars override these defaults. Keep in sync with .env.example and
-// the operator contact block in both privacy pages.
-const WHATSAPP_NUMBER: string = import.meta.env.VITE_WHATSAPP_NUMBER || '201126212452';
-const CONTACT_EMAIL: string = import.meta.env.VITE_CONTACT_EMAIL || 'sayedelazameydesign@gmail.com';
+// apps/web/site.config.json is the single source for the static HTML, JSON-LD,
+// sitemap/robots output, and these runtime defaults. A VITE_* build variable,
+// when present (including explicitly empty), overrides the config value:
+// empty disables that channel instead of silently falling back to a default.
+const WHATSAPP_NUMBER: string = (
+  import.meta.env.VITE_WHATSAPP_NUMBER ?? siteConfig.whatsappNumber
+).replace(/\D/g, '');
+const CONTACT_EMAIL: string = (import.meta.env.VITE_CONTACT_EMAIL ?? siteConfig.email).trim();
+
+/** Keep static WhatsApp/email anchors in sync with the effective build config. */
+function syncStaticContactLinks(): void {
+  document.querySelectorAll<HTMLAnchorElement>('[data-whatsapp-link]').forEach((a) => {
+    if (WHATSAPP_NUMBER.length < 7) {
+      a.hidden = true;
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+    } else {
+      a.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+      a.removeAttribute('aria-disabled');
+    }
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-contact-email]').forEach((a) => {
+    if (!CONTACT_EMAIL) {
+      a.hidden = true;
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+    } else {
+      a.href = `mailto:${CONTACT_EMAIL}`;
+      if (a.textContent.includes('@')) a.textContent = CONTACT_EMAIL;
+      a.removeAttribute('aria-disabled');
+    }
+  });
+}
+syncStaticContactLinks();
 
 const lang: Lang = document.documentElement.lang.startsWith('ar') ? 'ar' : 'en';
 const dict: Dict = dictFor(lang);
@@ -43,6 +80,74 @@ const designInput = el<HTMLSelectElement>('lead-design');
 const messageInput = el<HTMLTextAreaElement>('lead-message');
 const leadErrors = el<HTMLElement>('lead-errors');
 
+// Per-field errors: each invalid field shows its own message, is marked with
+// aria-invalid, and is linked via aria-describedby. The visually hidden
+// #lead-errors summary (role="alert") announces the full list; focus then
+// moves to the first invalid field.
+const FIELD_ORDER = [
+  'name',
+  'contact',
+  'garment',
+  'quantity',
+  'neededBy',
+  'designStatus',
+  'message',
+] as const;
+type FormField = (typeof FIELD_ORDER)[number];
+
+const fieldInputs: Record<FormField, HTMLElement> = {
+  name: nameInput,
+  contact: contactInput,
+  garment: garmentInput,
+  quantity: quantityInput,
+  neededBy: neededByInput,
+  designStatus: designInput,
+  message: messageInput,
+};
+const fieldErrorEls: Record<FormField, HTMLElement> = {
+  name: el('err-name'),
+  contact: el('err-contact'),
+  garment: el('err-garment'),
+  quantity: el('err-quantity'),
+  neededBy: el('err-needed'),
+  designStatus: el('err-design'),
+  message: el('err-message'),
+};
+const originalDescribedBy = new Map<FormField, string | null>(
+  FIELD_ORDER.map((field) => [field, fieldInputs[field].getAttribute('aria-describedby')]),
+);
+
+function showFieldError(field: FormField, message: string): void {
+  const input = fieldInputs[field];
+  const errorEl = fieldErrorEls[field];
+  errorEl.textContent = message;
+  errorEl.hidden = false;
+  input.setAttribute('aria-invalid', 'true');
+  const hint = originalDescribedBy.get(field);
+  input.setAttribute('aria-describedby', hint ? `${hint} ${errorEl.id}` : errorEl.id);
+}
+
+function clearFieldError(field: FormField): void {
+  const input = fieldInputs[field];
+  const errorEl = fieldErrorEls[field];
+  errorEl.textContent = '';
+  errorEl.hidden = true;
+  input.removeAttribute('aria-invalid');
+  const hint = originalDescribedBy.get(field);
+  if (hint) input.setAttribute('aria-describedby', hint);
+  else input.removeAttribute('aria-describedby');
+  leadErrors.textContent = '';
+}
+
+// The date picker itself blocks past dates; validateLead enforces the same
+// rule for anything typed or pasted.
+neededByInput.min = localTodayISODate();
+FIELD_ORDER.forEach((field) => {
+  const input = fieldInputs[field];
+  input.addEventListener('input', () => clearFieldError(field));
+  input.addEventListener('change', () => clearFieldError(field));
+});
+
 const dialog = el<HTMLDialogElement>('quote-dialog');
 // The dialog's accessible name is the summary title, in the visitor's language.
 dialog.setAttribute('aria-label', t(dict, 'order.title'));
@@ -53,6 +158,8 @@ const btnPrint = el<HTMLButtonElement>('btn-print');
 const btnWhatsapp = el<HTMLAnchorElement>('btn-whatsapp');
 const btnEmail = el<HTMLAnchorElement>('btn-email');
 const btnClose = el<HTMLButtonElement>('btn-close');
+const btnCopy = el<HTMLButtonElement>('btn-copy');
+const copyStatus = el<HTMLElement>('copy-status');
 
 let current: LeadInput | null = null;
 
@@ -141,6 +248,8 @@ function openPreview(lead: LeadInput): void {
   current = lead;
   renderPreview(lead);
   consent.checked = false;
+  copyStatus.textContent = '';
+  copyStatus.hidden = true;
   updateActions();
   dialog.showModal();
 }
@@ -157,19 +266,70 @@ form.addEventListener('submit', (event) => {
     message: messageInput.value,
   });
   if (!result.ok) {
-    leadErrors.textContent = Object.values(result.errors)
-      .filter((key): key is string => typeof key === 'string')
-      .map((key) => t(dict, key))
-      .join(' ');
+    const invalid = FIELD_ORDER.flatMap((field) => {
+      const key = result.errors[field];
+      return key ? [{ field, key }] : [];
+    });
+    for (const { field, key } of invalid) showFieldError(field, t(dict, key));
+    leadErrors.textContent = invalid.map(({ key }) => t(dict, key)).join(' ');
+    const first = invalid[0];
+    if (first) fieldInputs[first.field].focus();
     return;
   }
-  leadErrors.textContent = '';
+  FIELD_ORDER.forEach(clearFieldError);
   openPreview(result.value);
 });
 
 consent.addEventListener('change', updateActions);
 btnPrint.addEventListener('click', () => window.print());
 btnClose.addEventListener('click', () => dialog.close());
+
+/**
+ * Fallback for visitors who cannot use the WhatsApp/email links: copy the
+ * request summary to the clipboard so it can be pasted anywhere. Copying is
+ * local-only and user-triggered — nothing is stored or sent automatically
+ * (see the privacy pages), and no consent is needed because no data leaves
+ * the device until the visitor pastes and sends it themselves.
+ */
+function summaryText(lead: LeadInput): string {
+  const vars = messageVars(lead);
+  const subject = t(dict, 'mail.subject', { garment: vars.garment ?? '' });
+  return `${subject}\n\n${t(dict, 'wa.text', vars)}`;
+}
+
+async function copySummary(): Promise<void> {
+  if (!current) return;
+  const text = summaryText(current);
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    copied = true;
+  } catch {
+    // Clipboard API unavailable or denied; use the textarea fallback below.
+  }
+  if (!copied) {
+    // Fallback for contexts where the async Clipboard API is unavailable.
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      // Manual copy remains possible: the summary text is on screen.
+    }
+    area.remove();
+  }
+  copyStatus.textContent = t(dict, copied ? 'wa.copied' : 'wa.copyFailed');
+  copyStatus.hidden = false;
+}
+
+btnCopy.addEventListener('click', () => {
+  void copySummary();
+});
 
 // ---------- Scroll reveal & service shortcuts ----------
 // Progressive enhancement: everything is fully visible without JS. Adding

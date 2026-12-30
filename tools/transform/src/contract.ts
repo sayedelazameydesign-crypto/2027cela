@@ -1,4 +1,4 @@
-import { z } from '@repo/shared';
+import { MAX_ITEMS, z } from '@repo/shared';
 
 /**
  * Contract version 1.0.0 of the transform tool.
@@ -9,10 +9,16 @@ export const TRANSFORM_CONTRACT_VERSION = '1.0.0';
 
 export const transformInputSchema = z.object({
   datasetId: z.string().min(1),
-  items: z.array(z.object({ id: z.string().min(1), value: z.number().finite() })).min(1),
+  items: z
+    .array(z.object({ id: z.string().min(1), value: z.number().finite() }))
+    .min(1)
+    .max(MAX_ITEMS),
   /** Optional, added in 1.0.0 as non-breaking: low/high thresholds on the 0..1 scale. */
   thresholds: z
-    .object({ low: z.number().min(0).max(1), high: z.number().min(0).max(1) })
+    .object({
+      low: z.number().finite().min(0).max(1),
+      high: z.number().finite().min(0).max(1),
+    })
     .optional(),
 });
 
@@ -22,15 +28,16 @@ export const transformOutputSchema = z.object({
     .array(
       z.object({
         id: z.string().min(1),
-        value: z.number(),
-        normalized: z.number().min(0).max(1),
+        value: z.number().finite(),
+        normalized: z.number().finite().min(0).max(1),
         bucket: z.enum(['low', 'mid', 'high']),
       }),
     )
-    .min(1),
+    .min(1)
+    .max(MAX_ITEMS),
   stats: z.object({
-    count: z.number().int().positive(),
-    min: z.number(),
-    max: z.number(),
+    count: z.number().finite().int().positive(),
+    min: z.number().finite(),
+    max: z.number().finite(),
   }),
 });

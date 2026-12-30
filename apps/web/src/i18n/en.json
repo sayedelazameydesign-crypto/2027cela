@@ -26,6 +26,9 @@
   "design.need-design": "I need help with the design",
   "design.discuss": "I would like to discuss the idea first",
   "consent.hint": "Tick the consent box to enable sending.",
+  "wa.copy": "Copy summary",
+  "wa.copied": "Summary copied. Paste it into WhatsApp or email.",
+  "wa.copyFailed": "Copy failed. Select the summary text and copy it manually.",
   "wa.text": "Hello Celia Print, I would like a garment-printing quote.\nName: {name}\nGarment type: {garment}\nApproximate quantity: {quantity}\nNeeded by: {neededBy}\nDesign status: {design}\nNotes: {message}\n\nI will attach my design here if I have one. Sent manually by the client.",
   "mail.subject": "Garment-printing quote request: {garment}",
   "mail.body": "Hello Celia Print,\n\nI would like a garment-printing quote.\nName: {name}\nGarment type: {garment}\nApproximate quantity: {quantity}\nNeeded by: {neededBy}\nDesign status: {design}\nNotes: {message}\n\nI will attach my design to this email if I have one. Sent manually by the client."
