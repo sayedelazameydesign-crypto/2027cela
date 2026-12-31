@@ -229,6 +229,7 @@ describe('garment-printing offer (both languages)', () => {
       'id="lead-design"',
       'id="lead-message"',
       'id="quote-dialog"',
+      'id="work-dialog-desc"',
       'id="consent"',
       'id="btn-whatsapp"',
       'id="btn-email"',
@@ -778,6 +779,12 @@ describe('digital color separation and shop (merged Sayed Elazamy Design offer)'
     }
     expect(enShop).toContain('commercial license');
     expect(arShop).toContain('ترخيص تجاري');
+    // The 3-step ordering path (pick -> confirm/pay -> receive files) that
+    // replaces automated checkout on both shop pages.
+    expect(enShop).toContain('How ordering works');
+    expect(enShop).toContain('Receive the files.');
+    expect(arShop).toContain('كيف يتم الطلب');
+    expect(arShop).toContain('استلم الملفات.');
   });
 
   it('carves the digital fixed prices out of the Terms (both languages)', () => {
