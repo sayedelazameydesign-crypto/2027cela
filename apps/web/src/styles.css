@@ -4,6 +4,189 @@
    signal orange, registration marks, and self-hosted bilingual typography.
    ========================================================================== */
 
+/* Self-hosted fonts (woff2 subsets committed under public/fonts/).
+   Stable URLs let the HTML preload the critical subsets before first
+   paint, so the swap never reflows the hero (CLS). Descriptors mirror
+   the upstream Fontsource files; keep family names in sync with the
+   --font-* variables below. */
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(/fonts/space-grotesk-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range:
+    U+D, U+20, U+A0, U+100-130, U+132-151, U+154-180, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC,
+    U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+243, U+251, U+259, U+2B9-2BA,
+    U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311,
+    U+31B, U+323, U+326, U+328, U+32E, U+331, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D,
+    U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E3B, U+1E42-1E49, U+1E4C-1E53,
+    U+1E5A-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E,
+    U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2,
+    U+20B5, U+20B9-20BA, U+20BC-20BD, U+20BF, U+2113;
+}
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range:
+    U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BB-2BC,
+    U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F,
+    U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B,
+    U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'DM Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url(/fonts/dm-sans-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range:
+    U+D, U+20, U+A0, U+100-107, U+10A-11B, U+11E-123, U+126-130, U+132-133, U+136-137, U+139-148,
+    U+14A-151, U+154-15B, U+15E-165, U+168-17E, U+18F, U+192, U+1FC-1FD, U+218-21B, U+237, U+259,
+    U+2C7, U+2DD, U+300-304, U+306-308, U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3,
+    U+1EF8-1EF9, U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113;
+}
+@font-face {
+  font-family: 'DM Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url(/fonts/dm-sans-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range:
+    U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304,
+    U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Readex Pro Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 160 700;
+  src: url(/fonts/readex-pro-arabic-wght-normal.woff2) format('woff2-variations');
+  unicode-range:
+    U+D, U+20, U+A0, U+60C, U+61B, U+61F, U+621-63A, U+640-656, U+660-671, U+6A1, U+6A4, U+6BA,
+    U+2010, U+FD3E-FD3F;
+}
+@font-face {
+  font-family: 'Readex Pro Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 160 700;
+  src: url(/fonts/readex-pro-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range:
+    U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+19D, U+1A0-1A1, U+1AF-1B0,
+    U+1C4-1D4, U+1E6-1E7, U+1EA-1EB, U+1F1-1F3, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259,
+    U+272, U+2BC, U+2BE-2BF, U+2C7-2C8, U+2CC, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C,
+    U+30F, U+311, U+31B, U+323, U+326, U+328, U+32E, U+331, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17,
+    U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B,
+    U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85,
+    U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7,
+    U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;
+}
+@font-face {
+  font-family: 'Readex Pro Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 160 700;
+  src: url(/fonts/readex-pro-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range:
+    U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC,
+    U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1,
+    U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212,
+    U+2215;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format(woff2);
+  unicode-range:
+    U+0, U+D, U+20, U+A0, U+600-604, U+606-61B, U+61E-6A1, U+6A3-6FF, U+750-77F, U+8A0, U+8A2-8AC,
+    U+8B3, U+8E4-8FE, U+2010, U+FB51, U+FB53-FB55, U+FB57-FB59, U+FB5B-FB5D, U+FB5F-FB61,
+    U+FB63-FB65, U+FB67-FB69, U+FB6B-FB6D, U+FB6F-FB71, U+FB73-FB75, U+FB77-FB79, U+FB7B-FB7D,
+    U+FB7F-FB81, U+FB83, U+FB85, U+FB87, U+FB89, U+FB8B, U+FB8D, U+FB8F-FB91, U+FB93-FB95,
+    U+FB97-FB99, U+FB9B-FB9D, U+FB9F, U+FBA1, U+FBA5, U+FBA7-FBA9, U+FBAB-FBAD, U+FBAF, U+FBB1-FBC1,
+    U+FBD4-FBD6, U+FBD8, U+FBDA, U+FBDC, U+FBDF, U+FBE1, U+FBE3, U+FBE5-FBE9, U+FBFD-FBFF,
+    U+FC03-FC04, U+FC09-FC0A, U+FC0F-FC10, U+FC13-FC14, U+FC31-FC32, U+FC35-FC36, U+FC3D-FC3E,
+    U+FC42-FC44, U+FC4F-FC50, U+FC59-FC5D, U+FC64-FC65, U+FC67-FC6B, U+FC6D-FC71, U+FC73-FC77,
+    U+FC79-FC7B, U+FC83-FC84, U+FC8A-FC8B, U+FC8D-FC92, U+FC94-FC96, U+FCCC, U+FCD9, U+FCF2-FCF4,
+    U+FCFB-FCFE, U+FD05-FD08, U+FD0D-FD10, U+FD17-FD1A, U+FD21-FD24, U+FD29-FD2C, U+FD3C-FD3F,
+    U+FDF1-FDF2, U+FDF4, U+FDFA-FDFD, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format(woff2);
+  unicode-range:
+    U+0, U+D, U+20, U+A0, U+600-604, U+606-61B, U+61E-6A1, U+6A3-6FF, U+750-77F, U+8A0, U+8A2-8AC,
+    U+8B3, U+8E4-8FE, U+2010, U+FB51, U+FB53-FB55, U+FB57-FB59, U+FB5B-FB5D, U+FB5F-FB61,
+    U+FB63-FB65, U+FB67-FB69, U+FB6B-FB6D, U+FB6F-FB71, U+FB73-FB75, U+FB77-FB79, U+FB7B-FB7D,
+    U+FB7F-FB81, U+FB83, U+FB85, U+FB87, U+FB89, U+FB8B, U+FB8D, U+FB8F-FB91, U+FB93-FB95,
+    U+FB97-FB99, U+FB9B-FB9D, U+FB9F, U+FBA1, U+FBA5, U+FBA7-FBA9, U+FBAB-FBAD, U+FBAF, U+FBB1-FBC1,
+    U+FBD4-FBD6, U+FBD8, U+FBDA, U+FBDC, U+FBDF, U+FBE1, U+FBE3, U+FBE5-FBE9, U+FBFD-FBFF,
+    U+FC03-FC04, U+FC09-FC0A, U+FC0F-FC10, U+FC13-FC14, U+FC31-FC32, U+FC35-FC36, U+FC3D-FC3E,
+    U+FC42-FC44, U+FC4F-FC50, U+FC59-FC5D, U+FC64-FC65, U+FC67-FC6B, U+FC6D-FC71, U+FC73-FC77,
+    U+FC79-FC7B, U+FC83-FC84, U+FC8A-FC8B, U+FC8D-FC92, U+FC94-FC96, U+FCCC, U+FCD9, U+FCF2-FCF4,
+    U+FCFB-FCFE, U+FD05-FD08, U+FD0D-FD10, U+FD17-FD1A, U+FD21-FD24, U+FD29-FD2C, U+FD3C-FD3F,
+    U+FDF1-FDF2, U+FDF4, U+FDFA-FDFD, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format(woff2);
+  unicode-range:
+    U+0, U+D, U+20, U+A0, U+600-604, U+606-61B, U+61E-6A1, U+6A3-6FF, U+750-77F, U+8A0, U+8A2-8AC,
+    U+8B3, U+8E4-8FE, U+2010, U+FB51, U+FB53-FB55, U+FB57-FB59, U+FB5B-FB5D, U+FB5F-FB61,
+    U+FB63-FB65, U+FB67-FB69, U+FB6B-FB6D, U+FB6F-FB71, U+FB73-FB75, U+FB77-FB79, U+FB7B-FB7D,
+    U+FB7F-FB81, U+FB83, U+FB85, U+FB87, U+FB89, U+FB8B, U+FB8D, U+FB8F-FB91, U+FB93-FB95,
+    U+FB97-FB99, U+FB9B-FB9D, U+FB9F, U+FBA1, U+FBA5, U+FBA7-FBA9, U+FBAB-FBAD, U+FBAF, U+FBB1-FBC1,
+    U+FBD4-FBD6, U+FBD8, U+FBDA, U+FBDC, U+FBDF, U+FBE1, U+FBE3, U+FBE5-FBE9, U+FBFD-FBFF,
+    U+FC03-FC04, U+FC09-FC0A, U+FC0F-FC10, U+FC13-FC14, U+FC31-FC32, U+FC35-FC36, U+FC3D-FC3E,
+    U+FC42-FC44, U+FC4F-FC50, U+FC59-FC5D, U+FC64-FC65, U+FC67-FC6B, U+FC6D-FC71, U+FC73-FC77,
+    U+FC79-FC7B, U+FC83-FC84, U+FC8A-FC8B, U+FC8D-FC92, U+FC94-FC96, U+FCCC, U+FCD9, U+FCF2-FCF4,
+    U+FCFB-FCFE, U+FD05-FD08, U+FD0D-FD10, U+FD17-FD1A, U+FD21-FD24, U+FD29-FD2C, U+FD3C-FD3F,
+    U+FDF1-FDF2, U+FDF4, U+FDFA-FDFD, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format(woff2);
+  unicode-range:
+    U+0, U+D, U+20, U+A0, U+600-604, U+606-61B, U+61E-6A1, U+6A3-6FF, U+750-77F, U+8A0, U+8A2-8AC,
+    U+8B3, U+8E4-8FE, U+2010, U+FB51, U+FB53-FB55, U+FB57-FB59, U+FB5B-FB5D, U+FB5F-FB61,
+    U+FB63-FB65, U+FB67-FB69, U+FB6B-FB6D, U+FB6F-FB71, U+FB73-FB75, U+FB77-FB79, U+FB7B-FB7D,
+    U+FB7F-FB81, U+FB83, U+FB85, U+FB87, U+FB89, U+FB8B, U+FB8D, U+FB8F-FB91, U+FB93-FB95,
+    U+FB97-FB99, U+FB9B-FB9D, U+FB9F, U+FBA1, U+FBA5, U+FBA7-FBA9, U+FBAB-FBAD, U+FBAF, U+FBB1-FBC1,
+    U+FBD4-FBD6, U+FBD8, U+FBDA, U+FBDC, U+FBDF, U+FBE1, U+FBE3, U+FBE5-FBE9, U+FBFD-FBFF,
+    U+FC03-FC04, U+FC09-FC0A, U+FC0F-FC10, U+FC13-FC14, U+FC31-FC32, U+FC35-FC36, U+FC3D-FC3E,
+    U+FC42-FC44, U+FC4F-FC50, U+FC59-FC5D, U+FC64-FC65, U+FC67-FC6B, U+FC6D-FC71, U+FC73-FC77,
+    U+FC79-FC7B, U+FC83-FC84, U+FC8A-FC8B, U+FC8D-FC92, U+FC94-FC96, U+FCCC, U+FCD9, U+FCF2-FCF4,
+    U+FCFB-FCFE, U+FD05-FD08, U+FD0D-FD10, U+FD17-FD1A, U+FD21-FD24, U+FD29-FD2C, U+FD3C-FD3F,
+    U+FDF1-FDF2, U+FDF4, U+FDFA-FDFD, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/instrument-serif-latin-400-italic.woff2) format(woff2);
+  unicode-range:
+    U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153,
+    U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022,
+    U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
 :root {
   /* Brand & surfaces */
   --ink: #0b1613;
@@ -1937,6 +2120,21 @@ dl.quote-meta dd {
   margin: 15mm;
 }
 @media print {
+  /* Printing always uses the light palette, even under a dark OS theme. */
+  html:root {
+    color-scheme: light;
+    --paper: #fff;
+    --paper-2: #fff;
+    --surface: #fff;
+    --text: #101b17;
+    --text-soft: #2c3832;
+    --muted: #575e58;
+    --line: #d6cfc0;
+    --accent-ink: #9b3f00;
+    --accent-soft: #fbe8d6;
+    --brand: #0b6e4f;
+    --err: #b42318;
+  }
   html,
   body {
     background: #fff;
@@ -2216,5 +2414,65 @@ dl.quote-meta dd {
   .dialog-actions .btn,
   .dialog-actions button {
     width: 100%;
+  }
+}
+
+/* Dark mode follows the OS preference only: no toggle and no storage, so
+   first paint never flashes a stored theme. Every text/background pair
+   below passes WCAG AA (verified ratios: text 15.6, muted 8.7,
+   accent-ink 9.0, brand links 7.5, errors 8.7 on --paper). Solid button
+   fills stay on the deep brand green so white labels keep their light-mode
+   contrast. Print is forced back to the light palette above. */
+:root {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #101a16;
+    --paper-2: #17241e;
+    --surface: #1b2921;
+    --text: #f4f0e3;
+    --text-soft: #dbe2d4;
+    --muted: #aeb9ab;
+    --line: rgb(244 240 227 / 0.16);
+    --accent-ink: #ffa25e;
+    --accent-soft: #3d2410;
+    --brand: #57bb8d;
+    --err: #ff9a8a;
+    --shadow: 0 14px 36px rgb(0 0 0 / 0.35);
+    --shadow-lg: 0 28px 64px rgb(0 0 0 / 0.45);
+  }
+  .site-header {
+    background: rgb(16 26 22 / 0.9);
+  }
+  .site-header.is-scrolled {
+    background: rgb(16 26 22 / 0.97);
+  }
+  .mobile-cta {
+    background: rgb(16 26 22 / 0.97);
+  }
+  button,
+  .btn {
+    background: #0b6e4f;
+    border-color: #0b6e4f;
+  }
+  .btn-accent {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .header-cta {
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  .steps li::before {
+    color: var(--accent-on-dark);
+  }
+  .steps li:hover {
+    background: rgb(27 41 33 / 0.85);
+  }
+  .tech-defs > div {
+    background: rgb(27 41 33 / 0.65);
   }
 }

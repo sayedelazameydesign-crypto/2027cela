@@ -25,6 +25,7 @@ const TEXT_FILES = [
   'apps/web/ar/privacy.html',
   'apps/web/public/robots.txt',
   'apps/web/public/sitemap.xml',
+  'apps/web/public/llms.txt',
 ];
 
 const SITE_CONFIG_REL = 'apps/web/site.config.json';
