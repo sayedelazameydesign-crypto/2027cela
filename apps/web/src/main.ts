@@ -1,3 +1,14 @@
+// Self-hosted variable fonts: no third-party requests, no tracking, and
+// unicode-range subsets ensure only the relevant Arabic or Latin files load.
+import '@fontsource-variable/readex-pro/wght.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+import '@fontsource-variable/space-grotesk/wght.css';
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+
 import {
   validateLead,
   localTodayISODate,
@@ -453,3 +464,70 @@ document.querySelectorAll<HTMLAnchorElement>('[data-garment-set]').forEach((link
     if (value) garmentInput.value = value;
   });
 });
+
+// ---------- Header & navigation polish ----------
+// Progressive enhancement: the header and all links work without JS; this adds
+// the mobile disclosure, a scrolled elevation state, and an active-section cue.
+const header = document.querySelector<HTMLElement>('.site-header');
+const primaryNav = document.getElementById('primary-nav');
+const navToggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+
+function closeNav(returnFocus = false): void {
+  if (!navToggle || !primaryNav) return;
+  navToggle.setAttribute('aria-expanded', 'false');
+  primaryNav.classList.remove('is-open');
+  if (returnFocus) navToggle.focus();
+}
+
+navToggle?.addEventListener('click', () => {
+  if (!primaryNav) return;
+  const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+  navToggle.setAttribute('aria-expanded', String(!isOpen));
+  primaryNav.classList.toggle('is-open', !isOpen);
+});
+
+primaryNav?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
+  link.addEventListener('click', () => closeNav());
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navToggle?.getAttribute('aria-expanded') === 'true') {
+    closeNav(true);
+  }
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 900) closeNav();
+});
+
+if (header) {
+  const updateHeader = (): void => {
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+}
+
+// Highlight the section currently in view in the desktop/mobile navigation.
+const sectionLinks = Array.from(
+  document.querySelectorAll<HTMLAnchorElement>('#primary-nav a[href^="#"]'),
+);
+const watchedSections = sectionLinks
+  .map((link) => document.querySelector<HTMLElement>(link.getAttribute('href') ?? ''))
+  .filter((node): node is HTMLElement => node !== null);
+
+if (watchedSections.length > 0 && 'IntersectionObserver' in window) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const id = `#${entry.target.id}`;
+        sectionLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('href') === id);
+        });
+      }
+    },
+    { rootMargin: '-25% 0px -60% 0px', threshold: 0 },
+  );
+  watchedSections.forEach((section) => sectionObserver.observe(section));
+}

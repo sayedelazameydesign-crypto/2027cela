@@ -114,80 +114,114 @@
   <body>
     <a class="skip" href="#main">Skip to main content</a>
     <header class="site-header">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">C</span>
-        <span>Celia Print</span>
-      </a>
-      <nav aria-label="Main">
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#process">How we work</a>
-        <a href="#about">About</a>
-        <a href="#faq">FAQ</a>
-        <a href="/ar/" hreflang="ar" lang="ar">العربية</a>
-        <a class="btn btn-small header-cta" href="#quote">Request a quote</a>
-      </nav>
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"
+            >C<svg
+              class="reg-mark"
+              viewBox="0 0 40 40"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M20 3v9M20 28v9M3 20h9M28 20h9" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="20" cy="20" r="9" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="20" cy="20" r="2.2" fill="currentColor" /></svg
+          ></span>
+          <span class="brand-text"
+            ><span>Celia Print</span><small>PRINT ATELIER · CAIRO</small></span
+          >
+        </a>
+        <nav id="primary-nav" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">How we work</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="/ar/" class="lang-link" hreflang="ar" lang="ar">العربية</a>
+          <a class="btn btn-small header-cta" href="#quote">Request a quote</a>
+        </nav>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open menu"
+        >
+          <span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
     </header>
     <main id="main">
       <section class="hero">
-        <div class="hero-grid">
-          <div>
-            <p class="eyebrow">Celia Print · Cairo, Egypt</p>
-            <h1>Design and garment printing for businesses, teams, and events in Cairo</h1>
-            <p class="lead">
-              From the first idea to the finished garment: we help you design the artwork and print
-              it on T-shirts, hoodies, workwear, and team or event clothing — then you confirm the
-              price and timeline with us in writing before production starts.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-accent" href="#quote">Request a quote</a>
-              <a class="btn secondary" href="#work">See our work</a>
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <p class="eyebrow">Celia Print · Cairo, Egypt</p>
+              <h1>
+                Design and garment printing for businesses, teams, and events
+                <em class="accent-word">in Cairo</em>
+              </h1>
+              <p class="lead">
+                From the first idea to the finished garment: we help you design the artwork and
+                print it on T-shirts, hoodies, workwear, and team or event clothing — then you
+                confirm the price and timeline with us in writing before production starts.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-accent" href="#quote">Request a quote</a>
+                <a class="btn secondary" href="#work">See our work</a>
+              </div>
+              <ul class="hero-chips">
+                <li>
+                  <span class="tick" aria-hidden="true">✓</span> Graphic design and printing under
+                  one roof
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true">✓</span> Several print techniques, chosen
+                  per garment and design
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true">✓</span> Price and timeline confirmed in
+                  writing before production
+                </li>
+              </ul>
             </div>
-            <ul class="hero-chips">
-              <li>
-                <span class="tick" aria-hidden="true">✓</span> Graphic design and printing under one
-                roof
-              </li>
-              <li>
-                <span class="tick" aria-hidden="true">✓</span> Several print techniques, chosen per
-                garment and design
-              </li>
-              <li>
-                <span class="tick" aria-hidden="true">✓</span> Price and timeline confirmed in
-                writing before production
-              </li>
-            </ul>
-          </div>
-          <div class="hero-visual">
-            <picture>
-              <source type="image/avif" srcset="/work/work-amaretto-coffee-tee.avif" />
-              <source type="image/webp" srcset="/work/work-amaretto-coffee-tee.webp" />
-              <img
-                class="hero-main-img"
-                src="/work/work-amaretto-coffee-tee.jpg"
-                alt="Navy oversized T-shirt with Amaretto Affogato coffee artwork, front and back views"
-                width="713"
-                height="514"
-                fetchpriority="high"
-              />
-            </picture>
-            <figure class="hero-mini" aria-hidden="true">
+            <div class="hero-visual">
+              <span class="hero-visual-label" aria-hidden="true">CELIA PRINT / CAIRO</span>
               <picture>
-                <source type="image/avif" srcset="/work/work-kids-cartoon-tee.avif" />
-                <source type="image/webp" srcset="/work/work-kids-cartoon-tee.webp" />
+                <source type="image/avif" srcset="/work/work-amaretto-coffee-tee.avif" />
+                <source type="image/webp" srcset="/work/work-amaretto-coffee-tee.webp" />
                 <img
-                  src="/work/work-kids-cartoon-tee.jpg"
-                  alt=""
-                  width="1037"
-                  height="633"
-                  loading="lazy"
-                  decoding="async"
+                  class="hero-main-img"
+                  src="/work/work-amaretto-coffee-tee.jpg"
+                  alt="Navy oversized T-shirt with Amaretto Affogato coffee artwork, front and back views"
+                  width="713"
+                  height="514"
+                  fetchpriority="high"
                 />
               </picture>
-            </figure>
-            <p class="hero-badge">
-              <span class="dot" aria-hidden="true"></span> Design + printing, one place
-            </p>
+              <figure class="hero-mini" aria-hidden="true">
+                <picture>
+                  <source type="image/avif" srcset="/work/work-kids-cartoon-tee.avif" />
+                  <source type="image/webp" srcset="/work/work-kids-cartoon-tee.webp" />
+                  <img
+                    src="/work/work-kids-cartoon-tee.jpg"
+                    alt=""
+                    width="1037"
+                    height="633"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </figure>
+              <p class="hero-badge">
+                <span class="dot" aria-hidden="true"></span> Design + printing, one place
+              </p>
+            </div>
+          </div>
+          <div class="hero-foot" aria-hidden="true">
+            <span class="hero-scroll-line"></span>
+            <span class="hero-scroll-label">Scroll to explore</span>
           </div>
         </div>
       </section>
@@ -216,584 +250,616 @@
       </div>
 
       <section id="services">
-        <div class="section-head reveal">
-          <p class="section-eyebrow">What we do</p>
-          <h2>Services</h2>
-          <p class="lead">
-            Everything your garment needs — artwork first, then the right print technique for it.
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-num" dir="ltr" aria-hidden="true">01 / 06</span>
+            <p class="section-eyebrow">What we do</p>
+            <h2>Services</h2>
+            <p class="lead">
+              Everything your garment needs — artwork first, then the right print technique for it.
+            </p>
+          </div>
+          <div class="cards">
+            <article class="card service-card reveal">
+              <picture>
+                <source type="image/avif" srcset="/work/work-cartoon-tee-design.avif" />
+                <source type="image/webp" srcset="/work/work-cartoon-tee-design.webp" />
+                <img
+                  src="/work/work-cartoon-tee-design.jpg"
+                  alt="T-shirt graphic design with a cartoon character, big lettering, and numbered design notes"
+                  width="664"
+                  height="562"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <div class="card-body">
+                <h3>Graphic design for garments</h3>
+                <p>
+                  Artwork and designs made for clothing: logos, graphics, and full designs for the
+                  front, back, or sleeves. Already have a design? Send it and we will tell you
+                  honestly what it needs before printing.
+                </p>
+                <a class="card-cta" href="#quote">Start with a design →</a>
+              </div>
+            </article>
+            <article class="card service-card reveal">
+              <picture>
+                <source type="image/avif" srcset="/work/work-oversized-back-print.avif" />
+                <source type="image/webp" srcset="/work/work-oversized-back-print.webp" />
+                <img
+                  src="/work/work-oversized-back-print.jpg"
+                  alt="Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork"
+                  width="867"
+                  height="584"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <div class="card-body">
+                <h3>Garment printing</h3>
+                <p>
+                  Printing on T-shirts, hoodies, workwear, and other garments. Together we choose
+                  the garment, fabric, print technique, colors, and print positions that fit your
+                  design and quantity.
+                </p>
+                <a class="card-cta" href="#quote" data-garment-set="tshirt">Print my design →</a>
+              </div>
+            </article>
+            <article class="card service-card reveal">
+              <picture>
+                <source type="image/avif" srcset="/work/work-boys-shorts-set.avif" />
+                <source type="image/webp" srcset="/work/work-boys-shorts-set.webp" />
+                <img
+                  src="/work/work-boys-shorts-set.jpg"
+                  alt="Boys' two-piece T-shirt and shorts set designs with basketball graphics in several colorways"
+                  width="1400"
+                  height="952"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <div class="card-body">
+                <h3>Orders for businesses, teams, and events</h3>
+                <p>
+                  Coordinated garments for companies, teams, and events in Cairo — sizes and
+                  quantities agreed with you when you request the quote, with one point of contact
+                  for design and printing.
+                </p>
+                <a class="card-cta" href="#quote" data-garment-set="team">Order for my team →</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="tech-head">
+            <h3>Print techniques we offer</h3>
+            <span class="count-badge" aria-hidden="true">07 techniques</span>
+          </div>
+          <dl class="tech-defs">
+            <div>
+              <dt>Screen printing</dt>
+              <dd>
+                Best for larger runs of one design — durable and great value per piece at volume.
+              </dd>
+            </div>
+            <div>
+              <dt>DTF</dt>
+              <dd>
+                Full-color detail on many fabrics; good for small runs and photo-like artwork.
+              </dd>
+            </div>
+            <div>
+              <dt>Vinyl</dt>
+              <dd>
+                Single-color logos, names and numbers with crisp edges — handy for small batches and
+                uniforms.
+              </dd>
+            </div>
+            <div>
+              <dt>Plastisol</dt>
+              <dd>Bold, opaque color on dark garments — the classic screen-print feel.</dd>
+            </div>
+            <div>
+              <dt>Foam</dt>
+              <dd>Raised puff texture that makes lettering and graphics stand out.</dd>
+            </div>
+            <div>
+              <dt>Rubber</dt>
+              <dd>Smooth raised matte finish for a clean, modern look.</dd>
+            </div>
+            <div>
+              <dt>Water-based</dt>
+              <dd>Soft hand-feel as the ink sinks into the fabric; a vintage look.</dd>
+            </div>
+          </dl>
+          <p class="note">
+            The right technique depends on the garment, the design, the number of colors, and the
+            quantity — we confirm it with you when you request a quote.
           </p>
         </div>
-        <div class="cards">
-          <article class="card service-card reveal">
-            <picture>
-              <source type="image/avif" srcset="/work/work-cartoon-tee-design.avif" />
-              <source type="image/webp" srcset="/work/work-cartoon-tee-design.webp" />
-              <img
-                src="/work/work-cartoon-tee-design.jpg"
-                alt="T-shirt graphic design with a cartoon character, big lettering, and numbered design notes"
-                width="664"
-                height="562"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-            <div class="card-body">
-              <h3>Graphic design for garments</h3>
-              <p>
-                Artwork and designs made for clothing: logos, graphics, and full designs for the
-                front, back, or sleeves. Already have a design? Send it and we will tell you
-                honestly what it needs before printing.
-              </p>
-              <a class="card-cta" href="#quote">Start with a design →</a>
-            </div>
-          </article>
-          <article class="card service-card reveal">
-            <picture>
-              <source type="image/avif" srcset="/work/work-oversized-back-print.avif" />
-              <source type="image/webp" srcset="/work/work-oversized-back-print.webp" />
-              <img
-                src="/work/work-oversized-back-print.jpg"
-                alt="Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork"
-                width="867"
-                height="584"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-            <div class="card-body">
-              <h3>Garment printing</h3>
-              <p>
-                Printing on T-shirts, hoodies, workwear, and other garments. Together we choose the
-                garment, fabric, print technique, colors, and print positions that fit your design
-                and quantity.
-              </p>
-              <a class="card-cta" href="#quote" data-garment-set="tshirt">Print my design →</a>
-            </div>
-          </article>
-          <article class="card service-card reveal">
-            <picture>
-              <source type="image/avif" srcset="/work/work-boys-shorts-set.avif" />
-              <source type="image/webp" srcset="/work/work-boys-shorts-set.webp" />
-              <img
-                src="/work/work-boys-shorts-set.jpg"
-                alt="Boys' two-piece T-shirt and shorts set designs with basketball graphics in several colorways"
-                width="1400"
-                height="952"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-            <div class="card-body">
-              <h3>Orders for businesses, teams, and events</h3>
-              <p>
-                Coordinated garments for companies, teams, and events in Cairo — sizes and
-                quantities agreed with you when you request the quote, with one point of contact for
-                design and printing.
-              </p>
-              <a class="card-cta" href="#quote" data-garment-set="team">Order for my team →</a>
-            </div>
-          </article>
-        </div>
-
-        <h3>Print techniques we offer</h3>
-        <dl class="tech-defs">
-          <div>
-            <dt>Screen printing</dt>
-            <dd>
-              Best for larger runs of one design — durable and great value per piece at volume.
-            </dd>
-          </div>
-          <div>
-            <dt>DTF</dt>
-            <dd>Full-color detail on many fabrics; good for small runs and photo-like artwork.</dd>
-          </div>
-          <div>
-            <dt>Vinyl</dt>
-            <dd>
-              Single-color logos, names and numbers with crisp edges — handy for small batches and
-              uniforms.
-            </dd>
-          </div>
-          <div>
-            <dt>Plastisol</dt>
-            <dd>Bold, opaque color on dark garments — the classic screen-print feel.</dd>
-          </div>
-          <div>
-            <dt>Foam</dt>
-            <dd>Raised puff texture that makes lettering and graphics stand out.</dd>
-          </div>
-          <div>
-            <dt>Rubber</dt>
-            <dd>Smooth raised matte finish for a clean, modern look.</dd>
-          </div>
-          <div>
-            <dt>Water-based</dt>
-            <dd>Soft hand-feel as the ink sinks into the fabric; a vintage look.</dd>
-          </div>
-        </dl>
-        <p class="note">
-          The right technique depends on the garment, the design, the number of colors, and the
-          quantity — we confirm it with you when you request a quote.
-        </p>
       </section>
 
       <section id="work">
-        <div class="section-head reveal">
-          <p class="section-eyebrow">Portfolio</p>
-          <h2>Our work</h2>
-          <p class="note">
-            A selection of garment graphic designs and printed-garment presentations from our work.
-            Tell us the garment and design you have in mind and we will confirm the right print
-            technique for it in your quote. The cartoon artwork in these pieces was redrawn and
-            re-designed by us, with our own additions and touches.
-          </p>
-        </div>
-        <div class="work-filters" role="group" aria-label="Filter works by garment type">
-          <button type="button" class="work-filter" data-filter="all" aria-pressed="true">
-            All works
-          </button>
-          <button type="button" class="work-filter" data-filter="tshirts" aria-pressed="false">
-            T-shirts
-          </button>
-          <button type="button" class="work-filter" data-filter="kids" aria-pressed="false">
-            Kids
-          </button>
-          <button type="button" class="work-filter" data-filter="tank" aria-pressed="false">
-            Tank top
-          </button>
-        </div>
-        <p class="work-status" id="work-status" role="status"></p>
-        <div class="cards work-grid">
-          <article class="card work-card reveal" data-category="tshirts">
-            <figure class="work-media">
-              <button
-                type="button"
-                class="work-zoom"
-                data-zoom
-                aria-label="Enlarge image: Cartoon graphic T-shirt design"
-              >
-                <picture>
-                  <source type="image/avif" srcset="/work/work-cartoon-tee-design.avif" />
-                  <source type="image/webp" srcset="/work/work-cartoon-tee-design.webp" />
-                  <img
-                    src="/work/work-cartoon-tee-design.jpg"
-                    alt="T-shirt graphic design with a cartoon character, big lettering, and numbered design notes"
-                    width="664"
-                    height="562"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </button>
-            </figure>
-            <h3>Cartoon graphic T-shirt design</h3>
-            <p class="work-tag">T-shirt · Graphic design</p>
-            <p>
-              Full garment artwork combining a cartoon character, big lettering, and slogan details.
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-num" dir="ltr" aria-hidden="true">02 / 06</span>
+            <p class="section-eyebrow">Portfolio</p>
+            <h2>Our work</h2>
+            <!-- prettier-ignore -->
+            <p class="note">
+              A selection of garment graphic designs and printed-garment presentations from our work.
+              Tell us the garment and design you have in mind and we will confirm the right print
+              technique for it in your quote. The cartoon artwork in these pieces was redrawn and
+              re-designed by us, with our own additions and touches.
             </p>
-          </article>
-          <article class="card work-card reveal" data-category="kids">
-            <figure class="work-media">
-              <button
-                type="button"
-                class="work-zoom"
-                data-zoom
-                aria-label="Enlarge image: Kids' T-shirt with cartoon print"
-              >
-                <picture>
-                  <source type="image/avif" srcset="/work/work-kids-cartoon-tee.avif" />
-                  <source type="image/webp" srcset="/work/work-kids-cartoon-tee.webp" />
-                  <img
-                    src="/work/work-kids-cartoon-tee.jpg"
-                    alt="White kids' T-shirt with a colorful cartoon print, shown on a garment next to the flat artwork"
-                    width="1037"
-                    height="633"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </button>
-            </figure>
-            <h3>Kids' T-shirt with cartoon print</h3>
-            <p class="work-tag">Kids' T-shirt · Print + artwork</p>
-            <p>A colorful cartoon design presented on the garment and as flat artwork.</p>
-          </article>
-          <article class="card work-card reveal" data-category="tshirts">
-            <figure class="work-media">
-              <button
-                type="button"
-                class="work-zoom"
-                data-zoom
-                aria-label="Enlarge image: Oversized T-shirt back print"
-              >
-                <picture>
-                  <source type="image/avif" srcset="/work/work-oversized-back-print.avif" />
-                  <source type="image/webp" srcset="/work/work-oversized-back-print.webp" />
-                  <img
-                    src="/work/work-oversized-back-print.jpg"
-                    alt="Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork"
-                    width="867"
-                    height="584"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </button>
-            </figure>
-            <h3>Oversized T-shirt back print</h3>
-            <p class="work-tag">Oversized T-shirt · Back print</p>
-            <p>Large back artwork mixing illustration and lettering, shown worn and flat.</p>
-          </article>
-          <article class="card work-card reveal" data-category="tank">
-            <figure class="work-media">
-              <button
-                type="button"
-                class="work-zoom"
-                data-zoom
-                aria-label="Enlarge image: Tank-top artwork, front and back"
-              >
-                <picture>
-                  <source type="image/avif" srcset="/work/work-stay-golden-tank.avif" />
-                  <source type="image/webp" srcset="/work/work-stay-golden-tank.webp" />
-                  <img
-                    src="/work/work-stay-golden-tank.jpg"
-                    alt="Green tank tops with Stay Golden lettering and stars, front and back views"
-                    width="1400"
-                    height="932"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </button>
-            </figure>
-            <h3>Tank-top artwork, front and back</h3>
-            <p class="work-tag">Tank top · Front + back</p>
-            <p>Typography-led design with star motifs designed for both sides of the garment.</p>
-          </article>
-          <article class="card work-card reveal" data-category="kids">
-            <figure class="work-media">
-              <button
-                type="button"
-                class="work-zoom"
-                data-zoom
-                aria-label="Enlarge image: Kids' apparel design sheet"
-              >
-                <picture>
-                  <source type="image/avif" srcset="/work/work-kids-design-sheet.avif" />
-                  <source type="image/webp" srcset="/work/work-kids-design-sheet.webp" />
-                  <img
-                    src="/work/work-kids-design-sheet.jpg"
-                    alt="A design sheet with several kids' garment graphics in different colorways"
-                    width="1105"
-                    height="1400"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </button>
-            </figure>
-            <h3>Kids' apparel design sheet</h3>
-            <p class="work-tag">Kids' apparel · Design sheet</p>
-            <p>A sheet of garment graphics prepared in several designs and colorways.</p>
-          </article>
-          <article class="card work-card reveal" data-category="kids">
-            <figure class="work-media">
-              <button
-                type="button"
-                class="work-zoom"
-                data-zoom
-                aria-label="Enlarge image: Boys' two-piece set designs"
-              >
-                <picture>
-                  <source type="image/avif" srcset="/work/work-boys-shorts-set.avif" />
-                  <source type="image/webp" srcset="/work/work-boys-shorts-set.webp" />
-                  <img
-                    src="/work/work-boys-shorts-set.jpg"
-                    alt="Boys' two-piece T-shirt and shorts set designs with basketball graphics in several colorways"
-                    width="1400"
-                    height="952"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </button>
-            </figure>
-            <h3>Boys' two-piece set designs</h3>
-            <p class="work-tag">Kids' two-piece set · Color options</p>
-            <p>Matching T-shirt and shorts graphics prepared in multiple color options.</p>
-          </article>
-          <article class="card work-card reveal" data-category="tshirts">
-            <figure class="work-media">
-              <button
-                type="button"
-                class="work-zoom"
-                data-zoom
-                aria-label="Enlarge image: Oversized T-shirt design, front and back"
-              >
-                <picture>
-                  <source type="image/avif" srcset="/work/work-amaretto-coffee-tee.avif" />
-                  <source type="image/webp" srcset="/work/work-amaretto-coffee-tee.webp" />
-                  <img
-                    src="/work/work-amaretto-coffee-tee.jpg"
-                    alt="Navy oversized T-shirt with Amaretto Affogato coffee artwork, front and back views"
-                    width="713"
-                    height="514"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </button>
-            </figure>
-            <h3>Oversized T-shirt design, front and back</h3>
-            <p class="work-tag">Oversized T-shirt · Front + back</p>
-            <p>Coffee-themed artwork designed for both sides of the garment.</p>
-          </article>
+          </div>
+          <div class="work-filters" role="group" aria-label="Filter works by garment type">
+            <button type="button" class="work-filter" data-filter="all" aria-pressed="true">
+              All works
+            </button>
+            <button type="button" class="work-filter" data-filter="tshirts" aria-pressed="false">
+              T-shirts
+            </button>
+            <button type="button" class="work-filter" data-filter="kids" aria-pressed="false">
+              Kids
+            </button>
+            <button type="button" class="work-filter" data-filter="tank" aria-pressed="false">
+              Tank top
+            </button>
+          </div>
+          <p class="work-status" id="work-status" role="status"></p>
+          <div class="cards work-grid">
+            <article class="card work-card reveal span-7" data-category="tshirts">
+              <figure class="work-media">
+                <button
+                  type="button"
+                  class="work-zoom"
+                  data-zoom
+                  aria-label="Enlarge image: Cartoon graphic T-shirt design"
+                >
+                  <picture>
+                    <source type="image/avif" srcset="/work/work-cartoon-tee-design.avif" />
+                    <source type="image/webp" srcset="/work/work-cartoon-tee-design.webp" />
+                    <img
+                      src="/work/work-cartoon-tee-design.jpg"
+                      alt="T-shirt graphic design with a cartoon character, big lettering, and numbered design notes"
+                      width="664"
+                      height="562"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
+              </figure>
+              <h3>Cartoon graphic T-shirt design</h3>
+              <p class="work-tag">T-shirt · Graphic design</p>
+              <p>
+                Full garment artwork combining a cartoon character, big lettering, and slogan
+                details.
+              </p>
+            </article>
+            <article class="card work-card reveal span-5" data-category="kids">
+              <figure class="work-media">
+                <button
+                  type="button"
+                  class="work-zoom"
+                  data-zoom
+                  aria-label="Enlarge image: Kids' T-shirt with cartoon print"
+                >
+                  <picture>
+                    <source type="image/avif" srcset="/work/work-kids-cartoon-tee.avif" />
+                    <source type="image/webp" srcset="/work/work-kids-cartoon-tee.webp" />
+                    <img
+                      src="/work/work-kids-cartoon-tee.jpg"
+                      alt="White kids' T-shirt with a colorful cartoon print, shown on a garment next to the flat artwork"
+                      width="1037"
+                      height="633"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
+              </figure>
+              <h3>Kids' T-shirt with cartoon print</h3>
+              <p class="work-tag">Kids' T-shirt · Print + artwork</p>
+              <p>A colorful cartoon design presented on the garment and as flat artwork.</p>
+            </article>
+            <article class="card work-card reveal span-5" data-category="tshirts">
+              <figure class="work-media">
+                <button
+                  type="button"
+                  class="work-zoom"
+                  data-zoom
+                  aria-label="Enlarge image: Oversized T-shirt back print"
+                >
+                  <picture>
+                    <source type="image/avif" srcset="/work/work-oversized-back-print.avif" />
+                    <source type="image/webp" srcset="/work/work-oversized-back-print.webp" />
+                    <img
+                      src="/work/work-oversized-back-print.jpg"
+                      alt="Oversized T-shirt shown from the back with a large colorful print, next to the flat artwork"
+                      width="867"
+                      height="584"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
+              </figure>
+              <h3>Oversized T-shirt back print</h3>
+              <p class="work-tag">Oversized T-shirt · Back print</p>
+              <p>Large back artwork mixing illustration and lettering, shown worn and flat.</p>
+            </article>
+            <article class="card work-card reveal span-7" data-category="tank">
+              <figure class="work-media">
+                <button
+                  type="button"
+                  class="work-zoom"
+                  data-zoom
+                  aria-label="Enlarge image: Tank-top artwork, front and back"
+                >
+                  <picture>
+                    <source type="image/avif" srcset="/work/work-stay-golden-tank.avif" />
+                    <source type="image/webp" srcset="/work/work-stay-golden-tank.webp" />
+                    <img
+                      src="/work/work-stay-golden-tank.jpg"
+                      alt="Green tank tops with Stay Golden lettering and stars, front and back views"
+                      width="1400"
+                      height="932"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
+              </figure>
+              <h3>Tank-top artwork, front and back</h3>
+              <p class="work-tag">Tank top · Front + back</p>
+              <p>Typography-led design with star motifs designed for both sides of the garment.</p>
+            </article>
+            <article class="card work-card reveal span-4" data-category="kids">
+              <figure class="work-media">
+                <button
+                  type="button"
+                  class="work-zoom"
+                  data-zoom
+                  aria-label="Enlarge image: Kids' apparel design sheet"
+                >
+                  <picture>
+                    <source type="image/avif" srcset="/work/work-kids-design-sheet.avif" />
+                    <source type="image/webp" srcset="/work/work-kids-design-sheet.webp" />
+                    <img
+                      src="/work/work-kids-design-sheet.jpg"
+                      alt="A design sheet with several kids' garment graphics in different colorways"
+                      width="1105"
+                      height="1400"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
+              </figure>
+              <h3>Kids' apparel design sheet</h3>
+              <p class="work-tag">Kids' apparel · Design sheet</p>
+              <p>A sheet of garment graphics prepared in several designs and colorways.</p>
+            </article>
+            <article class="card work-card reveal span-4" data-category="kids">
+              <figure class="work-media">
+                <button
+                  type="button"
+                  class="work-zoom"
+                  data-zoom
+                  aria-label="Enlarge image: Boys' two-piece set designs"
+                >
+                  <picture>
+                    <source type="image/avif" srcset="/work/work-boys-shorts-set.avif" />
+                    <source type="image/webp" srcset="/work/work-boys-shorts-set.webp" />
+                    <img
+                      src="/work/work-boys-shorts-set.jpg"
+                      alt="Boys' two-piece T-shirt and shorts set designs with basketball graphics in several colorways"
+                      width="1400"
+                      height="952"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
+              </figure>
+              <h3>Boys' two-piece set designs</h3>
+              <p class="work-tag">Kids' two-piece set · Color options</p>
+              <p>Matching T-shirt and shorts graphics prepared in multiple color options.</p>
+            </article>
+            <article class="card work-card reveal span-4" data-category="tshirts">
+              <figure class="work-media">
+                <button
+                  type="button"
+                  class="work-zoom"
+                  data-zoom
+                  aria-label="Enlarge image: Oversized T-shirt design, front and back"
+                >
+                  <picture>
+                    <source type="image/avif" srcset="/work/work-amaretto-coffee-tee.avif" />
+                    <source type="image/webp" srcset="/work/work-amaretto-coffee-tee.webp" />
+                    <img
+                      src="/work/work-amaretto-coffee-tee.jpg"
+                      alt="Navy oversized T-shirt with Amaretto Affogato coffee artwork, front and back views"
+                      width="713"
+                      height="514"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
+              </figure>
+              <h3>Oversized T-shirt design, front and back</h3>
+              <p class="work-tag">Oversized T-shirt · Front + back</p>
+              <p>Coffee-themed artwork designed for both sides of the garment.</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section id="process">
-        <div class="section-head reveal">
-          <p class="section-eyebrow">Step by step</p>
-          <h2>How we work</h2>
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-num" dir="ltr" aria-hidden="true">03 / 06</span>
+            <p class="section-eyebrow">Step by step</p>
+            <h2>How we work</h2>
+            <p class="lead">
+              From first idea to finished garment — five clear steps, and no surprises.
+            </p>
+          </div>
+          <ol class="steps">
+            <li class="reveal">
+              <strong>You send the idea and quantity.</strong>
+              <span
+                >Use the form below or WhatsApp — tell us the garment, the approximate quantity, and
+                when you need it.</span
+              >
+            </li>
+            <li class="reveal">
+              <strong>We discuss the design and the garment.</strong>
+              <span
+                >Artwork, fabric, technique, colors, print positions, and sizes — and we confirm the
+                price and timeline with you in writing.</span
+              >
+            </li>
+            <li class="reveal">
+              <strong>You approve the design.</strong>
+              <span>Nothing goes into production before you approve the final design.</span>
+            </li>
+            <li class="reveal">
+              <strong>Production.</strong>
+              <span>We print your order with the agreed technique.</span>
+            </li>
+            <li class="reveal">
+              <strong>Delivery.</strong>
+              <span>Pickup or delivery is agreed with you when the order is confirmed.</span>
+            </li>
+          </ol>
         </div>
-        <ol class="steps">
-          <li class="reveal">
-            <strong>You send the idea and quantity.</strong>
-            <span
-              >Use the form below or WhatsApp — tell us the garment, the approximate quantity, and
-              when you need it.</span
-            >
-          </li>
-          <li class="reveal">
-            <strong>We discuss the design and the garment.</strong>
-            <span
-              >Artwork, fabric, technique, colors, print positions, and sizes — and we confirm the
-              price and timeline with you in writing.</span
-            >
-          </li>
-          <li class="reveal">
-            <strong>You approve the design.</strong>
-            <span>Nothing goes into production before you approve the final design.</span>
-          </li>
-          <li class="reveal">
-            <strong>Production.</strong>
-            <span>We print your order with the agreed technique.</span>
-          </li>
-          <li class="reveal">
-            <strong>Delivery.</strong>
-            <span>Pickup or delivery is agreed with you when the order is confirmed.</span>
-          </li>
-        </ol>
       </section>
 
       <section id="about">
-        <div class="about-grid">
-          <div class="reveal">
-            <p class="section-eyebrow">Who we are</p>
-            <h2>About Celia Print</h2>
-            <p>
-              Celia Print is based in Cairo, Egypt. We combine graphic design and garment printing
-              so companies, teams, and event organizers get their clothing designed and printed in
-              one place, with one point of contact from the first sketch to the finished garment.
-            </p>
-            <p>
-              We print with several techniques — screen printing, foam, rubber, water-based,
-              plastisol, vinyl, and DTF — and we recommend the one that fits your garment, design,
-              and quantity instead of selling you a technique you do not need.
-            </p>
+        <div class="wrap">
+          <div class="about-grid">
+            <div class="reveal">
+              <span class="section-num" dir="ltr" aria-hidden="true">04 / 06</span>
+              <p class="section-eyebrow">Who we are</p>
+              <h2>About Celia Print</h2>
+              <p>
+                Celia Print is based in Cairo, Egypt. We combine graphic design and garment printing
+                so companies, teams, and event organizers get their clothing designed and printed in
+                one place, with one point of contact from the first sketch to the finished garment.
+              </p>
+              <p>
+                We print with several techniques — screen printing, foam, rubber, water-based,
+                plastisol, vinyl, and DTF — and we recommend the one that fits your garment, design,
+                and quantity instead of selling you a technique you do not need.
+              </p>
+            </div>
+            <figure class="reveal">
+              <picture>
+                <source type="image/avif" srcset="/work/work-stay-golden-tank.avif" />
+                <source type="image/webp" srcset="/work/work-stay-golden-tank.webp" />
+                <img
+                  src="/work/work-stay-golden-tank.jpg"
+                  alt="Green tank tops with Stay Golden lettering and stars, front and back views"
+                  width="1400"
+                  height="932"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <figcaption>Garment artwork designed for both sides of the piece</figcaption>
+            </figure>
           </div>
-          <figure class="reveal">
-            <picture>
-              <source type="image/avif" srcset="/work/work-stay-golden-tank.avif" />
-              <source type="image/webp" srcset="/work/work-stay-golden-tank.webp" />
-              <img
-                src="/work/work-stay-golden-tank.jpg"
-                alt="Green tank tops with Stay Golden lettering and stars, front and back views"
-                width="1400"
-                height="932"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-            <figcaption>Garment artwork designed for both sides of the piece</figcaption>
-          </figure>
         </div>
       </section>
 
       <section id="quote">
-        <div class="section-head reveal">
-          <p class="section-eyebrow">Get your price</p>
-          <h2>Request a quote</h2>
-          <p class="lead">
-            Fill in the short form and preview your request. Nothing is stored on this website and
-            nothing is sent automatically: you send the message yourself on WhatsApp or by email,
-            and you can attach your design file there if you have one. We reply with the confirmed
-            price and timeline for your order.
-          </p>
-        </div>
-        <div class="quote-grid">
-          <form id="lead-form" class="panel grid-form" novalidate>
-            <label
-              >Name
-              <input
-                id="lead-name"
-                name="name"
-                type="text"
-                autocomplete="name"
-                required
-                minlength="2"
-                maxlength="80"
-                aria-describedby="err-name"
-              />
-              <span class="field-error" id="err-name" hidden></span>
-            </label>
-            <label
-              >Email or phone (with country code)
-              <input
-                id="lead-contact"
-                name="contact"
-                type="text"
-                dir="ltr"
-                required
-                aria-describedby="err-contact"
-              />
-              <span class="field-error" id="err-contact" hidden></span>
-            </label>
-            <label
-              >Garment type
-              <select id="lead-garment" name="garment" required aria-describedby="err-garment">
-                <option value="" disabled selected>Choose…</option>
-                <option value="tshirt">T-shirts</option>
-                <option value="hoodie">Hoodies</option>
-                <option value="workwear">Workwear / uniforms</option>
-                <option value="team">Team or event clothing</option>
-                <option value="other">Something else (mention it in the note)</option>
-              </select>
-              <span class="field-error" id="err-garment" hidden></span>
-            </label>
-            <label
-              >Approximate quantity
-              <input
-                id="lead-quantity"
-                name="quantity"
-                type="text"
-                placeholder="For example: 50"
-                required
-                maxlength="30"
-                aria-describedby="err-quantity"
-              />
-              <span class="field-error" id="err-quantity" hidden></span>
-            </label>
-            <label
-              >Needed by (optional)
-              <input id="lead-needed" name="neededBy" type="date" aria-describedby="err-needed" />
-              <span class="field-error" id="err-needed" hidden></span>
-            </label>
-            <label
-              >Your design
-              <select id="lead-design" name="designStatus" required aria-describedby="err-design">
-                <option value="" disabled selected>Choose…</option>
-                <option value="ready">I have a ready design</option>
-                <option value="need-design">I need help with the design</option>
-                <option value="discuss">I would like to discuss the idea first</option>
-              </select>
-              <span class="field-error" id="err-design" hidden></span>
-            </label>
-            <div id="lead-advisor" class="advisor" aria-live="polite"></div>
-            <label
-              >Note (optional)
-              <textarea
-                id="lead-message"
-                name="message"
-                maxlength="500"
-                aria-describedby="err-message"
-              ></textarea>
-              <span class="field-error" id="err-message" hidden></span>
-            </label>
-            <button type="submit" class="btn-accent">Preview my request</button>
-            <p id="lead-errors" class="sr-only" role="alert"></p>
-          </form>
-          <aside class="side-panel reveal" aria-label="After you send your request">
-            <h3>What happens next?</h3>
-            <ol class="side-steps">
-              <li>
-                You send the summary — and attach your design file in WhatsApp or email if you have
-                one.
-              </li>
-              <li>We discuss garment, technique, colors, and quantity with you.</li>
-              <li>
-                You get the confirmed price and timeline in writing, then approve the design before
-                production.
-              </li>
-            </ol>
-            <p>Prefer to talk first? Message us on WhatsApp:</p>
-            <a
-              class="btn btn-accent"
-              href="__WHATSAPP_URL__"
-              data-whatsapp-link
-              target="_blank"
-              rel="noopener"
-              >Chat on WhatsApp</a
-            >
-            <p class="side-contact">
-              <span
-                >WhatsApp:
-                <a href="__WHATSAPP_URL__" data-whatsapp-link>__WHATSAPP_DISPLAY__</a></span
-              >
-              <span>Call: <a href="tel:+__WHATSAPP_NUMBER__">__WHATSAPP_DISPLAY__</a></span>
-              <span
-                >Email:
-                <a href="mailto:__CONTACT_EMAIL__" data-contact-email>__CONTACT_EMAIL__</a></span
-              >
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-num" dir="ltr" aria-hidden="true">05 / 06</span>
+            <p class="section-eyebrow">Get your price</p>
+            <h2>Request a quote</h2>
+            <p class="lead">
+              Fill in the short form and preview your request. Nothing is stored on this website and
+              nothing is sent automatically: you send the message yourself on WhatsApp or by email,
+              and you can attach your design file there if you have one. We reply with the confirmed
+              price and timeline for your order.
             </p>
-          </aside>
+          </div>
+          <div class="quote-grid">
+            <form id="lead-form" class="panel grid-form" novalidate>
+              <p class="form-label" aria-hidden="true">Request form</p>
+              <label
+                >Name
+                <input
+                  id="lead-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  minlength="2"
+                  maxlength="80"
+                  aria-describedby="err-name"
+                />
+                <span class="field-error" id="err-name" hidden></span>
+              </label>
+              <label
+                >Email or phone (with country code)
+                <input
+                  id="lead-contact"
+                  name="contact"
+                  type="text"
+                  dir="ltr"
+                  required
+                  aria-describedby="err-contact"
+                />
+                <span class="field-error" id="err-contact" hidden></span>
+              </label>
+              <label
+                >Garment type
+                <select id="lead-garment" name="garment" required aria-describedby="err-garment">
+                  <option value="" disabled selected>Choose…</option>
+                  <option value="tshirt">T-shirts</option>
+                  <option value="hoodie">Hoodies</option>
+                  <option value="workwear">Workwear / uniforms</option>
+                  <option value="team">Team or event clothing</option>
+                  <option value="other">Something else (mention it in the note)</option>
+                </select>
+                <span class="field-error" id="err-garment" hidden></span>
+              </label>
+              <label
+                >Approximate quantity
+                <input
+                  id="lead-quantity"
+                  name="quantity"
+                  type="text"
+                  placeholder="For example: 50"
+                  required
+                  maxlength="30"
+                  aria-describedby="err-quantity"
+                />
+                <span class="field-error" id="err-quantity" hidden></span>
+              </label>
+              <label
+                >Needed by (optional)
+                <input id="lead-needed" name="neededBy" type="date" aria-describedby="err-needed" />
+                <span class="field-error" id="err-needed" hidden></span>
+              </label>
+              <label
+                >Your design
+                <select id="lead-design" name="designStatus" required aria-describedby="err-design">
+                  <option value="" disabled selected>Choose…</option>
+                  <option value="ready">I have a ready design</option>
+                  <option value="need-design">I need help with the design</option>
+                  <option value="discuss">I would like to discuss the idea first</option>
+                </select>
+                <span class="field-error" id="err-design" hidden></span>
+              </label>
+              <div id="lead-advisor" class="advisor" aria-live="polite"></div>
+              <label
+                >Note (optional)
+                <textarea
+                  id="lead-message"
+                  name="message"
+                  maxlength="500"
+                  aria-describedby="err-message"
+                ></textarea>
+                <span class="field-error" id="err-message" hidden></span>
+              </label>
+              <button type="submit" class="btn-accent">Preview my request</button>
+              <p id="lead-errors" class="sr-only" role="alert"></p>
+            </form>
+            <aside class="side-panel reveal" aria-label="After you send your request">
+              <h3>What happens next?</h3>
+              <ol class="side-steps">
+                <li>
+                  You send the summary — and attach your design file in WhatsApp or email if you
+                  have one.
+                </li>
+                <li>We discuss garment, technique, colors, and quantity with you.</li>
+                <li>
+                  You get the confirmed price and timeline in writing, then approve the design
+                  before production.
+                </li>
+              </ol>
+              <p>Prefer to talk first? Message us on WhatsApp:</p>
+              <a
+                class="btn btn-accent"
+                href="__WHATSAPP_URL__"
+                data-whatsapp-link
+                target="_blank"
+                rel="noopener"
+                >Chat on WhatsApp</a
+              >
+              <p class="side-contact">
+                <span
+                  >WhatsApp:
+                  <a href="__WHATSAPP_URL__" data-whatsapp-link>__WHATSAPP_DISPLAY__</a></span
+                >
+                <span>Call: <a href="tel:+__WHATSAPP_NUMBER__">__WHATSAPP_DISPLAY__</a></span>
+                <span
+                  >Email:
+                  <a href="mailto:__CONTACT_EMAIL__" data-contact-email>__CONTACT_EMAIL__</a></span
+                >
+              </p>
+            </aside>
+          </div>
         </div>
       </section>
 
       <section id="faq">
-        <div class="section-head reveal">
-          <p class="section-eyebrow">Good to know</p>
-          <h2>Frequently asked questions</h2>
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-num" dir="ltr" aria-hidden="true">06 / 06</span>
+            <p class="section-eyebrow">Good to know</p>
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="faq-list">
+            <details class="reveal">
+              <summary>Do you accept small quantities?</summary>
+              <p>
+                The minimum quantity depends on the garment and the print technique, so there is no
+                single number for every order. Send us the approximate quantity and we will tell you
+                honestly whether it works and how the price is calculated.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>What design file do you need from me?</summary>
+              <p>
+                Send whatever you already have — this website does not accept uploads, so you attach
+                your design inside the WhatsApp or email message you send yourself. If you only have
+                an idea, choose “I need help with the design” in the form.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Can you help with the design?</summary>
+              <p>
+                Yes. Graphic design for garments is one of our services, so we can work on the
+                artwork with you before anything is printed — and print it afterwards in the same
+                place.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>How is the price calculated?</summary>
+              <p>
+                It depends on the garment, the print technique, the number of colors and print
+                positions, and the quantity. We confirm the final price with you in writing before
+                production starts.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>How long does production take, and how do I receive the order?</summary>
+              <p>
+                The timeline depends on the quantity and technique, and we confirm it with you in
+                writing with the price. Pickup or delivery details are agreed with you when the
+                order is confirmed — production starts only after you approve the design.
+              </p>
+            </details>
+          </div>
         </div>
-        <details class="reveal">
-          <summary>Do you accept small quantities?</summary>
-          <p>
-            The minimum quantity depends on the garment and the print technique, so there is no
-            single number for every order. Send us the approximate quantity and we will tell you
-            honestly whether it works and how the price is calculated.
-          </p>
-        </details>
-        <details class="reveal">
-          <summary>What design file do you need from me?</summary>
-          <p>
-            Send whatever you already have — this website does not accept uploads, so you attach
-            your design inside the WhatsApp or email message you send yourself. If you only have an
-            idea, choose “I need help with the design” in the form.
-          </p>
-        </details>
-        <details class="reveal">
-          <summary>Can you help with the design?</summary>
-          <p>
-            Yes. Graphic design for garments is one of our services, so we can work on the artwork
-            with you before anything is printed — and print it afterwards in the same place.
-          </p>
-        </details>
-        <details class="reveal">
-          <summary>How is the price calculated?</summary>
-          <p>
-            It depends on the garment, the print technique, the number of colors and print
-            positions, and the quantity. We confirm the final price with you in writing before
-            production starts.
-          </p>
-        </details>
-        <details class="reveal">
-          <summary>How long does production take, and how do I receive the order?</summary>
-          <p>
-            The timeline depends on the quantity and technique, and we confirm it with you in
-            writing with the price. Pickup or delivery details are agreed with you when the order is
-            confirmed — production starts only after you approve the design.
-          </p>
-        </details>
       </section>
     </main>
 
@@ -854,44 +920,47 @@
     </div>
 
     <footer class="site-footer">
-      <div class="footer-grid">
-        <div>
-          <h3>Celia Print</h3>
-          <p>
-            Garment printing and graphic design for businesses, teams, and events — Cairo, Egypt.
-          </p>
+      <div class="footer-inner" data-wordmark="CELIA PRINT">
+        <div class="footer-grid">
+          <div>
+            <h3>Celia Print</h3>
+            <p>
+              Garment printing and graphic design for businesses, teams, and events — Cairo, Egypt.
+            </p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#work">Our work</a></li>
+              <li><a href="#process">How we work</a></li>
+              <li><a href="#quote">Request a quote</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li>
+                <a href="__WHATSAPP_URL__" data-whatsapp-link>WhatsApp: __WHATSAPP_DISPLAY__</a>
+              </li>
+              <li>
+                <a href="tel:+__WHATSAPP_NUMBER__">Call: __WHATSAPP_DISPLAY__</a>
+              </li>
+              <li>
+                <a href="mailto:__CONTACT_EMAIL__" data-contact-email>__CONTACT_EMAIL__</a>
+              </li>
+              <li>
+                <a href="/privacy">Privacy</a> ·
+                <a href="/ar/" hreflang="ar" lang="ar">العربية</a>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3>Explore</h3>
-          <ul>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#work">Our work</a></li>
-            <li><a href="#process">How we work</a></li>
-            <li><a href="#quote">Request a quote</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <ul>
-            <li>
-              <a href="__WHATSAPP_URL__" data-whatsapp-link>WhatsApp: __WHATSAPP_DISPLAY__</a>
-            </li>
-            <li>
-              <a href="tel:+__WHATSAPP_NUMBER__">Call: __WHATSAPP_DISPLAY__</a>
-            </li>
-            <li>
-              <a href="mailto:__CONTACT_EMAIL__" data-contact-email>__CONTACT_EMAIL__</a>
-            </li>
-            <li>
-              <a href="/privacy">Privacy</a> ·
-              <a href="/ar/" hreflang="ar" lang="ar">العربية</a>
-            </li>
-          </ul>
-        </div>
+        <p class="fine">
+          <a class="back-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+          © 2026 Celia Print · Cairo, Egypt · No tracking or cookies in this version.
+        </p>
       </div>
-      <p class="fine">
-        © 2026 Celia Print · Cairo, Egypt · No tracking or cookies in this version.
-      </p>
     </footer>
   </body>
 </html>
