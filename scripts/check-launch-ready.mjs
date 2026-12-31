@@ -12,9 +12,11 @@ import { fileURLToPath } from 'node:url';
 // HTML/public files are templates whose __TOKEN__ placeholders are resolved
 // from apps/web/site.config.json during the Vite build; this guard verifies
 // that config and rejects literal origin/contact values (or unknown tokens)
-// leaking back into those templates. The garment-printing site publishes no
+// leaking back into those templates. Garment-printing orders publish no
 // prices, minimum quantities, or timelines — those are confirmed per order —
-// so there is no pricing config for this guard to verify.
+// while the merged digital pages (color separation and shop) carry fixed USD
+// prices for digital files only; there is no pricing config for this guard
+// to verify either way.
 // Usage: node scripts/check-launch-ready.mjs [rootDir]  (rootDir defaults to
 // the repository root; the optional arg exists for fixture verification).
 
@@ -29,6 +31,10 @@ const TEXT_FILES = [
   'apps/web/ar/custom-t-shirt-printing.html',
   'apps/web/screen-printing.html',
   'apps/web/ar/screen-printing.html',
+  'apps/web/color-separation.html',
+  'apps/web/ar/color-separation.html',
+  'apps/web/shop.html',
+  'apps/web/ar/shop.html',
   'apps/web/public/robots.txt',
   'apps/web/public/sitemap.xml',
   'apps/web/public/llms.txt',

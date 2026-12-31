@@ -70,8 +70,17 @@ design in Cairo: services, confirmed print techniques (screen printing, foam, ru
 plastisol, vinyl, DTF), a work portfolio, how we work, about, a short quote-request form, and FAQ.
 The form builds a request summary (garment, approximate quantity, needed-by date, design status)
 that the visitor previews and sends manually via WhatsApp/email after consent; nothing is stored
-or auto-sent, and design files are attached by the visitor inside WhatsApp/email. No prices,
-minimum quantities, or timelines are published — they are confirmed per order in writing.
+or auto-sent, and design files are attached by the visitor inside WhatsApp/email. No garment
+prices, minimum quantities, or timelines are published — they are confirmed per order in writing.
+The site also carries the merged Sayed Elazamy Design digital offer, in both languages:
+press-ready color separation at `/color-separation` (fixed USD prices — spot $15, simulated/CMYK
+$20–$25, DTF prep $15 — first separation free, 12–24h delivery) and a digital designs shop at
+`/shop` (pre-separated badges, complete kids' models, a 20-pattern halftone pack, and a
+white-label bundle, $9–$39). Those fixed prices apply only to digital files, as the Terms pages
+state; ordering and payment (Vodafone Cash/InstaPay in Egypt, PayPal/card/bank transfer
+worldwide) are still arranged manually via WhatsApp/email, with no on-site checkout and no files
+received by the site. The `celia.pro` domain belongs to a different designer in France (Célia
+Ratto, Annecy), so it is not an option for this brand.
 
 ```bash
 pnpm web:dev       # dev server on 0.0.0.0:5173

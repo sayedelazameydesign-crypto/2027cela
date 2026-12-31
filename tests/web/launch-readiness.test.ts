@@ -7,14 +7,17 @@ import en from '../../apps/web/src/i18n/en.json';
 import siteConfig from '../../apps/web/site.config.json';
 
 /**
- * Launch verification for the garment-printing site. The site publishes no
- * prices, minimum quantities, or timelines (those are confirmed per order),
- * so there is no pricing config to verify anymore. What is pinned here:
- * the confirmed print techniques and the Cairo garment-printing offer in
- * both languages, the quote-request form fields, the consent-gated
+ * Launch verification for the garment-printing site. Garment orders publish
+ * no prices, minimum quantities, or timelines (those are confirmed per
+ * order); the merged digital pages (color separation and shop, carried over
+ * from the Sayed Elazamy Design storefront) are the one deliberate exception
+ * and carry fixed USD prices for digital files only, pinned below. What is
+ * pinned here: the confirmed print techniques and the Cairo garment-printing
+ * offer in both languages, the quote-request form fields, the consent-gated
  * WhatsApp/email chain, the supplied portfolio sample images (shipped
  * under public/work, described without invented techniques or clients),
- * and the canonical/headers invariants.
+ * the digital fixed-price scope in the Terms pages, and the
+ * canonical/headers invariants.
  * Nothing here writes to disk.
  */
 
@@ -29,6 +32,10 @@ const SITE_FILES = [
   'apps/web/ar/custom-t-shirt-printing.html',
   'apps/web/screen-printing.html',
   'apps/web/ar/screen-printing.html',
+  'apps/web/color-separation.html',
+  'apps/web/ar/color-separation.html',
+  'apps/web/shop.html',
+  'apps/web/ar/shop.html',
   'apps/web/public/robots.txt',
   'apps/web/public/sitemap.xml',
 ] as const;
@@ -45,6 +52,10 @@ const PAGES: { file: string; path: string }[] = [
   { file: 'apps/web/ar/custom-t-shirt-printing.html', path: '/ar/custom-t-shirt-printing' },
   { file: 'apps/web/screen-printing.html', path: '/screen-printing' },
   { file: 'apps/web/ar/screen-printing.html', path: '/ar/screen-printing' },
+  { file: 'apps/web/color-separation.html', path: '/color-separation' },
+  { file: 'apps/web/ar/color-separation.html', path: '/ar/color-separation' },
+  { file: 'apps/web/shop.html', path: '/shop' },
+  { file: 'apps/web/ar/shop.html', path: '/ar/shop' },
 ];
 
 const LAUNCH_ORIGIN = siteConfig.origin;
@@ -400,6 +411,10 @@ describe('site icons and social preview', () => {
     'apps/web/ar/custom-t-shirt-printing.html',
     'apps/web/screen-printing.html',
     'apps/web/ar/screen-printing.html',
+    'apps/web/color-separation.html',
+    'apps/web/ar/color-separation.html',
+    'apps/web/shop.html',
+    'apps/web/ar/shop.html',
   ] as const;
 
   it('declares the same favicon set and theme colour on every page', () => {
@@ -674,5 +689,100 @@ describe('Phase 2 accessibility, form reliability, and assets', () => {
     expect(partial).not.toContain(LAUNCH_ORIGIN);
     expect(partial).not.toContain(OPERATOR_EMAIL);
     expect(partial).not.toContain(OPERATOR_WHATSAPP_DIGITS);
+  });
+});
+
+describe('digital color separation and shop (merged Sayed Elazamy Design offer)', () => {
+  const enSeparation = readSiteFile('apps/web/color-separation.html');
+  const arSeparation = readSiteFile('apps/web/ar/color-separation.html');
+  const enShop = readSiteFile('apps/web/shop.html');
+  const arShop = readSiteFile('apps/web/ar/shop.html');
+
+  it('publishes the fixed USD separation prices and the free first file in both languages', () => {
+    for (const [name, content] of [
+      ['en', enSeparation],
+      ['ar', arSeparation],
+    ] as const) {
+      expect(content, name).toContain('$15');
+      expect(content, name).toContain('$20–$25');
+      expect(content, name).toContain('12–24');
+      expect(content, name).toContain(name === 'en' ? 'Vodafone Cash' : 'فودافون كاش');
+      expect(content, name).toContain('PayPal');
+      // The scope sentence that keeps garment pricing per-order-only:
+      // fixed prices must never read as garment prices.
+      expect(content, name).toContain(name === 'en' ? 'href="/shop"' : 'href="/ar/shop"');
+    }
+    expect(enSeparation).toContain('first separation is free');
+    expect(enSeparation).toContain('Garment-printing orders in Egypt are');
+    expect(enSeparation).toContain('still priced per order');
+    expect(arSeparation).toContain('أول فصل ألوان مجانًا');
+    expect(arSeparation).toContain('طلبات طباعة الملابس داخل مصر فتظل');
+  });
+
+  it('lists every shop product with its verified price and a WhatsApp order link', () => {
+    for (const [name, content] of [
+      ['en', enShop],
+      ['ar', arShop],
+    ] as const) {
+      // Product names stay in English on both pages, except the halftone
+      // pack, whose Arabic heading leads with the Arabic name.
+      const products =
+        name === 'en'
+          ? [
+              'The Great Outdoors',
+              'Dog Dad',
+              'But First, Coffee',
+              'Teachers Plant Seeds',
+              'Summer of Football 2026',
+              'NEXT 2',
+              'OSPIUMO / SNKIMO',
+              'Halftone Pattern Pack Vol.1',
+            ]
+          : [
+              'The Great Outdoors',
+              'Dog Dad',
+              'But First, Coffee',
+              'Teachers Plant Seeds',
+              'Summer of Football 2026',
+              'NEXT 2',
+              'OSPIUMO / SNKIMO',
+              'حزمة أنماط الهالفتون',
+            ];
+      for (const product of products) {
+        expect(content, `${name}: ${product}`).toContain(product);
+      }
+      for (const price of ['$15', '$19', '$9', '$39']) {
+        expect(content, `${name}: ${price}`).toContain(price);
+      }
+      // 8 products + the white-label bundle, each with its own order link.
+      expect(
+        content.match(new RegExp(`https://wa\\.me/${OPERATOR_WHATSAPP_DIGITS}`, 'g'))?.length ?? 0,
+        name,
+      ).toBeGreaterThanOrEqual(9);
+    }
+    expect(enShop).toContain('commercial license');
+    expect(arShop).toContain('ترخيص تجاري');
+  });
+
+  it('carves the digital fixed prices out of the Terms (both languages)', () => {
+    const enTerms = readSiteFile('apps/web/terms.html');
+    const arTerms = readSiteFile('apps/web/ar/terms.html');
+    expect(enTerms).toContain('Digital items');
+    expect(enTerms).toContain('fixed USD prices');
+    expect(enTerms).toContain('garment-printing order');
+    expect(arTerms).toContain('المنتجات الرقمية');
+    expect(arTerms).toContain('الأسعار الثابتة بالدولار');
+    expect(arTerms).toContain('طلب طباعة ملابس');
+  });
+
+  it('is linked from both homepages (services note and footer)', () => {
+    for (const [file, separationHref, shopHref] of [
+      ['apps/web/index.html', 'href="/color-separation"', 'href="/shop"'],
+      ['apps/web/ar/index.html', 'href="/ar/color-separation"', 'href="/ar/shop"'],
+    ] as const) {
+      const content = readSiteFile(file);
+      expect(content, file).toContain(separationHref);
+      expect(content, file).toContain(shopHref);
+    }
   });
 });
