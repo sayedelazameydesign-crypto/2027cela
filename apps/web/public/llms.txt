@@ -35,6 +35,8 @@ The available techniques are screen printing (سلك سكرين), DTF, vinyl (ف
 - Privacy policy (Arabic): __SITE_ORIGIN__/ar/privacy
 - Terms of use (English): __SITE_ORIGIN__/terms
 - Terms of use (Arabic): __SITE_ORIGIN__/ar/terms
+- Custom t-shirt printing (English): __SITE_ORIGIN__/custom-t-shirt-printing — Arabic: __SITE_ORIGIN__/ar/custom-t-shirt-printing
+- Screen printing (English): __SITE_ORIGIN__/screen-printing — Arabic: __SITE_ORIGIN__/ar/screen-printing
 
 ## Contact
 

@@ -25,6 +25,10 @@ const SITE_FILES = [
   'apps/web/ar/privacy.html',
   'apps/web/terms.html',
   'apps/web/ar/terms.html',
+  'apps/web/custom-t-shirt-printing.html',
+  'apps/web/ar/custom-t-shirt-printing.html',
+  'apps/web/screen-printing.html',
+  'apps/web/ar/screen-printing.html',
   'apps/web/public/robots.txt',
   'apps/web/public/sitemap.xml',
 ] as const;
@@ -37,6 +41,10 @@ const PAGES: { file: string; path: string }[] = [
   { file: 'apps/web/ar/privacy.html', path: '/ar/privacy' },
   { file: 'apps/web/terms.html', path: '/terms' },
   { file: 'apps/web/ar/terms.html', path: '/ar/terms' },
+  { file: 'apps/web/custom-t-shirt-printing.html', path: '/custom-t-shirt-printing' },
+  { file: 'apps/web/ar/custom-t-shirt-printing.html', path: '/ar/custom-t-shirt-printing' },
+  { file: 'apps/web/screen-printing.html', path: '/screen-printing' },
+  { file: 'apps/web/ar/screen-printing.html', path: '/ar/screen-printing' },
 ];
 
 const LAUNCH_ORIGIN = siteConfig.origin;
@@ -388,6 +396,10 @@ describe('site icons and social preview', () => {
     'apps/web/ar/privacy.html',
     'apps/web/terms.html',
     'apps/web/ar/terms.html',
+    'apps/web/custom-t-shirt-printing.html',
+    'apps/web/ar/custom-t-shirt-printing.html',
+    'apps/web/screen-printing.html',
+    'apps/web/ar/screen-printing.html',
   ] as const;
 
   it('declares the same favicon set and theme colour on every page', () => {
