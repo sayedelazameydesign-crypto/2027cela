@@ -23,6 +23,8 @@ const TEXT_FILES = [
   'apps/web/ar/index.html',
   'apps/web/privacy.html',
   'apps/web/ar/privacy.html',
+  'apps/web/terms.html',
+  'apps/web/ar/terms.html',
   'apps/web/public/robots.txt',
   'apps/web/public/sitemap.xml',
   'apps/web/public/llms.txt',

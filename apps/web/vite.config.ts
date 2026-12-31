@@ -154,8 +154,10 @@ export default defineConfig(({ mode }) => {
         input: {
           index: page('./index.html'),
           privacy: page('./privacy.html'),
+          terms: page('./terms.html'),
           arIndex: page('./ar/index.html'),
           arPrivacy: page('./ar/privacy.html'),
+          arTerms: page('./ar/terms.html'),
         },
       },
     },

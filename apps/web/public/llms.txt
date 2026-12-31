@@ -33,6 +33,8 @@ The available techniques are screen printing (سلك سكرين), DTF, vinyl (ف
 - FAQ: __SITE_ORIGIN__/#faq — Arabic: __SITE_ORIGIN__/ar/#faq
 - Privacy policy (English): __SITE_ORIGIN__/privacy
 - Privacy policy (Arabic): __SITE_ORIGIN__/ar/privacy
+- Terms of use (English): __SITE_ORIGIN__/terms
+- Terms of use (Arabic): __SITE_ORIGIN__/ar/terms
 
 ## Contact
 
