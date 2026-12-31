@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { localTodayISODate, validateLead, type LeadInput } from './lead';
+import { localTodayISODate, parseQuantityNumbers, validateLead, type LeadInput } from './lead';
 
 const base: LeadInput = {
   name: 'Sara Ali',
@@ -133,5 +133,27 @@ describe('validateLead', () => {
   it('formats the local today as an ISO date', () => {
     expect(localTodayISODate(new Date(2026, 0, 5))).toBe('2026-01-05');
     expect(localTodayISODate(new Date(2026, 11, 30, 23, 59))).toBe('2026-12-30');
+  });
+
+  describe('parseQuantityNumbers (shared with the technique advisor)', () => {
+    it('extracts normalized numbers from plausible quantities', () => {
+      expect(parseQuantityNumbers('50')).toEqual([50]);
+      expect(parseQuantityNumbers('1,000')).toEqual([1000]);
+      expect(parseQuantityNumbers('50-100')).toEqual([50, 100]);
+      expect(parseQuantityNumbers('50 إلى 100')).toEqual([50, 100]);
+      expect(parseQuantityNumbers('٥٠')).toEqual([50]); // Arabic-Indic digits
+      expect(parseQuantityNumbers('۵۰')).toEqual([50]); // Persian digits
+      expect(parseQuantityNumbers('50 to 100')).toEqual([50, 100]);
+    });
+
+    it('returns null for implausible or reversed quantities', () => {
+      expect(parseQuantityNumbers('')).toBeNull();
+      expect(parseQuantityNumbers('abc')).toBeNull();
+      expect(parseQuantityNumbers('0')).toBeNull();
+      expect(parseQuantityNumbers('100-50')).toBeNull();
+      expect(parseQuantityNumbers('-5')).toBeNull();
+      expect(parseQuantityNumbers('5.5')).toBeNull();
+      expect(parseQuantityNumbers('1'.repeat(31))).toBeNull();
+    });
   });
 });

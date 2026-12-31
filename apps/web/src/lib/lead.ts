@@ -45,13 +45,24 @@ function normalizeDigits(value: string): string {
 }
 
 function isPlausibleQuantity(quantity: string): boolean {
-  if (quantity.length < 1 || quantity.length > 30) return false;
+  return parseQuantityNumbers(quantity) !== null;
+}
+
+/**
+ * Normalized positive numbers inside a plausible quantity string
+ * ("50" -> [50], "1,000" -> [1000], "50 إلى 100" -> [50, 100], Arabic-Indic
+ * digits "٥٠" -> [50]); null when the string is not a usable approximate
+ * quantity. Shared by the quote validation and the technique advisor.
+ */
+export function parseQuantityNumbers(quantity: string): number[] | null {
+  if (quantity.length < 1 || quantity.length > 30) return null;
   const normalized = normalizeDigits(quantity).replace(/,/g, '').trim();
-  if (!QUANTITY.test(normalized)) return false;
+  if (!QUANTITY.test(normalized)) return null;
   const numbers = normalized.match(/\d+/g)?.map(Number) ?? [];
-  if (numbers.length === 0 || numbers.some((n) => n < 1)) return false;
+  if (numbers.length === 0 || numbers.some((n) => n < 1)) return null;
   // A reversed range such as "100-50" is not a usable approximate quantity.
-  return numbers.length < 2 || (numbers[0] ?? 0) <= (numbers[1] ?? 0);
+  if (numbers.length >= 2 && (numbers[0] ?? 0) > (numbers[1] ?? 0)) return null;
+  return numbers;
 }
 
 /**

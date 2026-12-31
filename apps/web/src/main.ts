@@ -5,6 +5,7 @@ import {
   type GarmentId,
   type LeadInput,
 } from './lib/lead';
+import { MAX_SUGGESTIONS, recommendTechniques } from './lib/advisor';
 import { mailtoUrl, whatsappUrl } from './lib/whatsapp';
 import { dictFor, t, type Dict, type Lang } from './lib/i18n';
 import siteConfig from '../site.config.json';
@@ -147,6 +148,43 @@ FIELD_ORDER.forEach((field) => {
   input.addEventListener('input', () => clearFieldError(field));
   input.addEventListener('change', () => clearFieldError(field));
 });
+
+// ---------- Technique advisor (progressive enhancement) ----------
+// Pure guidance only: which print techniques usually fit the chosen garment
+// and quantity. No prices, no minimum quantities — the technique is confirmed
+// in the quote, like every other order detail. Renders only when JS runs;
+// without JS the form works exactly as before.
+const advisorBox = document.getElementById('lead-advisor');
+
+function renderAdvisor(): void {
+  if (!advisorBox) return;
+  advisorBox.textContent = '';
+  const result = recommendTechniques({
+    garment: garmentInput.value as GarmentId,
+    quantity: quantityInput.value,
+    designStatus: designInput.value as DesignStatusId,
+  });
+  if (result.techniques.length === 0) {
+    if (result.noteKey) advisorBox.append(h('p', t(dict, result.noteKey), 'advisor-note'));
+    return;
+  }
+  advisorBox.append(h('p', t(dict, 'advisor.heading'), 'advisor-heading'));
+  const list = h('ul', undefined, 'advisor-list');
+  for (const id of result.techniques.slice(0, MAX_SUGGESTIONS)) {
+    list.append(
+      h('li', `${t(dict, `technique.${id}`)} — ${t(dict, `technique.${id}.why`)}`, 'advisor-item'),
+    );
+  }
+  advisorBox.append(list);
+  if (result.noteKey) advisorBox.append(h('p', t(dict, result.noteKey), 'advisor-note'));
+  advisorBox.append(h('p', t(dict, 'advisor.disclaimer'), 'advisor-note advisor-disclaimer'));
+}
+
+for (const input of [garmentInput, quantityInput, designInput]) {
+  input.addEventListener('input', renderAdvisor);
+  input.addEventListener('change', renderAdvisor);
+}
+renderAdvisor();
 
 const dialog = el<HTMLDialogElement>('quote-dialog');
 // The dialog's accessible name is the summary title, in the visitor's language.
