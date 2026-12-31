@@ -326,6 +326,22 @@ h3 {
 [dir='rtl'] h3 {
   line-height: 1.5;
 }
+/* Arabic headings wrap best balanced (no lone word on the last line);
+   paragraphs avoid orphans with pretty wrapping. */
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] h3 {
+  text-wrap: balance;
+}
+[dir='rtl'] p {
+  text-wrap: pretty;
+}
+/* Latin tokens (phone numbers, acronyms) embedded in Arabic copy stay
+   left-to-right and bidi-isolated so they never reorder at line breaks. */
+[dir='rtl'] .bidi-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
 
 .lead {
   font-size: clamp(1.02rem, 1.45vw, 1.18rem);
@@ -820,6 +836,12 @@ summary:focus-visible {
   font-weight: 700;
   color: var(--accent-on-dark);
   white-space: normal;
+  /* Arabic has no true italic in Readex Pro, so underline the accent word
+     instead of the synthesized slant the EN serif italic gets. */
+  text-decoration: underline;
+  text-decoration-color: var(--accent-on-dark);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.24em;
 }
 .hero-actions {
   display: flex;
@@ -1053,6 +1075,9 @@ summary:focus-visible {
 [dir='rtl'] .strip ul {
   letter-spacing: 0;
   text-transform: none;
+  /* Arabic glyphs read smaller at the EN strip size; bump one step so the
+     technique names carry the same visual weight. */
+  font-size: 1.05rem;
 }
 .strip li::before {
   content: '✳';

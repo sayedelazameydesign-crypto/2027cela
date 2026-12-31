@@ -690,6 +690,22 @@ describe('Phase 2 accessibility, form reliability, and assets', () => {
     expect(partial).not.toContain(OPERATOR_EMAIL);
     expect(partial).not.toContain(OPERATOR_WHATSAPP_DIGITS);
   });
+
+  it('keeps Arabic display typography and phone bidi isolation on the Arabic homepage', () => {
+    // Balanced Arabic headings (no lone last word), pretty paragraph wraps,
+    // an underlined hero accent word in place of a faux italic slant, and a
+    // larger technique-strip size for Arabic glyphs.
+    expect(css).toContain('text-wrap: balance');
+    expect(css).toContain('text-wrap: pretty');
+    expect(css).toContain('text-underline-offset: 0.24em');
+    expect(css).toContain('font-size: 1.05rem;');
+    expect(css).toContain('.bidi-ltr');
+    // All four displayed WhatsApp numbers on the Arabic homepage are wrapped
+    // so the LTR digits cannot reorder inside the RTL sentences.
+    const arHome = readRawFile('apps/web/ar/index.html');
+    expect(arHome.match(/class="bidi-ltr"/g)).toHaveLength(4);
+    expect(readRawFile('apps/web/index.html')).not.toContain('bidi-ltr');
+  });
 });
 
 describe('digital color separation and shop (merged Sayed Elazamy Design offer)', () => {
