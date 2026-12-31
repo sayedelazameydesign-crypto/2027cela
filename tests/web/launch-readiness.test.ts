@@ -23,6 +23,8 @@ const SITE_FILES = [
   'apps/web/ar/index.html',
   'apps/web/privacy.html',
   'apps/web/ar/privacy.html',
+  'apps/web/terms.html',
+  'apps/web/ar/terms.html',
   'apps/web/public/robots.txt',
   'apps/web/public/sitemap.xml',
 ] as const;
@@ -33,6 +35,8 @@ const PAGES: { file: string; path: string }[] = [
   // Cloudflare Pages serves clean URLs; canonicals use /privacy, not /privacy.html.
   { file: 'apps/web/privacy.html', path: '/privacy' },
   { file: 'apps/web/ar/privacy.html', path: '/ar/privacy' },
+  { file: 'apps/web/terms.html', path: '/terms' },
+  { file: 'apps/web/ar/terms.html', path: '/ar/terms' },
 ];
 
 const LAUNCH_ORIGIN = siteConfig.origin;
@@ -382,6 +386,8 @@ describe('site icons and social preview', () => {
     'apps/web/ar/index.html',
     'apps/web/privacy.html',
     'apps/web/ar/privacy.html',
+    'apps/web/terms.html',
+    'apps/web/ar/terms.html',
   ] as const;
 
   it('declares the same favicon set and theme colour on every page', () => {

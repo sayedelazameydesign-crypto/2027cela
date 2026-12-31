@@ -4,20 +4,36 @@
     <loc>__SITE_ORIGIN__/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/" />
     <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/" />
   </url>
   <url>
     <loc>__SITE_ORIGIN__/ar/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/" />
     <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/" />
   </url>
   <url>
     <loc>__SITE_ORIGIN__/privacy</loc>
     <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/privacy" />
     <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/privacy" />
   </url>
   <url>
     <loc>__SITE_ORIGIN__/ar/privacy</loc>
     <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/privacy" />
     <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/privacy" />
+  </url>
+  <url>
+    <loc>__SITE_ORIGIN__/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/terms" />
+    <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/terms" />
+  </url>
+  <url>
+    <loc>__SITE_ORIGIN__/ar/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/terms" />
+    <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/terms" />
   </url>
 </urlset>
