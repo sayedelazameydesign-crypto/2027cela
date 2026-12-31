@@ -1,0 +1,131 @@
+name: TS 7 unblock watch
+
+# Weekly probe: does the latest stable typescript-eslint peer range already
+# accept the latest stable TypeScript? typescript-eslint shipped formal
+# TS 7.1 support in 8.79.0 (2026-12-28, typescript-eslint#13457) but still
+# requires TS 6 to be installed alongside it (#13496 -> #13497), so this repo
+# keeps `typescript: ^6.0.3` pinned. When a stable release lifts that
+# constraint, this workflow opens a `ts7-watch` issue (one at a time, no
+# duplicates) so the repo-wide 6 -> 7 upgrade PR is filed promptly — the
+# codebase already typechecks under TS 7.1.2.
+#
+# Detection lives in .github/scripts/ts7-watch.mjs and is dependency-free
+# (direct npm-registry fetch + a minimal semver check), so the job needs no
+# `pnpm install` and finishes in seconds. This workflow only notifies —
+# it never edits code or opens pull requests.
+#
+# Note: GitHub disables scheduled workflows after 60 days of repository
+# inactivity; workflow_dispatch keeps the probe available on demand anyway.
+
+on:
+  schedule:
+    # Mondays 22:00 UTC — typescript-eslint publishes its weekly release on
+    # Mondays (8.79.0 landed 20:55 UTC), so probe after that window.
+    - cron: '0 22 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ts7-watch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    name: probe typescript-eslint TS 7 support
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Probe npm registry
+        run: node .github/scripts/ts7-watch.mjs --out ts7-verdict.json
+
+      - name: Summarize
+        if: always()
+        run: |
+          if [ ! -f ts7-verdict.json ]; then
+            echo "No verdict produced — see the probe step logs." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          {
+            echo "## TS 7 unblock watch"
+            echo ""
+            echo '```json'
+            cat ts7-verdict.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open notification issue when TS 7 is unblocked
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          should="$(jq -r '.shouldNotify' ts7-verdict.json)"
+          if [ "$should" != "true" ]; then
+            reason="$(jq -r '.reason' ts7-verdict.json)"
+            echo "No notification needed: $reason"
+            exit 0
+          fi
+
+          # Create the label on first use; leave existing labels untouched.
+          if ! gh label list --json name --jq '.[].name' | grep -qx 'ts7-watch'; then
+            gh label create ts7-watch --color 0e8a16 \
+              --description "typescript-eslint now allows TypeScript 7" \
+              --repo "$GITHUB_REPOSITORY"
+          fi
+
+          open_count="$(gh issue list --label ts7-watch --state open --json number --jq 'length' || echo 0)"
+          if [ "${open_count:-0}" -gt 0 ]; then
+            echo "An open ts7-watch issue already exists — not creating a duplicate."
+            exit 0
+          fi
+
+          ts_latest="$(jq -r '.tsLatest' ts7-verdict.json)"
+          tseslint_latest="$(jq -r '.tseslintLatest' ts7-verdict.json)"
+          tseslint_range="$(jq -r '.tseslintPeerRange' ts7-verdict.json)"
+          repo_ts_pin="$(jq -r '.repoTypescriptPin' ts7-verdict.json)"
+          repo_tseslint_pin="$(jq -r '.repoTseslintPin' ts7-verdict.json)"
+
+          gh issue create \
+            --label ts7-watch \
+            --title "typescript-eslint ${tseslint_latest} now allows TypeScript ${ts_latest} — upgrade from TS 6 is unblocked" \
+            --body-file - <<BODY
+          ## TS 7 upgrade is unblocked
+
+          The weekly \`ts7-watch\` probe found that the latest stable \`typescript-eslint\`
+          peer range now accepts the latest stable \`typescript\`.
+
+          | | version |
+          |---|---|
+          | typescript (latest stable) | **${ts_latest}** |
+          | typescript-eslint (latest stable) | **${tseslint_latest}** |
+          | typescript-eslint peer range for typescript | \`${tseslint_range}\` |
+          | this repo pins typescript | \`${repo_ts_pin}\` |
+          | this repo pins typescript-eslint | \`${repo_tseslint_pin}\` |
+
+          Context: typescript-eslint announced formal TS 7.1 support in
+          [#13457](https://github.com/typescript-eslint/typescript-eslint/issues/13457);
+          the remaining TS-6-install requirement is tracked upstream in
+          [#13496](https://github.com/typescript-eslint/typescript-eslint/issues/13496)
+          (and #13469 for usage docs).
+
+          ### Suggested upgrade steps
+
+          - Bump \`typescript\` from \`${repo_ts_pin}\` to \`${ts_latest}\` in all seven
+            manifests (root + apps/cli, apps/web, packages/shared, tools/*).
+          - Run \`pnpm typecheck\`, \`pnpm lint\`, \`pnpm test\`, \`pnpm build:prod\` — the
+            codebase was verified to typecheck under TS 7.1.2 (session notes,
+            2026-12-30).
+          - Keep \`typescript-eslint\` on its latest stable release in the same PR.
+          - If any gate fails under TS 7, close this issue with a short note and
+            keep the 6.x pin until upstream stabilizes; the watch re-opens a new
+            issue on the next unblocked probe.
+
+          _Automated by the \`ts7-watch\` workflow._
+          BODY
