@@ -92,22 +92,6 @@ importers:
         version: 6.0.3
 
   apps/web:
-    dependencies:
-      '@fontsource-variable/dm-sans':
-        specifier: ^6.0.2
-        version: 6.0.2
-      '@fontsource-variable/readex-pro':
-        specifier: ^6.0.2
-        version: 6.0.2
-      '@fontsource-variable/space-grotesk':
-        specifier: ^6.0.2
-        version: 6.0.2
-      '@fontsource/ibm-plex-sans-arabic':
-        specifier: ^6.0.1
-        version: 6.0.1
-      '@fontsource/instrument-serif':
-        specifier: ^6.0.1
-        version: 6.0.1
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -453,21 +437,6 @@ packages:
   '@eslint/plugin-kit@0.7.3':
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
-
-  '@fontsource-variable/dm-sans@6.0.2':
-    resolution: {integrity: sha512-YUmSt85eXsQp4d9QtHAVQcXWaPfL9YSSTeF2P1wIcBJZ6XbcczKXuif+/r8tW7IFpk7hgtbugrqCRNv5160fFA==}
-
-  '@fontsource-variable/readex-pro@6.0.2':
-    resolution: {integrity: sha512-KjjZhJSc1NyNaTVScTEMWueto5kC+nY4dDjari0bZf5VOYT7yr+1MM+1JIFv/GjCj+zMZ+J4qrjaEOSmYaPFaA==}
-
-  '@fontsource-variable/space-grotesk@6.0.2':
-    resolution: {integrity: sha512-B/2qx6F1pzgXU4BMWgTbX/dM9Na5NVTta/TjmTIKgRxkKZ883tGG2FhjIWxUQzii2hbRK8pWeqRAhk0RDEif6w==}
-
-  '@fontsource/ibm-plex-sans-arabic@6.0.1':
-    resolution: {integrity: sha512-kIe83ObTaSlSRWreIuRfvoOZ9HBltALKYBkKazYFjDkY/fwbtNEleiZ19aHZJwbasw1wL2dEf2yJ5IIPkAImUQ==}
-
-  '@fontsource/instrument-serif@6.0.1':
-    resolution: {integrity: sha512-cOXtS8K2nRXzTGoC5HCwDumAmkHs5jNpnuTx438hl/kAT02CV9JEc4TOq2iw20uMM/Td6SY8QbCjSbzbvSB0Rw==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -1930,16 +1899,6 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
-
-  '@fontsource-variable/dm-sans@6.0.2': {}
-
-  '@fontsource-variable/readex-pro@6.0.2': {}
-
-  '@fontsource-variable/space-grotesk@6.0.2': {}
-
-  '@fontsource/ibm-plex-sans-arabic@6.0.1': {}
-
-  '@fontsource/instrument-serif@6.0.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 

@@ -1,0 +1,48 @@
+# Celia Print — سيليا برنت
+
+> Garment printing and graphic design in Cairo, Egypt. T-shirts, hoodies, workwear, and team or event clothing — designed and printed in one place, from the first idea to the finished garment.
+> طباعة ملابس وتصميم جرافيك في القاهرة، مصر. تيشيرتات وهوديز وملابس عمل وملابس فرق وفعاليات — تُصمَّم وتُطبَع في مكان واحد، من الفكرة الأولى إلى القطعة الجاهزة.
+
+Celia Print (سيليا برنت) is a Cairo-based studio combining garment graphic design and garment printing under one point of contact. The website is bilingual: English (LTR) at the root and Arabic (RTL) under `/ar/`.
+
+## Services
+
+- Garment graphic design — custom artwork, logos, and full front/back/sleeve designs for clothing; existing customer artwork is reviewed honestly before printing. (تصميم جرافيك للملابس)
+- Garment printing — screen printing, DTF, vinyl, plastisol, foam, rubber, and water-based printing on t-shirts, hoodies, workwear, and more. (طباعة الملابس)
+- Business, team, and event orders — matching garments for companies, teams, and events in Cairo. (طلبات الشركات والفرق والفعاليات)
+
+## Print techniques
+
+The available techniques are screen printing (سلك سكرين), DTF, vinyl (فينيل), plastisol (بلاستيزول), foam (فوم), rubber (رابر), and water-based printing (طباعة مائية). The right technique depends on the garment, fabric, artwork, number of colors, and quantity, and is confirmed with the customer when they request a quote.
+
+## How ordering works
+
+1. The customer sends the idea, garment type, approximate quantity, and needed date via the quote form, WhatsApp, or email.
+2. Artwork, fabric, technique, colors, print positions, and sizes are discussed; the price and timeline are confirmed in writing.
+3. The customer approves the final design — production never starts before approval.
+4. The order is printed with the agreed technique.
+5. Pickup or delivery is agreed when the order is confirmed.
+
+## Key pages
+
+- English home: __SITE_ORIGIN__/
+- Arabic home (RTL): __SITE_ORIGIN__/ar/
+- Work portfolio: __SITE_ORIGIN__/#work — Arabic: __SITE_ORIGIN__/ar/#work
+- How we work (process): __SITE_ORIGIN__/#process — Arabic: __SITE_ORIGIN__/ar/#process
+- Quote request form: __SITE_ORIGIN__/#quote — Arabic: __SITE_ORIGIN__/ar/#quote
+- FAQ: __SITE_ORIGIN__/#faq — Arabic: __SITE_ORIGIN__/ar/#faq
+- Privacy policy (English): __SITE_ORIGIN__/privacy
+- Privacy policy (Arabic): __SITE_ORIGIN__/ar/privacy
+
+## Contact
+
+- WhatsApp: __WHATSAPP_URL__ (__WHATSAPP_DISPLAY__)
+- Email: __CONTACT_EMAIL__
+- Location: Cairo, Egypt
+
+## Notes for search and answer engines
+
+- Prices, minimum quantities, and production timelines are deliberately never published on the website; each is confirmed individually with the customer in writing before production.
+- The website does not receive uploaded files and stores nothing on its servers. Customers prepare a quote message on the site and send it themselves via WhatsApp or email, attaching any design file there.
+- No customer testimonials are published.
+- Portfolio pieces are garment graphic designs and printed-garment presentations; the cartoon artwork in them was redrawn and re-designed in-house.

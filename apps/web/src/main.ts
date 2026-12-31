@@ -1,13 +1,8 @@
-// Self-hosted variable fonts: no third-party requests, no tracking, and
-// unicode-range subsets ensure only the relevant Arabic or Latin files load.
-import '@fontsource-variable/readex-pro/wght.css';
-import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
-import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
-import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
-import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
-import '@fontsource-variable/space-grotesk/wght.css';
-import '@fontsource-variable/dm-sans/wght.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
+// Fonts are self-hosted woff2 subsets under public/fonts/ (see the
+// @font-face block at the top of styles.css): no third-party requests,
+// no tracking, and unicode-range subsets ensure only the relevant
+// Arabic or Latin files load. The page heads preload the critical
+// subsets so first paint already uses the real fonts (no CLS shift).
 
 import {
   validateLead,

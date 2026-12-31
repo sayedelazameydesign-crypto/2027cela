@@ -130,9 +130,9 @@ function siteConfigPlugin(env: Record<string, string>): Plugin {
       });
     },
     closeBundle() {
-      // Public-dir files (robots.txt/sitemap.xml) are copied as-is by Vite,
+      // Public-dir files (robots.txt/sitemap.xml/llms.txt) are copied as-is by Vite,
       // so resolve their tokens after the bundle/public copy has been written.
-      for (const rel of ['robots.txt', 'sitemap.xml']) {
+      for (const rel of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
         const file = join(outDir, rel);
         if (!existsSync(file)) continue;
         writeFileSync(file, render(readFileSync(file, 'utf8'), rel));
