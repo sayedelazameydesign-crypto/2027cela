@@ -45,6 +45,9 @@ test('zoom button opens the lightbox and Escape closes it', async ({ page }) => 
   await expect(page.locator('#work-dialog-img')).toHaveAttribute('src', /work-cartoon-tee-design/);
   await expect(page.locator('#work-dialog-title')).toHaveText('Cartoon graphic T-shirt design');
   await expect(page.locator('#work-dialog-tag')).toHaveText('T-shirt · Graphic design');
+  await expect(page.locator('#work-dialog-desc')).toHaveText(
+    'Full garment artwork combining a cartoon character, big lettering, and slogan details.',
+  );
 
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();

@@ -436,6 +436,7 @@ if (workDialog) {
   const workDialogImg = workDialog.querySelector<HTMLImageElement>('#work-dialog-img');
   const workDialogTitle = workDialog.querySelector<HTMLElement>('#work-dialog-title');
   const workDialogTag = workDialog.querySelector<HTMLElement>('#work-dialog-tag');
+  const workDialogDesc = workDialog.querySelector<HTMLElement>('#work-dialog-desc');
   const workDialogClose = workDialog.querySelector<HTMLButtonElement>('#work-dialog-close');
   document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -446,6 +447,11 @@ if (workDialog) {
       workDialogImg.alt = img.alt;
       workDialogTitle.textContent = card.querySelector('h3')?.textContent ?? '';
       workDialogTag.textContent = card.querySelector('.work-tag')?.textContent ?? '';
+      // The card's description paragraph (the only non-tag <p>) joins the
+      // zoomed view so the idea behind the piece travels with the image.
+      if (workDialogDesc) {
+        workDialogDesc.textContent = card.querySelector('p:not(.work-tag)')?.textContent ?? '';
+      }
       workDialog.showModal();
     });
   });
