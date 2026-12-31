@@ -61,4 +61,11 @@ module.exports = tseslint.config(
       globals: { ...globals.browser },
     },
   },
+  {
+    // Standalone CI helper scripts (plain Node, no tsconfig project).
+    files: ['.github/scripts/**/*.mjs'],
+    languageOptions: {
+      globals: { ...globals.node },
+    },
+  },
 );
