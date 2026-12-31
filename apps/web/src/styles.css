@@ -1896,6 +1896,34 @@ textarea[aria-invalid='true'] {
   font-size: 0.86rem;
 }
 
+/* ---------- separation advisor (color-separation pages) ---------- */
+.sep-advisor-fields {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+.sep-advisor-fields label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+#sep-result h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+#sep-result p {
+  margin: 0;
+}
+#sep-result .advisor-note {
+  margin-top: 0.5rem;
+}
+@media (min-width: 720px) {
+  .sep-advisor-fields {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* ---------- FAQ ---------- */
 #faq {
   background: var(--paper-2);

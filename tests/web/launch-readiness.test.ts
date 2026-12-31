@@ -787,6 +787,102 @@ describe('digital color separation and shop (merged Sayed Elazamy Design offer)'
     expect(arShop).toContain('استلم الملفات.');
   });
 
+  it('publishes Service and Product structured data that mirrors the visible offers', () => {
+    interface OfferLd {
+      price?: number;
+      priceCurrency?: string;
+      priceSpecification?: { minPrice: number; maxPrice: number; priceCurrency: string };
+      seller?: { '@id': string };
+    }
+    interface ServiceLd {
+      '@type': string;
+      inLanguage: string;
+      provider: { '@id': string };
+      offers: OfferLd[];
+    }
+    interface ItemListLd {
+      '@type': string;
+      itemListElement: { item: { '@type': string; offers: OfferLd } }[];
+    }
+    const ldBlocks = (content: string): Record<string, unknown>[] =>
+      [...content.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+        (m) => JSON.parse(m[1] ?? '{}') as Record<string, unknown>,
+      );
+
+    for (const [name, content, lang] of [
+      ['en', enSeparation, 'en'],
+      ['ar', arSeparation, 'ar'],
+    ] as const) {
+      const service = ldBlocks(content).find((b) => b['@type'] === 'Service') as
+        ServiceLd | undefined;
+      expect(service, name).toBeDefined();
+      expect(service!.inLanguage).toBe(lang);
+      expect(service!.provider['@id']).toContain('/#organization');
+      expect(service!.offers).toHaveLength(3);
+      expect(service!.offers[0]?.price).toBe(15);
+      expect(service!.offers[0]?.priceCurrency).toBe('USD');
+      expect(service!.offers[1]?.priceSpecification).toEqual({
+        '@type': 'PriceSpecification',
+        minPrice: 20,
+        maxPrice: 25,
+        priceCurrency: 'USD',
+      });
+      expect(service!.offers[2]?.price).toBe(15);
+    }
+
+    const shopPrices = [15, 15, 15, 15, 19, 15, 19, 9, 39];
+    for (const [name, content, lang] of [
+      ['en', enShop, 'en'],
+      ['ar', arShop, 'ar'],
+    ] as const) {
+      const list = ldBlocks(content).find((b) => b['@type'] === 'ItemList') as
+        ItemListLd | undefined;
+      expect(list, name).toBeDefined();
+      expect(list!.itemListElement).toHaveLength(9);
+      expect(list!.itemListElement.map((li) => li.item.offers.price)).toEqual(shopPrices);
+      for (const li of list!.itemListElement) {
+        expect(li.item['@type']).toBe('Product');
+        expect(li.item.offers.priceCurrency).toBe('USD');
+        expect(li.item.offers.seller?.['@id']).toContain('/#organization');
+      }
+      expect(
+        (ldBlocks(content).find((b) => b['@type'] === 'ItemList') as { inLanguage?: string })
+          ?.inLanguage,
+      ).toBe(lang);
+    }
+  });
+
+  it('wires the separation file advisor into both color-separation pages only', () => {
+    for (const [name, content] of [
+      ['en', enSeparation],
+      ['ar', arSeparation],
+    ] as const) {
+      expect(content, name).toContain('id="sep-artwork"');
+      expect(content, name).toContain('id="sep-garment"');
+      expect(content, name).toContain('id="sep-need"');
+      expect(content, name).toContain('id="sep-result"');
+      expect(content, name).toContain('id="sep-cta"');
+      expect(content, name).toContain('/src/separation-advisor.ts');
+    }
+    // The advisor script is a color-separation-page entry only; the shop
+    // pages stay script-free static documents.
+    expect(enShop).not.toContain('separation-advisor');
+    expect(arShop).not.toContain('separation-advisor');
+    for (const dictFile of ['apps/web/src/i18n/en.json', 'apps/web/src/i18n/ar.json']) {
+      const dict = readRawFile(dictFile);
+      for (const key of [
+        'sep.result.spot.title',
+        'sep.result.simulated.title',
+        'sep.result.dtf.title',
+        'sep.result.vectorize.title',
+        'sep.underbase',
+        'sep.ctaMessage',
+      ]) {
+        expect(dict, `${dictFile}: ${key}`).toContain(`"${key}"`);
+      }
+    }
+  });
+
   it('carves the digital fixed prices out of the Terms (both languages)', () => {
     const enTerms = readSiteFile('apps/web/terms.html');
     const arTerms = readSiteFile('apps/web/ar/terms.html');
