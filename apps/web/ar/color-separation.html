@@ -40,6 +40,49 @@
     <link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/color-separation" />
     <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/color-separation" />
     <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "__SITE_ORIGIN__/ar/color-separation#service",
+        "name": "فصل ألوان للطباعة الشاشية",
+        "serviceType": "فصل ألوان سبوت وبروسيس كامل جاهز للمكبس، وتجهيز ملفات DTF، وإعادة رسم فيكتور",
+        "provider": { "@id": "__SITE_ORIGIN__/#organization" },
+        "areaServed": "Worldwide",
+        "url": "__SITE_ORIGIN__/ar/color-separation",
+        "inLanguage": "ar",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "فصل ألوان سبوت (1–4 ألوان)",
+            "price": 15,
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "__SITE_ORIGIN__/ar/color-separation"
+          },
+          {
+            "@type": "Offer",
+            "name": "بروسيس كامل / CMYK + Underbase",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 20,
+              "maxPrice": 25,
+              "priceCurrency": "USD"
+            },
+            "availability": "https://schema.org/InStock",
+            "url": "__SITE_ORIGIN__/ar/color-separation"
+          },
+          {
+            "@type": "Offer",
+            "name": "تجهيز ملفات DTF للطباعة",
+            "price": 15,
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "__SITE_ORIGIN__/ar/color-separation"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -108,6 +151,48 @@
         </li>
       </ul>
 
+      <h2>أي فصل يناسب رسمتك؟</h2>
+      <p>
+        ثلاث إجابات سريعة — نوع الرسمة ولون القماش والمطلوب إخراجه — وسيخبرك المستشار بالخدمة
+        المناسبة والملف الذي ترسله لنا بالضبط. لا شيء يُحفظ ولا يُرسل لأي مكان: التوصية تُحسب داخل
+        متصفحك.
+      </p>
+      <div class="advisor">
+        <div class="sep-advisor-fields">
+          <label>
+            رسمتك
+            <select id="sep-artwork">
+              <option value="flat">ألوان مسطحة / شعار / فيكتور</option>
+              <option value="photo">صورة أو تدرجات لونية</option>
+            </select>
+          </label>
+          <label>
+            لون القماش
+            <select id="sep-garment">
+              <option value="light">فاتح</option>
+              <option value="dark">داكن</option>
+            </select>
+          </label>
+          <label>
+            أنت تحتاج
+            <select id="sep-need">
+              <option value="films">أفلام شاشات (طبقة لكل لون)</option>
+              <option value="dtf">ملف طباعة DTF جاهز</option>
+              <option value="editable">ملف مصدر فيكتور قابل للتعديل</option>
+            </select>
+          </label>
+        </div>
+        <div id="sep-result" aria-live="polite">
+          <p>
+            الرسمة المسطحة الألوان لأفلام الشاشات هي فصل ألوان سبوت: أرسل ملف AI / EPS / SVG أو PDF
+            بمقاس الطباعة النهائي وتستلم طبقة Pantone مسماة لكل شاشة مع معاينة PDF لكل شاشة.
+          </p>
+        </div>
+        <p>
+          <a class="btn" id="sep-cta" href="__WHATSAPP_URL__">اسأل عن هذا على واتساب</a>
+        </p>
+      </div>
+
       <h2>كيف يتم العمل</h2>
       <ol>
         <li>
@@ -146,5 +231,6 @@
         <a href="mailto:__CONTACT_EMAIL__" data-contact-email>__CONTACT_EMAIL__</a>
       </p>
     </main>
+    <script type="module" src="/src/separation-advisor.ts"></script>
   </body>
 </html>

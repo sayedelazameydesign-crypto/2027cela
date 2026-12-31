@@ -50,5 +50,15 @@
   "technique.rubber": "Rubber",
   "technique.rubber.why": "raised, flexible finish with a streetwear feel",
   "technique.waterbased": "Water-based",
-  "technique.waterbased.why": "soft, breathable feel on light fabrics"
+  "technique.waterbased.why": "soft, breathable feel on light fabrics",
+  "sep.result.spot.title": "Spot-color separation — send us your vector artwork",
+  "sep.result.spot.body": "Send your AI / EPS / SVG or print-size PDF. You receive one named Pantone spot layer per screen, a built underbase when the garment is dark, and a per-screen PDF proof to approve before you burn screens.",
+  "sep.result.simulated.title": "Simulated process separation — send us your photo or gradient artwork",
+  "sep.result.simulated.body": "Send a PNG or TIFF at final print size, 300 DPI if you have it. You receive full-color separations with tuned halftones, a white underbase for dark garments, and a per-screen PDF proof — RIP-ready for your press.",
+  "sep.result.dtf.title": "DTF file prep — send us your final artwork",
+  "sep.result.dtf.body": "Send your highest-resolution file (PNG, TIFF, PDF, or vector). We clean the artwork, set a transparent background, and prepare the color profile so the file is ready for DTF film output.",
+  "sep.result.vectorize.title": "Vector redraw — send whatever you have",
+  "sep.result.vectorize.body": "A photo, screenshot, or low-resolution logo is enough to start. We redraw it as clean, editable vector artwork and deliver AI / EPS / SVG sources you can reuse and edit yourself.",
+  "sep.underbase": "Printing on a dark garment? A white underbase is built into this separation, so your colors stay bright on the shirt.",
+  "sep.ctaMessage": "Hello, the separation advisor recommended: {title}. I will send my artwork, garment color, and ink type."
 }

@@ -40,6 +40,49 @@
     <link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/color-separation" />
     <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/color-separation" />
     <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "__SITE_ORIGIN__/color-separation#service",
+        "name": "Color separation for screen printing",
+        "serviceType": "Press-ready spot-color and simulated-process color separation, DTF file preparation, and vector redraw",
+        "provider": { "@id": "__SITE_ORIGIN__/#organization" },
+        "areaServed": "Worldwide",
+        "url": "__SITE_ORIGIN__/color-separation",
+        "inLanguage": "en",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Spot color separation (1–4 colors)",
+            "price": 15,
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "__SITE_ORIGIN__/color-separation"
+          },
+          {
+            "@type": "Offer",
+            "name": "Simulated process / CMYK + underbase",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 20,
+              "maxPrice": 25,
+              "priceCurrency": "USD"
+            },
+            "availability": "https://schema.org/InStock",
+            "url": "__SITE_ORIGIN__/color-separation"
+          },
+          {
+            "@type": "Offer",
+            "name": "DTF press-ready file prep",
+            "price": 15,
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "__SITE_ORIGIN__/color-separation"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -113,6 +156,49 @@
         </li>
       </ul>
 
+      <h2>Which separation does your artwork need?</h2>
+      <p>
+        Three quick answers — artwork kind, garment color, and what you need to output — and the
+        advisor tells you which service fits and exactly what file to send us. Nothing is stored or
+        sent anywhere: the recommendation is calculated in your browser.
+      </p>
+      <div class="advisor">
+        <div class="sep-advisor-fields">
+          <label>
+            Your artwork
+            <select id="sep-artwork">
+              <option value="flat">Flat colors / logo / vector</option>
+              <option value="photo">Photo or gradients</option>
+            </select>
+          </label>
+          <label>
+            Garment color
+            <select id="sep-garment">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+          <label>
+            You need
+            <select id="sep-need">
+              <option value="films">Screen films (one layer per color)</option>
+              <option value="dtf">A DTF print file</option>
+              <option value="editable">An editable vector source</option>
+            </select>
+          </label>
+        </div>
+        <div id="sep-result" aria-live="polite">
+          <p>
+            Flat-color artwork for screen films is a spot-color separation: send your AI / EPS / SVG
+            or print-size PDF and you receive one named Pantone layer per screen plus a per-screen
+            PDF proof.
+          </p>
+        </div>
+        <p>
+          <a class="btn" id="sep-cta" href="__WHATSAPP_URL__">Ask about this on WhatsApp</a>
+        </p>
+      </div>
+
       <h2>How it works</h2>
       <ol>
         <li>
@@ -160,5 +246,6 @@
         <a href="mailto:__CONTACT_EMAIL__" data-contact-email>__CONTACT_EMAIL__</a>
       </p>
     </main>
+    <script type="module" src="/src/separation-advisor.ts"></script>
   </body>
 </html>
