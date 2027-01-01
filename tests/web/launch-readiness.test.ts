@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { mailtoUrl, whatsappUrl } from '../../apps/web/src/lib/whatsapp';
 import { validateLead } from '../../apps/web/src/lib/lead';
 import { t } from '../../apps/web/src/lib/i18n';
+import { orderTokens } from '../../apps/web/src/lib/catalog';
 import { chromeTokens } from '../../apps/web/src/lib/layout';
+import { pageSchema } from '../../apps/web/src/lib/schema';
 import en from '../../apps/web/src/i18n/en.json';
 import siteConfig from '../../apps/web/site.config.json';
 
@@ -105,10 +107,27 @@ const PARTIALS = {
 function resolvePartials(content: string, file: string): string {
   const chrome = chromeTokens(file.replace(/^apps\/web\//, ''));
   const set = PARTIALS[chrome.isAr ? 'ar' : 'en'];
-  return content
+  const withChrome = content
     .replace('<!--include:header-->', () => set.header)
     .replace('<!--include:float-->', () => set.float)
     .replace('<!--include:footer-->', () => set.footer);
+  return injectSchema(withChrome, chrome);
+}
+
+/** The JSON-LD blocks the build injects through the <!--include:schema--> marker. */
+function injectSchema(content: string, chrome: ReturnType<typeof chromeTokens>): string {
+  const blocks = pageSchema({
+    origin: LAUNCH_ORIGIN.replace(/\/+$/, ''),
+    route: chrome.route,
+    lang: chrome.isAr ? 'ar' : 'en',
+  });
+  const markup = blocks
+    .map(
+      (block) =>
+        `<script type="application/ld+json">\n${JSON.stringify(block, null, 2).replace(/</g, '\\u003c')}\n</script>`,
+    )
+    .join('\n\n');
+  return content.replace('<!--include:schema-->', () => markup);
 }
 
 /** Site HTML/public files are templates: __TOKEN__ placeholders are resolved from site.config.json at build time. */
@@ -124,6 +143,7 @@ function renderSiteTemplate(content: string, file = ''): string {
     __ROOT__: chrome.root,
     __HOME__: chrome.home,
     __LANG_HREF__: chrome.langHref,
+    ...orderTokens(),
   };
   return content.replace(/__[A-Z0-9_]+__/g, (token) => {
     if (!(token in values)) throw new Error(`Unknown site config token ${token} in test template`);
@@ -433,7 +453,10 @@ describe('canonical / sitemap / robots consistency', () => {
       ['en', en],
       ['ar', ar],
     ] as const) {
-      expect(content, name).not.toMatch(/\[[^\]]+\]/);
+      // The JSON-LD blocks legitimately contain arrays; the placeholder check
+      // is about the human-readable copy and the contact anchors.
+      const copy = content.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+      expect(copy, name).not.toMatch(/\[[^\]]+\]/);
       expect(content, name).toContain(LAUNCH_ORIGIN);
       expect(content, name).toContain(OPERATOR_EMAIL);
       expect(content, name).toContain(`https://wa.me/${OPERATOR_WHATSAPP_DIGITS}`);

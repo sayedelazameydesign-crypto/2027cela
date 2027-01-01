@@ -2,7 +2,10 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { orderTokens } from './src/lib/catalog.ts';
+import { llmsCatalogSection } from './src/lib/llms.ts';
 import { chromeTokens } from './src/lib/layout.ts';
+import { pageSchema } from './src/lib/schema.ts';
 
 interface SiteConfigFile {
   origin: string;
@@ -65,6 +68,26 @@ function hasOwn(env: Record<string, string>, key: string): boolean {
 }
 
 /**
+ * JSON-LD blocks for a page, generated from the shared catalog so the
+ * structured data can never disagree with the visible prices and questions.
+ * "<" is escaped so a "</script>" inside a description can never break out
+ * of the script block.
+ */
+function schemaMarkup(chrome: ReturnType<typeof chromeTokens>): string {
+  const blocks = pageSchema({
+    origin: siteConfig.origin.replace(/\/+$/, ''),
+    route: chrome.route,
+    lang: chrome.isAr ? 'ar' : 'en',
+  });
+  return blocks
+    .map(
+      (block) =>
+        `<script type="application/ld+json">\n${JSON.stringify(block, null, 2).replace(/</g, '\\u003c')}\n</script>`,
+    )
+    .join('\n\n');
+}
+
+/**
  * Render __TOKEN__ placeholders in the static HTML/public files from
  * site.config.json. Optional VITE_* build variables override the config when
  * present (including explicitly empty, which disables that contact channel
@@ -96,6 +119,9 @@ function siteConfigPlugin(env: Record<string, string>): Plugin {
         : `+${whatsappDigits}`
       : '',
     __WHATSAPP_URL__: whatsappValid ? `https://wa.me/${whatsappDigits}` : '#',
+    // The pre-filled order messages come from the shared catalog, so the
+    // price a customer sees in the message is always the published price.
+    ...orderTokens(),
   };
 
   const render = (
@@ -135,12 +161,16 @@ function siteConfigPlugin(env: Record<string, string>): Plugin {
       const isAr = chrome.isAr;
       const withPartials = injectPartial(
         injectPartial(
-          injectPartial(html, '<!--include:header-->', partials[isAr ? 'ar' : 'en'].header),
-          '<!--include:float-->',
-          partials[isAr ? 'ar' : 'en'].float,
+          injectPartial(
+            injectPartial(html, '<!--include:header-->', partials[isAr ? 'ar' : 'en'].header),
+            '<!--include:float-->',
+            partials[isAr ? 'ar' : 'en'].float,
+          ),
+          '<!--include:footer-->',
+          partials[isAr ? 'ar' : 'en'].footer,
         ),
-        '<!--include:footer-->',
-        partials[isAr ? 'ar' : 'en'].footer,
+        '<!--include:schema-->',
+        schemaMarkup(chrome),
       );
       const withPartial = withPartials.replace('<!--ORG_JSONLD-->', () =>
         organizationJsonLd.trimEnd(),
@@ -184,7 +214,11 @@ function siteConfigPlugin(env: Record<string, string>): Plugin {
       for (const rel of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
         const file = join(outDir, rel);
         if (!existsSync(file)) continue;
-        writeFileSync(file, render(readFileSync(file, 'utf8'), rel));
+        let content = readFileSync(file, 'utf8');
+        // /llms.txt quotes the published prices and questions, so they are
+        // generated from the same catalog as the pages and the JSON-LD.
+        content = content.replace('<!--include:catalog-->', () => llmsCatalogSection());
+        writeFileSync(file, render(content, rel));
       }
     },
   };

@@ -63,6 +63,20 @@ const ALLOWED_TOKENS = new Set([
   '__LANG_HREF__',
 ]);
 
+// Build-time markers resolved during the Vite build (see apps/web/vite.config.ts).
+const ALLOWED_MARKERS = [
+  '<!--include:header-->',
+  '<!--include:float-->',
+  '<!--include:footer-->',
+  '<!--include:schema-->',
+  '<!--include:catalog-->',
+  '<!--ORG_JSONLD-->',
+];
+
+// Pre-filled WhatsApp order messages are generated from the shared catalog
+// (apps/web/src/lib/catalog.ts), so each product id becomes one token.
+const ORDER_TOKEN = /^__ORDER_MSG_[A-Z0-9_]+__$/;
+
 const PRIVACY_FILES = new Set(['apps/web/privacy.html', 'apps/web/ar/privacy.html']);
 
 const findings = [];
@@ -132,8 +146,13 @@ function checkTextFiles(root, config) {
         findings.push(`${at}: unresolved TODO/FIXME marker`);
       }
       for (const match of line.matchAll(/__[A-Z0-9_]+__/g)) {
-        if (!ALLOWED_TOKENS.has(match[0])) {
+        if (!ALLOWED_TOKENS.has(match[0]) && !ORDER_TOKEN.test(match[0])) {
           findings.push(`${at}: unknown site config token ${match[0]}`);
+        }
+      }
+      for (const match of line.matchAll(/<!--include:[a-z-]+-->/g)) {
+        if (!ALLOWED_MARKERS.includes(match[0])) {
+          findings.push(`${at}: unknown build marker ${match[0]}`);
         }
       }
       for (const [literal, label] of literals) {

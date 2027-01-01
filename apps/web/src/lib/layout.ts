@@ -19,6 +19,8 @@ export interface ChromeTokens {
   home: string;
   /** The same page in the other language ("/shop" <-> "/ar/shop"). */
   langHref: string;
+  /** Clean public route of the page ("/shop", "/ar/shop", ...). */
+  route: string;
   /** True for the Arabic tree. */
   isAr: boolean;
 }
@@ -41,5 +43,5 @@ export function chromeTokens(htmlPath: string): ChromeTokens {
   // The 404 page is served for any unmatched path, so there is no Arabic
   // counterpart to switch to — it links to the Arabic home page instead.
   const resolvedLangHref = slug === '404' ? '/ar/' : langHref;
-  return { root, home: isIndex ? '' : root, langHref: resolvedLangHref, isAr };
+  return { root, home: isIndex ? '' : root, langHref: resolvedLangHref, route, isAr };
 }
