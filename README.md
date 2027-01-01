@@ -66,11 +66,15 @@ GitHub steps (branch protection, secrets).
 ## Website (`apps/web`)
 
 Bilingual static site (English `/`, Arabic `/ar/`) for Celia Print — garment printing and graphic
-design in Cairo: services, confirmed print techniques (screen printing, foam, rubber, water-based,
-plastisol, vinyl, DTF), a work portfolio, how we work, about, a short quote-request form, and FAQ.
-The form builds a request summary (garment, approximate quantity, needed-by date, design status)
-that the visitor previews and sends manually via WhatsApp/email after consent; nothing is stored
-or auto-sent, and design files are attached by the visitor inside WhatsApp/email. No garment
+design in Cairo: one page per service (`/graphic-design`, `/garment-design`,
+`/custom-t-shirt-printing`), confirmed print techniques (screen printing, foam, rubber,
+water-based, plastisol, vinyl, DTF), a work portfolio, how we work, about, a short quote-request
+form, and FAQ.
+The form builds a request summary (garment, approximate quantity, needed-by date, design status,
+plus the page it came from) that the visitor previews and sends manually via WhatsApp/email after
+consent; nothing is stored or auto-sent, and design files are attached by the visitor inside
+WhatsApp/email. Every service page links to the form with `?from=<slug>`, so each enquiry names the
+page that produced it (see `apps/web/src/lib/source.ts`) — no analytics, cookies, or storage. No garment
 prices, minimum quantities, or timelines are published — they are confirmed per order in writing.
 The site also carries the merged Sayed Elazamy Design digital offer, in both languages:
 press-ready color separation at `/color-separation` (fixed USD prices — spot $15, simulated/CMYK

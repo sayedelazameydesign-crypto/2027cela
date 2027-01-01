@@ -50,7 +50,13 @@ function deliverables(
 
 /** The service descriptions, taken from the Service schema metadata. */
 function servicesSection(): string {
-  const keys = ['custom-t-shirt-printing', 'screen-printing', 'color-separation'] as const;
+  const keys = [
+    'custom-t-shirt-printing',
+    'screen-printing',
+    'graphic-design',
+    'garment-design',
+    'color-separation',
+  ] as const;
   const lines = keys.map((key) => {
     const meta = serviceMeta[key];
     if (!meta) return '';
@@ -64,6 +70,8 @@ function faqSection(): string {
   const pages = [
     ['custom-t-shirt-printing', 'Custom t-shirt printing', 'طباعة تيشيرتات مخصصة'],
     ['screen-printing', 'Screen printing', 'سلك سكرين'],
+    ['graphic-design', 'Garment graphic design', 'تصميم جرافيك للملابس'],
+    ['garment-design', 'Garment design', 'تصميم ملابس'],
   ] as const;
   const blocks: string[] = [];
   for (const [key, enTitle, arTitle] of pages) {

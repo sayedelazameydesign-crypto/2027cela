@@ -35,13 +35,15 @@ The available techniques are screen printing (سلك سكرين), DTF, vinyl (ف
 - Terms of use (Arabic): __SITE_ORIGIN__/ar/terms
 - Custom t-shirt printing (English): __SITE_ORIGIN__/custom-t-shirt-printing — Arabic: __SITE_ORIGIN__/ar/custom-t-shirt-printing
 - Screen printing (English): __SITE_ORIGIN__/screen-printing — Arabic: __SITE_ORIGIN__/ar/screen-printing
+- Garment graphic design (English): __SITE_ORIGIN__/graphic-design — Arabic: __SITE_ORIGIN__/ar/graphic-design
+- Garment design (English): __SITE_ORIGIN__/garment-design — Arabic: __SITE_ORIGIN__/ar/garment-design
 - Color separation (English): __SITE_ORIGIN__/color-separation — Arabic: __SITE_ORIGIN__/ar/color-separation
 - Digital designs shop (English): __SITE_ORIGIN__/shop — Arabic: __SITE_ORIGIN__/ar/shop
 - Free printing guide (English): __SITE_ORIGIN__/printing-guide — Arabic: __SITE_ORIGIN__/ar/printing-guide
 
 ## Structured data
 
-Every page publishes schema.org JSON-LD: `Organization`/`LocalBusiness` on the homepages, `ItemList` with `Product` and `Offer` on the shop, `Service` with `Offer` on the color-separation page, `Service` and `FAQPage` on the custom-printing and screen-printing pages, `WebPage` on the guide and legal pages, and `BreadcrumbList` on the inner pages.
+Every page publishes schema.org JSON-LD: `Organization`/`LocalBusiness` on the homepages, `ItemList` with `Product` and `Offer` on the shop, `Service` with `Offer` on the color-separation page, `Service` and `FAQPage` on the custom-printing, screen-printing, graphic-design, and garment-design pages, `WebPage` on the guide and legal pages, and `BreadcrumbList` on the inner pages.
 
 ## Contact
 

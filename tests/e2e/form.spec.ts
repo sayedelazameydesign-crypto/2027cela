@@ -89,4 +89,49 @@ test.describe('quote form reliability', () => {
     await expect(page.locator('#copy-status')).toBeVisible();
     await expect(page.locator('#copy-status')).toContainText(/copied/i);
   });
+
+  /**
+   * Each service page links to the quote form with ?from=<slug>, so the
+   * summary the visitor sends names the page it came from. That is how the
+   * operator counts enquiries per page — no analytics, no cookie, no stored
+   * state: the label only exists inside the message the visitor sends.
+   */
+  test('records the service page the request came from, in both languages', async ({ page }) => {
+    // Each service page's single call to action carries the source label.
+    await page.goto('/graphic-design');
+    await expect(page.locator('.page-cta a.btn-accent')).toHaveAttribute(
+      'href',
+      '/?from=graphic-design#quote',
+    );
+    await page.goto('/?from=graphic-design#quote');
+    await fillValidForm(page);
+    await submitForm(page);
+
+    await expect(page.locator('#quote-print')).toContainText('Sent from page');
+    await expect(page.locator('#quote-print dd').last()).toHaveText('/graphic-design');
+
+    await page.locator('#consent').check();
+    const href = await page.locator('#btn-whatsapp').getAttribute('href');
+    expect(decodeURIComponent(href ?? '')).toContain('Sent from page: /graphic-design');
+
+    await page.goto('/ar/garment-design');
+    await expect(page.locator('.page-cta a.btn-accent')).toHaveAttribute(
+      'href',
+      '/ar/?from=garment-design#quote',
+    );
+    await page.goto('/ar/?from=garment-design#quote');
+    await fillValidForm(page);
+    await submitForm(page);
+    await expect(page.locator('#quote-print')).toContainText('أُرسل من الصفحة');
+    await expect(page.locator('#quote-print dd').last()).toHaveText('/garment-design');
+  });
+
+  test('a hand-written ?from= value cannot inject text into the summary', async ({ page }) => {
+    await page.goto('/?from=..%2F%3Cscript%3Ealert(1)%3C%2Fscript%3E#quote');
+    await fillValidForm(page);
+    await submitForm(page);
+    // The invalid value falls back to the page's own path, as plain text.
+    await expect(page.locator('#quote-print')).not.toContainText('alert(1)');
+    await expect(page.locator('#quote-print dd').last()).toHaveText('/');
+  });
 });

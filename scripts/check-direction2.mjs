@@ -68,6 +68,10 @@ const expected = {
   'ar/custom-t-shirt-printing.html': ['Service', 'FAQPage', 'BreadcrumbList'],
   'screen-printing.html': ['Service', 'FAQPage', 'BreadcrumbList'],
   'ar/screen-printing.html': ['Service', 'FAQPage', 'BreadcrumbList'],
+  'graphic-design.html': ['Service', 'FAQPage', 'BreadcrumbList'],
+  'ar/graphic-design.html': ['Service', 'FAQPage', 'BreadcrumbList'],
+  'garment-design.html': ['Service', 'FAQPage', 'BreadcrumbList'],
+  'ar/garment-design.html': ['Service', 'FAQPage', 'BreadcrumbList'],
 };
 for (const [rel, types] of Object.entries(expected)) {
   const html = readFileSync(join(DIST, rel), 'utf8');
@@ -100,6 +104,10 @@ for (const rel of [
   'ar/color-separation.html',
   'custom-t-shirt-printing.html',
   'ar/custom-t-shirt-printing.html',
+  'graphic-design.html',
+  'ar/graphic-design.html',
+  'garment-design.html',
+  'ar/garment-design.html',
 ]) {
   const text = readFileSync(join(DIST, rel), 'utf8')
     .replace(/<script[\s\S]*?<\/script>/g, ' ')

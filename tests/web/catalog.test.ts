@@ -199,6 +199,10 @@ describe('the sales pages never publish garment prices, minimums, or timelines',
     'apps/web/ar/color-separation.html',
     'apps/web/custom-t-shirt-printing.html',
     'apps/web/ar/custom-t-shirt-printing.html',
+    'apps/web/graphic-design.html',
+    'apps/web/ar/graphic-design.html',
+    'apps/web/garment-design.html',
+    'apps/web/ar/garment-design.html',
   ] as const;
 
   /**
@@ -320,7 +324,12 @@ describe('color separation: published prices and Service offers agree', () => {
 });
 
 describe('service FAQs: visible questions and FAQPage agree', () => {
-  for (const key of ['custom-t-shirt-printing', 'screen-printing'] as const) {
+  for (const key of [
+    'custom-t-shirt-printing',
+    'screen-printing',
+    'graphic-design',
+    'garment-design',
+  ] as const) {
     for (const rel of [`apps/web/${key}.html`, `apps/web/ar/${key}.html`]) {
       const svc = page(rel);
       const faqs = serviceFaqs[key]!;
@@ -371,6 +380,10 @@ describe('structured data hygiene', () => {
     'apps/web/ar/custom-t-shirt-printing.html',
     'apps/web/screen-printing.html',
     'apps/web/ar/screen-printing.html',
+    'apps/web/graphic-design.html',
+    'apps/web/ar/graphic-design.html',
+    'apps/web/garment-design.html',
+    'apps/web/ar/garment-design.html',
     'apps/web/printing-guide.html',
     'apps/web/ar/printing-guide.html',
     'apps/web/terms.html',
@@ -427,6 +440,8 @@ describe('/llms.txt: the machine-readable summary matches the published site', (
       '/terms',
       '/custom-t-shirt-printing',
       '/screen-printing',
+      '/graphic-design',
+      '/garment-design',
       '/color-separation',
       '/shop',
       '/printing-guide',
