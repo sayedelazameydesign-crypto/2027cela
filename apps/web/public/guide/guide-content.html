@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Free T-Shirt Printing Guide - Print to PDF</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm 16mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Helvetica, Arial, sans-serif;
+        color: #1a1a1a;
+        line-height: 1.55;
+        margin: 0;
+      }
+      .page {
+        page-break-after: always;
+        min-height: 255mm;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+      .ph {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 2px solid #0e2a3f;
+        padding-bottom: 8px;
+        margin-bottom: 22px;
+      }
+      .ph .b {
+        font-weight: 700;
+        font-size: 14px;
+        color: #0e2a3f;
+        text-transform: uppercase;
+      }
+      .ph .b small {
+        color: #888;
+        font-weight: 400;
+        margin-left: 6px;
+        font-size: 11px;
+      }
+      .ph .pn {
+        font-size: 11px;
+        color: #999;
+      }
+      .ct {
+        font-size: 32px;
+        font-weight: 800;
+        color: #0e2a3f;
+        line-height: 1.15;
+        margin: 0 0 10px;
+      }
+      .cs {
+        font-size: 15px;
+        color: #555;
+        margin: 0 0 18px;
+      }
+      .st {
+        font-size: 22px;
+        font-weight: 700;
+        color: #0e2a3f;
+        margin: 0 0 6px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #0e2a3f;
+      }
+      .si {
+        font-size: 13px;
+        color: #555;
+        margin: 0 0 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 16px;
+        font-size: 13px;
+      }
+      th {
+        background: #0e2a3f;
+        color: #fff;
+        text-align: left;
+        padding: 8px 10px;
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      td {
+        padding: 9px 10px;
+        border-bottom: 1px solid #e0e0e0;
+        vertical-align: top;
+      }
+      tr:nth-child(even) td {
+        background: #f7f8fa;
+      }
+      td:first-child {
+        font-weight: 700;
+        color: #0e2a3f;
+      }
+      .nb {
+        background: #fff8e6;
+        border-left: 4px solid #e6a700;
+        padding: 10px 14px;
+        margin: 16px 0 0;
+        font-size: 12px;
+        color: #6b4f00;
+        border-radius: 0 4px 4px 0;
+      }
+      .nb strong {
+        color: #4a3500;
+      }
+      .cl {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .cl li {
+        display: flex;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        align-items: flex-start;
+      }
+      .cl li:last-child {
+        border-bottom: none;
+      }
+      .ci {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        border: 2px solid #0e2a3f;
+        border-radius: 50%;
+        margin-top: 2px;
+        position: relative;
+      }
+      .ci::after {
+        content: '';
+        position: absolute;
+        left: 5px;
+        top: 2px;
+        width: 5px;
+        height: 8px;
+        border: solid #0e2a3f;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+      .cl2 {
+        flex: 1;
+      }
+      .cl2 strong {
+        color: #0e2a3f;
+        display: block;
+        font-size: 13px;
+        margin-bottom: 2px;
+      }
+      .cl2 span {
+        color: #555;
+        font-size: 12px;
+      }
+      .cl2 .bad {
+        color: #c00;
+      }
+      .stt th {
+        background: #f0f2f5;
+        text-align: left;
+        padding: 8px 10px;
+        font-weight: 600;
+        color: #333;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .stt td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #e0e0e0;
+        color: #444;
+      }
+      .stt td:first-child {
+        font-weight: 600;
+        color: #0e2a3f;
+      }
+      .ctt th {
+        background: #0e2a3f;
+        color: #fff;
+        text-align: center;
+        padding: 9px 8px;
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .ctt th:first-child {
+        text-align: left;
+      }
+      .ctt td {
+        padding: 9px 8px;
+        border-bottom: 1px solid #e0e0e0;
+        text-align: center;
+        vertical-align: middle;
+      }
+      .ctt td:first-child {
+        text-align: left;
+        font-weight: 600;
+        color: #0e2a3f;
+        background: #f7f8fa;
+      }
+      .ctt tr:nth-child(even) td {
+        background: #fafbfc;
+      }
+      .ctt tr:nth-child(even) td:first-child {
+        background: #f0f2f5;
+      }
+      .ctt .best {
+        color: #0e2a3f;
+        font-weight: 700;
+      }
+      .vb {
+        background: #0e2a3f;
+        color: #fff;
+        padding: 14px 16px;
+        border-radius: 6px;
+        margin: 14px 0 0;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .vb strong {
+        color: #ffd966;
+      }
+      .vb p {
+        margin: 0 0 6px;
+      }
+      .m {
+        display: flex;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        align-items: flex-start;
+      }
+      .m:last-child {
+        border-bottom: none;
+      }
+      .mn {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        background: #c00;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .mt strong {
+        color: #0e2a3f;
+        display: block;
+        margin-bottom: 2px;
+      }
+      .mt span {
+        color: #555;
+      }
+      .csh {
+        font-size: 17px;
+        font-weight: 700;
+        color: #fff;
+        margin: 0 0 10px;
+        padding: 10px 14px;
+        background: #0e2a3f;
+        border-radius: 6px;
+      }
+      .csl {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 12px;
+      }
+      .csl li {
+        display: flex;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        align-items: flex-start;
+      }
+      .csl li:last-child {
+        border-bottom: none;
+      }
+      .csb {
+        flex-shrink: 0;
+        background: #0e2a3f;
+        color: #fff;
+        padding: 3px 9px;
+        border-radius: 3px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .cst {
+        flex: 1;
+        color: #333;
+      }
+      .cst strong {
+        color: #0e2a3f;
+      }
+      .cslk {
+        display: inline-block;
+        margin-top: 6px;
+        color: #0e2a3f;
+        text-decoration: underline;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .csn {
+        background: #eef5ff;
+        border-left: 4px solid #2563eb;
+        padding: 10px 14px;
+        font-size: 12px;
+        color: #1e3a8a;
+        border-radius: 0 4px 4px 0;
+        margin-top: 12px;
+      }
+      .csn strong {
+        color: #1e40af;
+      }
+      .fb {
+        margin-top: 16px;
+        padding-top: 10px;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+        color: #888;
+        display: flex;
+        justify-content: space-between;
+      }
+      .sh {
+        font-size: 15px;
+        font-weight: 700;
+        color: #0e2a3f;
+        margin: 20px 0 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="ph">
+        <div class="b">Celia Print <small>CAIRO, EGYPT</small></div>
+        <div class="pn">Page 01 / 04</div>
+      </div>
+      <h1 class="ct">Free T-Shirt<br />Printing Guide</h1>
+      <p class="cs">
+        Screen printing. DTF. DTG. Vinyl. Which one fits your project? A 4-page practical guide for
+        anyone ordering or preparing a printed garment.
+      </p>
+      <p style="font-size: 13px; color: #555; margin: 0 0 14px">
+        <strong>Who this is for:</strong> designers, merch managers, team captains, business owners,
+        and anyone ordering printed T-shirts, hoodies, or workwear. No prior printing knowledge
+        needed.
+      </p>
+      <h2 style="font-size: 16px; font-weight: 700; color: #0e2a3f; margin: 0 0 8px">
+        The 4 techniques explained
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Technique</th>
+            <th>How it works</th>
+            <th>Best for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Screen Printing</strong></td>
+            <td>
+              Ink pushed through a fine mesh screen onto the fabric, one color at a time. Each color
+              needs its own screen. The ink sits on top of the fabric and cures with heat.
+            </td>
+            <td>
+              Larger runs (25+ pcs) of one design. 1-4 spot colors. Bold, opaque prints with the
+              lowest per-piece cost at volume. Streetwear drops, team apparel, event merch.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>DTF</strong><br /><span style="font-size: 11px; color: #888"
+                >Direct to Film</span
+              >
+            </td>
+            <td>
+              Design printed onto a special PET film, powdered with adhesive, then heat-pressed onto
+              the garment. Colors come from CMYK + white ink.
+            </td>
+            <td>
+              Small runs (even 1 pc). Full-color detail and photo-like artwork. Works on cotton,
+              polyester, blends, and dark garments. Best when you need color detail with a low
+              minimum.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>DTG</strong><br /><span style="font-size: 11px; color: #888"
+                >Direct to Garment</span
+              >
+            </td>
+            <td>
+              A print head sprays ink directly onto the fabric. The ink soaks into cotton and cures
+              with heat. A pre-treatment may be applied first.
+            </td>
+            <td>
+              Small runs (1-20 pcs). Full-color artwork on cotton. Soft hand-feel since ink goes
+              into the fabric. Best for detailed designs, one-offs, and artist tees.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Vinyl / HTV</strong><br /><span style="font-size: 11px; color: #888"
+                >Heat Transfer Vinyl</span
+              >
+            </td>
+            <td>
+              Design cut from colored vinyl, weeded (excess removed), then heat-pressed onto the
+              garment. Each color is a separate vinyl layer.
+            </td>
+            <td>
+              Single-color logos, names, numbers, and simple text. Good for uniforms, one-off
+              pieces, designs with 1-3 flat colors. Fast and clean for small text.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="nb">
+        <strong>Rule of thumb:</strong> 1 piece + full color &rarr; DTG or DTF. 50+ pieces + 1-4
+        flat colors &rarr; Screen printing. Names/numbers on uniforms &rarr; Vinyl. When in doubt,
+        send us the idea and we will tell you honestly which technique fits.
+      </div>
+      <div class="fb">
+        <span>Celia Print &middot; Cairo, Egypt</span
+        ><span>Free T-Shirt Printing Guide &middot; Page 01</span>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="ph">
+        <div class="b">Celia Print <small>CAIRO, EGYPT</small></div>
+        <div class="pn">Page 02 / 04</div>
+      </div>
+      <h2 class="st">How to Prep Your Artwork</h2>
+      <p class="si">
+        A good file means a good print. These are the six things that matter most before you send a
+        design to a printer.
+      </p>
+      <ul class="cl">
+        <li>
+          <div class="ci"></div>
+          <div class="cl2">
+            <strong>File format</strong
+            ><span
+              >Use <strong>PDF</strong> (preferred), AI, or EPS.
+              <span class="bad">Avoid JPG or PNG for the final print file</span> — they compress and
+              lose detail. Keep a vector or layered source file (AI, EPS, or layered PSD) as your
+              master copy.</span
+            >
+          </div>
+        </li>
+        <li>
+          <div class="ci"></div>
+          <div class="cl2">
+            <strong>Resolution</strong
+            ><span
+              ><strong>300 DPI minimum</strong> at the final print size for any raster artwork.
+              <span class="bad">72 DPI web images will print blurry</span> — they look fine on
+              screen but pixelate on fabric. Vector artwork is resolution-independent and
+              preferred.</span
+            >
+          </div>
+        </li>
+        <li>
+          <div class="ci"></div>
+          <div class="cl2">
+            <strong>Color mode</strong
+            ><span
+              >Use <strong>CMYK</strong> for process printing (DTF, DTG, simulated-process screen
+              printing). <span class="bad">Do not send RGB files</span> — colors shift and come out
+              dull on fabric. For spot-color screen printing, use Pantone (PMS) spot colors or named
+              spot layers.</span
+            >
+          </div>
+        </li>
+        <li>
+          <div class="ci"></div>
+          <div class="cl2">
+            <strong>Bleed</strong
+            ><span
+              >For full-bleed prints (color goes to the edge of the garment), add
+              <strong>3 mm bleed</strong> beyond the cut edge — the printer needs extra area to
+              avoid white edges. For designs inside the garment, no bleed is needed.</span
+            >
+          </div>
+        </li>
+        <li>
+          <div class="ci"></div>
+          <div class="cl2">
+            <strong>Text — outline it</strong
+            ><span
+              >Convert all text to curves/outlines before sending.
+              <span class="bad">Embedded fonts can disappear or substitute</span> on the printer's
+              system. In Illustrator: select text &rarr; Create Outlines (Shift+Ctrl/Cmd+O). Keep a
+              saved copy with live text in case you need to edit later.</span
+            >
+          </div>
+        </li>
+        <li>
+          <div class="ci"></div>
+          <div class="cl2">
+            <strong>Size the art correctly</strong
+            ><span
+              >Build the file at the actual print size (mm or inches) — not a tiny web-sized file
+              scaled up. Typical full front: ~300-400 mm wide. Full back: up to ~450 mm. Ask for
+              garment dimensions if you're unsure.</span
+            >
+          </div>
+        </li>
+      </ul>
+      <h2 class="sh">Quick spec reference</h2>
+      <table class="stt">
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Requirement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>File format</td>
+            <td>PDF (preferred), AI, or EPS — vector if possible</td>
+          </tr>
+          <tr>
+            <td>Resolution</td>
+            <td>300 DPI minimum (raster) — vector needs no DPI</td>
+          </tr>
+          <tr>
+            <td>Color mode</td>
+            <td>CMYK for process — Pantone/spot for screen print color separation</td>
+          </tr>
+          <tr>
+            <td>Bleed</td>
+            <td>3 mm on all sides for full-bleed designs</td>
+          </tr>
+          <tr>
+            <td>Text</td>
+            <td>Converted to outlines/curves — no embedded fonts</td>
+          </tr>
+          <tr>
+            <td>Art size</td>
+            <td>Build at actual print size, not web dimensions</td>
+          </tr>
+          <tr>
+            <td>What to send</td>
+            <td>One print-ready PDF + any layered source file if you have it</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 14px; font-size: 12px; color: #888">
+        <strong>Not sure if your file is print-ready?</strong> Send it to us before you order —
+        we'll tell you honestly what it needs. Nothing is stored on this site.
+      </div>
+      <div class="fb">
+        <span>Celia Print &middot; Cairo, Egypt</span
+        ><span>Free T-Shirt Printing Guide &middot; Page 02</span>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="ph">
+        <div class="b">Celia Print <small>CAIRO, EGYPT</small></div>
+        <div class="pn">Page 03 / 04</div>
+      </div>
+      <h2 class="st">Comparison Table</h2>
+      <p class="si">
+        Side-by-side: what each technique costs, who it's for, and what to expect. Approximate
+        ranges — real numbers are confirmed per order.
+      </p>
+      <table class="ctt">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Screen Printing</th>
+            <th>DTF</th>
+            <th>DTG</th>
+            <th>Vinyl / HTV</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Minimum quantity</td>
+            <td class="best">10-25 pcs</td>
+            <td class="best">1 pc</td>
+            <td class="best">1 pc</td>
+            <td class="best">1</td>
+          </tr>
+          <tr>
+            <td>Cost per piece (50+ pcs)</td>
+            <td class="best">$2 - $5</td>
+            <td>$4 - $8</td>
+            <td>$8 - $15</td>
+            <td>$3 - $6</td>
+          </tr>
+          <tr>
+            <td>Max colors</td>
+            <td>4-6 (spot)</td>
+            <td class="best">Unlimited (CMYK)</td>
+            <td class="best">Unlimited (CMYK)</td>
+            <td>1-3</td>
+          </tr>
+          <tr>
+            <td>Detail level</td>
+            <td>Medium</td>
+            <td class="best">High</td>
+            <td class="best">Very High</td>
+            <td>Low</td>
+          </tr>
+          <tr>
+            <td>Production time (50 pcs)</td>
+            <td>2-3 days</td>
+            <td>1-2 days</td>
+            <td>1-2 days</td>
+            <td class="best">1 day</td>
+          </tr>
+          <tr>
+            <td>Wash durability (50+ washes)</td>
+            <td class="gr">&#9733;&#9733;&#9733;&#9733;&#9733;</td>
+            <td class="gr">&#9733;&#9733;&#9733;&#9733;</td>
+            <td class="gr">&#9733;&#9733;&#9733;</td>
+            <td class="gr">&#9733;&#9733;&#9733;&#9733;</td>
+          </tr>
+          <tr>
+            <td>Hand feel</td>
+            <td>Slightly raised</td>
+            <td>Slight film layer</td>
+            <td>Soft (inks into fabric)</td>
+            <td>Smooth, slightly raised</td>
+          </tr>
+          <tr>
+            <td>Dark garments</td>
+            <td>Needs white underbase</td>
+            <td class="best">Excellent</td>
+            <td>Good (may show through)</td>
+            <td>Works on any color</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="vb">
+        <p>
+          <strong>How to read this table:</strong> No single technique is "best" — each solves a
+          different problem.
+        </p>
+        <p>
+          <strong>Choose Screen Printing</strong> when you need 25+ pieces of the same design with
+          1-4 flat colors and the lowest per-piece cost at volume.
+        </p>
+        <p>
+          <strong>Choose DTF</strong> when you need full-color detail on any fabric, including dark
+          garments, and you want a low minimum.
+        </p>
+        <p>
+          <strong>Choose DTG</strong> when you need full-color detail on cotton for a small run or a
+          single custom piece.
+        </p>
+        <p>
+          <strong>Choose Vinyl / HTV</strong> when you need crisp names, numbers, logos, or simple
+          text on uniforms and one-off pieces.
+        </p>
+      </div>
+      <div class="fb">
+        <span>Celia Print &middot; Cairo, Egypt</span
+        ><span>Free T-Shirt Printing Guide &middot; Page 03</span>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="ph">
+        <div class="b">Celia Print <small>CAIRO, EGYPT</small></div>
+        <div class="pn">Page 04 / 04</div>
+      </div>
+      <h2 class="st">Common Mistakes + Color Separation</h2>
+      <p class="si">
+        Five mistakes that ruin a print — and when your design actually needs professional color
+        separation files.
+      </p>
+      <h2 class="sh" style="margin-top: 16px">5 mistakes that ruin a print</h2>
+      <div class="m">
+        <div class="mn">1</div>
+        <div class="mt">
+          <strong>Sending an RGB file</strong
+          ><span
+            >RGB is for screens, not fabric. Colors come out dull and washed out. Always convert to
+            CMYK before sending — or send a vector PDF if possible.</span
+          >
+        </div>
+      </div>
+      <div class="m">
+        <div class="mn">2</div>
+        <div class="mt">
+          <strong>Using 72 DPI web-resolution artwork</strong
+          ><span
+            >A file that looks sharp on your phone will print blurry on a T-shirt. Always work at
+            300 DPI at the actual print size, or use vector artwork throughout.</span
+          >
+        </div>
+      </div>
+      <div class="m">
+        <div class="mn">3</div>
+        <div class="mt">
+          <strong>Not outlining the text</strong
+          ><span
+            >Fonts that aren't installed on the printer's computer will substitute or disappear.
+            Convert all text to outlines (curves) before sending — but keep a saved copy with live
+            text.</span
+          >
+        </div>
+      </div>
+      <div class="m">
+        <div class="mn">4</div>
+        <div class="mt">
+          <strong>No bleed on a full-bleed design</strong
+          ><span
+            >A design meant to go to the edge of the garment with no bleed will show a thin white
+            line around the edge after cutting. Always add 3 mm bleed for full-bleed artwork.</span
+          >
+        </div>
+      </div>
+      <div class="m">
+        <div class="mn">5</div>
+        <div class="mt">
+          <strong>Too many spot colors for screen printing</strong
+          ><span
+            >Each spot color needs its own screen — and its own setup fee. Designs with more than
+            4-6 spot colors get expensive fast. For complex multi-color designs, consider CMYK
+            process or DTF instead.</span
+          >
+        </div>
+      </div>
+      <h2 class="sh" style="margin-top: 16px">What is color separation?</h2>
+      <div class="csh">Press-ready color separation for screen printers</div>
+      <ul class="csl">
+        <li>
+          <div class="csb">What it is</div>
+          <div class="cstx">
+            <strong
+              >A set of print-ready films — one per color — that a screen printing shop uses to burn
+              screens.</strong
+            >
+            Each color in your design becomes a separate layer (a "screen") that gets printed one at
+            a time.
+          </div>
+        </li>
+        <li>
+          <div class="csb">When you need it</div>
+          <div class="cstx">
+            <strong
+              >When your design has multiple flat (spot) colors and you're ordering screen
+              printing.</strong
+            >
+            You need a separate film for each color — spot colors, not CMYK process. For process
+            color (photographic, full-color), you need simulated-process or CMYK separation.
+          </div>
+        </li>
+        <li>
+          <div class="csb">What you get</div>
+          <div class="cstx">
+            <strong
+              >One high-resolution film per color, at the correct print size, in the correct color
+              mode, with registration marks.</strong
+            >
+            Ready to hand to any screen printing shop — no reworking, no back-and-forth on file
+            specs.
+          </div>
+        </li>
+        <li>
+          <div class="csb">DTF file prep</div>
+          <div class="cstx">
+            <strong
+              >For DTF orders, we also prepare the print file: CMYK + white-channel file at 300 DPI,
+              sized to the print area, with proper color profile.</strong
+            >
+            This goes directly to the DTF printer — no manual prep needed on your end.
+          </div>
+        </li>
+        <li>
+          <div class="csb">Vector redraw</div>
+          <div class="cstx">
+            <strong>A low-res or raster design can be redrawn into clean vector artwork</strong> —
+            properly separated, with each color as a clean path, ready for separation or direct
+            print.
+          </div>
+        </li>
+      </ul>
+      <div class="csn">
+        <strong>For print shops worldwide:</strong> We provide press-ready color separation files at
+        fixed USD prices — spot colors $15, simulated/CMYK $20-25, DTF prep $15. First separation is
+        free. Delivery in 12-24 hours.
+        <span class="cslk">More details on the Color Separation page &rarr; /color-separation</span>
+      </div>
+      <div style="margin-top: 14px; font-size: 12px; color: #888">
+        The full guide and all prices are also available in the
+        <span class="cslk">Digital Shop &rarr; /shop</span> — ready-made designs and print-prep
+        bundles.
+      </div>
+      <div class="fb">
+        <span>Celia Print &middot; Cairo, Egypt</span
+        ><span>Free T-Shirt Printing Guide &middot; Page 04</span>
+      </div>
+    </div>
+  </body>
+</html>

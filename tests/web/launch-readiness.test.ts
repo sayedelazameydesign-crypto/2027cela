@@ -38,6 +38,8 @@ const SITE_FILES = [
   'apps/web/ar/shop.html',
   'apps/web/public/robots.txt',
   'apps/web/public/sitemap.xml',
+  'apps/web/printing-guide.html',
+  'apps/web/ar/printing-guide.html',
 ] as const;
 
 const PAGES: { file: string; path: string }[] = [
@@ -56,6 +58,8 @@ const PAGES: { file: string; path: string }[] = [
   { file: 'apps/web/ar/color-separation.html', path: '/ar/color-separation' },
   { file: 'apps/web/shop.html', path: '/shop' },
   { file: 'apps/web/ar/shop.html', path: '/ar/shop' },
+  { file: 'apps/web/printing-guide.html', path: '/printing-guide' },
+  { file: 'apps/web/ar/printing-guide.html', path: '/ar/printing-guide' },
 ];
 
 const LAUNCH_ORIGIN = siteConfig.origin;
@@ -339,6 +343,9 @@ describe('canonical / sitemap / robots consistency', () => {
       for (const url of siteUrls(content)) {
         if (url.startsWith('https://wa.me/')) {
           expect(url, `${file}: ${url}`).toContain(`/${OPERATOR_WHATSAPP_DIGITS}`);
+          continue;
+        }
+        if (url.startsWith('https://formbold.com/')) {
           continue;
         }
         expect(new URL(url).origin, `${file}: ${url}`).toBe(LAUNCH_ORIGIN);
