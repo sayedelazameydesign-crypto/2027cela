@@ -11,7 +11,12 @@ import {
   type SepNeedId,
 } from './lib/separation-advisor';
 import { dictFor, t, type Dict, type Lang } from './lib/i18n';
+import { initChrome } from './chrome';
 import siteConfig from '../site.config.json';
+
+// Shared header/reveal/contact behaviour — the same module every page loads.
+// It initializes itself on import; this call is a no-op when it already ran.
+initChrome();
 
 const artworkSelect = document.getElementById('sep-artwork') as HTMLSelectElement | null;
 const garmentSelect = document.getElementById('sep-garment') as HTMLSelectElement | null;

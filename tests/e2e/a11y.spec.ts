@@ -13,8 +13,20 @@ test.beforeEach(async ({ page }) => {
 const PAGES = [
   { path: '/', label: 'EN home' },
   { path: '/ar/', label: 'AR home' },
+  { path: '/shop', label: 'EN shop' },
+  { path: '/ar/shop', label: 'AR shop' },
+  { path: '/color-separation', label: 'EN color separation' },
+  { path: '/ar/color-separation', label: 'AR color separation' },
+  { path: '/custom-t-shirt-printing', label: 'EN custom t-shirt printing' },
+  { path: '/ar/custom-t-shirt-printing', label: 'AR custom t-shirt printing' },
+  { path: '/screen-printing', label: 'EN screen printing' },
+  { path: '/ar/screen-printing', label: 'AR screen printing' },
+  { path: '/printing-guide', label: 'EN printing guide' },
+  { path: '/ar/printing-guide', label: 'AR printing guide' },
   { path: '/privacy', label: 'EN privacy' },
   { path: '/ar/privacy', label: 'AR privacy' },
+  { path: '/terms', label: 'EN terms' },
+  { path: '/ar/terms', label: 'AR terms' },
   { path: '/404.html', label: '404 page' },
 ] as const;
 

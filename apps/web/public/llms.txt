@@ -5,13 +5,9 @@
 
 Celia Print (سيليا برنت) is a Cairo-based studio combining garment graphic design and garment printing under one point of contact. The website is bilingual: English (LTR) at the root and Arabic (RTL) under `/ar/`.
 
-## Services
+Garment-printing prices, minimum quantities, and production timelines are never published on the website — every garment order is confirmed individually with the customer in writing before production. The fixed USD prices below apply only to digital items: color-separation files, DTF file preparation, and the ready-made designs in the digital shop.
 
-- Garment graphic design — custom artwork, logos, and full front/back/sleeve designs for clothing; existing customer artwork is reviewed honestly before printing. (تصميم جرافيك للملابس)
-- Garment printing — screen printing, DTF, vinyl, plastisol, foam, rubber, and water-based printing on t-shirts, hoodies, workwear, and more. (طباعة الملابس)
-- Business, team, and event orders — matching garments for companies, teams, and events in Cairo. (طلبات الشركات والفرق والفعاليات)
-- Color separation for screen printers worldwide — press-ready AI/EPS/PSD files with Pantone spot layers, underbase, halftones, and per-screen PDF proofs at fixed USD prices (spot $15, simulated/CMYK $20–$25, DTF prep $15), delivered in 12–24 hours; the first separation is free for new print shops. (فصل ألوان جاهز للمكبس)
-- Ready-made digital designs — pre-separated badges, complete kids' models, and a 20-pattern halftone pack ($9–$39) with original production files and a commercial license. (تصاميم رقمية جاهزة)
+<!--include:catalog-->
 
 ## Print techniques
 
@@ -41,6 +37,11 @@ The available techniques are screen printing (سلك سكرين), DTF, vinyl (ف
 - Screen printing (English): __SITE_ORIGIN__/screen-printing — Arabic: __SITE_ORIGIN__/ar/screen-printing
 - Color separation (English): __SITE_ORIGIN__/color-separation — Arabic: __SITE_ORIGIN__/ar/color-separation
 - Digital designs shop (English): __SITE_ORIGIN__/shop — Arabic: __SITE_ORIGIN__/ar/shop
+- Free printing guide (English): __SITE_ORIGIN__/printing-guide — Arabic: __SITE_ORIGIN__/ar/printing-guide
+
+## Structured data
+
+Every page publishes schema.org JSON-LD: `Organization`/`LocalBusiness` on the homepages, `ItemList` with `Product` and `Offer` on the shop, `Service` with `Offer` on the color-separation page, `Service` and `FAQPage` on the custom-printing and screen-printing pages, `WebPage` on the guide and legal pages, and `BreadcrumbList` on the inner pages.
 
 ## Contact
 

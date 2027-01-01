@@ -720,11 +720,11 @@ summary:focus-visible {
   outline: 3px solid var(--accent-on-dark);
   outline-offset: 3px;
 }
-:not(.hero, .side-panel, #work, .site-footer, #quote-dialog) a:focus-visible,
-:not(.hero, .side-panel, #work, .site-footer, #quote-dialog) button:focus-visible,
-:not(.hero, .side-panel, #work, .site-footer, #quote-dialog) input:focus-visible,
-:not(.hero, .side-panel, #work, .site-footer, #quote-dialog) select:focus-visible,
-:not(.hero, .side-panel, #work, .site-footer, #quote-dialog) textarea:focus-visible {
+:not(.hero, .page-hero, .side-panel, #work, .site-footer, #quote-dialog) a:focus-visible,
+:not(.hero, .page-hero, .side-panel, #work, .site-footer, #quote-dialog) button:focus-visible,
+:not(.hero, .page-hero, .side-panel, #work, .site-footer, #quote-dialog) input:focus-visible,
+:not(.hero, .page-hero, .side-panel, #work, .site-footer, #quote-dialog) select:focus-visible,
+:not(.hero, .page-hero, .side-panel, #work, .site-footer, #quote-dialog) textarea:focus-visible {
   outline-color: var(--accent);
 }
 

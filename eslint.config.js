@@ -62,8 +62,8 @@ module.exports = tseslint.config(
     },
   },
   {
-    // Standalone CI helper scripts (plain Node, no tsconfig project).
-    files: ['.github/scripts/**/*.mjs'],
+    // Standalone Node scripts (plain Node, no tsconfig project).
+    files: ['.github/scripts/**/*.mjs', 'scripts/**/*.mjs'],
     languageOptions: {
       globals: { ...globals.node },
     },

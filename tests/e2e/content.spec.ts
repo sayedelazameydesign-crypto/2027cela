@@ -49,3 +49,66 @@ test('discovery metadata: og:site_name, hero preload, enriched Organization', as
   expect(org).toContain('Screen printing');
   expect(org).toContain('Garment graphic design');
 });
+
+test('shop: every card states the outcome and what the buyer receives', async ({ page }) => {
+  await page.goto('/shop');
+  await expect(page.locator('h1')).toHaveText(
+    'Press-ready designs that print right the first time',
+  );
+  await expect(page.locator('.product-card')).toHaveCount(9);
+  await expect(page.locator('.product-card .product-outcome')).toHaveCount(9);
+  await expect(page.locator('.product-card .deliverables')).toHaveCount(9);
+  // The first card lists the formats, the spot colors, the underbase, and the license.
+  const first = page.locator('.product-card').first();
+  await expect(first.locator('.deliverables dt')).toHaveText([
+    'File formats',
+    'Spot colors',
+    'Underbase',
+    'License',
+  ]);
+  await expect(first.locator('.deliverables dd').first()).toHaveText('AI · EPS · SVG');
+  await expect(first.locator('.product-price')).toHaveText('$15');
+  // The order button carries the published price in the pre-filled message.
+  await expect(first.locator('a.btn')).toHaveAttribute('href', /text=.*%2415.*/);
+});
+
+test('color separation: every price card lists the formats and the screen count', async ({
+  page,
+}) => {
+  await page.goto('/color-separation');
+  await expect(page.locator('h1')).toHaveText(
+    'Separations that burn clean and print right the first time',
+  );
+  await expect(page.locator('.price-card')).toHaveCount(4);
+  await expect(page.locator('.price-card .deliverables')).toHaveCount(4);
+  await expect(page.locator('.price-card').first().locator('.price')).toHaveText('$15');
+  await expect(page.locator('.price-card').first().locator('.deliverables dt')).toHaveText([
+    'File formats',
+    'Resolution',
+    'Color channels',
+    'Underbase',
+    'Proof',
+  ]);
+});
+
+test('custom t-shirt printing: the quote inputs and the deliverables are visible', async ({
+  page,
+}) => {
+  await page.goto('/custom-t-shirt-printing');
+  await expect(page.locator('h1')).toContainText('Your design, printed right');
+  await expect(
+    page.getByRole('heading', { name: 'What we need from you to quote accurately' }),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What you get' })).toBeVisible();
+  await expect(page.getByText('300 DPI at the final print size')).toBeVisible();
+  // No garment price is published on the page.
+  await expect(page.locator('main')).not.toContainText('$');
+});
+
+test('Arabic sales pages mirror the English structure', async ({ page }) => {
+  await page.goto('/ar/shop');
+  await expect(page.locator('.product-card')).toHaveCount(9);
+  await expect(page.locator('.product-card .deliverables')).toHaveCount(9);
+  await page.goto('/ar/custom-t-shirt-printing');
+  await expect(page.getByRole('heading', { name: 'ما الذي تستلمه' })).toBeVisible();
+});

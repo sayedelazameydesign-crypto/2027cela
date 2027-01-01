@@ -14,43 +14,14 @@ import {
 import { MAX_SUGGESTIONS, recommendTechniques } from './lib/advisor';
 import { mailtoUrl, whatsappUrl } from './lib/whatsapp';
 import { dictFor, t, type Dict, type Lang } from './lib/i18n';
-import siteConfig from '../site.config.json';
+import { CONTACT_EMAIL, initChrome, WHATSAPP_NUMBER } from './chrome';
 
-// Public contact values (embedded in the bundle, so they are NOT secrets).
-// apps/web/site.config.json is the single source for the static HTML, JSON-LD,
-// sitemap/robots output, and these runtime defaults. A VITE_* build variable,
-// when present (including explicitly empty), overrides the config value:
-// empty disables that channel instead of silently falling back to a default.
-const WHATSAPP_NUMBER: string = (
-  import.meta.env.VITE_WHATSAPP_NUMBER ?? siteConfig.whatsappNumber
-).replace(/\D/g, '');
-const CONTACT_EMAIL: string = (import.meta.env.VITE_CONTACT_EMAIL ?? siteConfig.email).trim();
-
-/** Keep static WhatsApp/email anchors in sync with the effective build config. */
-function syncStaticContactLinks(): void {
-  document.querySelectorAll<HTMLAnchorElement>('[data-whatsapp-link]').forEach((a) => {
-    if (WHATSAPP_NUMBER.length < 7) {
-      a.hidden = true;
-      a.removeAttribute('href');
-      a.setAttribute('aria-disabled', 'true');
-    } else {
-      a.href = `https://wa.me/${WHATSAPP_NUMBER}`;
-      a.removeAttribute('aria-disabled');
-    }
-  });
-  document.querySelectorAll<HTMLAnchorElement>('[data-contact-email]').forEach((a) => {
-    if (!CONTACT_EMAIL) {
-      a.hidden = true;
-      a.removeAttribute('href');
-      a.setAttribute('aria-disabled', 'true');
-    } else {
-      a.href = `mailto:${CONTACT_EMAIL}`;
-      if (a.textContent.includes('@')) a.textContent = CONTACT_EMAIL;
-      a.removeAttribute('aria-disabled');
-    }
-  });
-}
-syncStaticContactLinks();
+// Shared header/reveal/contact behaviour — the same module the sub-pages load.
+// It initializes itself on import; this call keeps the intent explicit and is
+// a no-op when the module already ran. The effective contact values live with
+// it, so the form and the static anchors can never disagree about a disabled
+// channel.
+initChrome();
 
 const lang: Lang = document.documentElement.lang.startsWith('ar') ? 'ar' : 'en';
 const dict: Dict = dictFor(lang);
@@ -375,27 +346,6 @@ btnCopy.addEventListener('click', () => {
   void copySummary();
 });
 
-// ---------- Scroll reveal & service shortcuts ----------
-// Progressive enhancement: everything is fully visible without JS. Adding
-// .reveal-on here only enables the hidden start state for .reveal items,
-// which the observer then animates in (CSS honors prefers-reduced-motion).
-const revealEls = document.querySelectorAll<HTMLElement>('.reveal');
-if (revealEls.length > 0 && 'IntersectionObserver' in window) {
-  document.documentElement.classList.add('reveal-on');
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.12 },
-  );
-  revealEls.forEach((node) => io.observe(node));
-}
-
 // ---------- Work gallery: garment filters & image lightbox ----------
 // Progressive enhancement: without JS every work card stays visible and the
 // images are plain <picture> elements inside inert buttons. Filtering uses
@@ -465,70 +415,3 @@ document.querySelectorAll<HTMLAnchorElement>('[data-garment-set]').forEach((link
     if (value) garmentInput.value = value;
   });
 });
-
-// ---------- Header & navigation polish ----------
-// Progressive enhancement: the header and all links work without JS; this adds
-// the mobile disclosure, a scrolled elevation state, and an active-section cue.
-const header = document.querySelector<HTMLElement>('.site-header');
-const primaryNav = document.getElementById('primary-nav');
-const navToggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
-
-function closeNav(returnFocus = false): void {
-  if (!navToggle || !primaryNav) return;
-  navToggle.setAttribute('aria-expanded', 'false');
-  primaryNav.classList.remove('is-open');
-  if (returnFocus) navToggle.focus();
-}
-
-navToggle?.addEventListener('click', () => {
-  if (!primaryNav) return;
-  const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
-  navToggle.setAttribute('aria-expanded', String(!isOpen));
-  primaryNav.classList.toggle('is-open', !isOpen);
-});
-
-primaryNav?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
-  link.addEventListener('click', () => closeNav());
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && navToggle?.getAttribute('aria-expanded') === 'true') {
-    closeNav(true);
-  }
-});
-
-window.addEventListener('resize', () => {
-  if (window.innerWidth > 900) closeNav();
-});
-
-if (header) {
-  const updateHeader = (): void => {
-    header.classList.toggle('is-scrolled', window.scrollY > 12);
-  };
-  updateHeader();
-  window.addEventListener('scroll', updateHeader, { passive: true });
-}
-
-// Highlight the section currently in view in the desktop/mobile navigation.
-const sectionLinks = Array.from(
-  document.querySelectorAll<HTMLAnchorElement>('#primary-nav a[href^="#"]'),
-);
-const watchedSections = sectionLinks
-  .map((link) => document.querySelector<HTMLElement>(link.getAttribute('href') ?? ''))
-  .filter((node): node is HTMLElement => node !== null);
-
-if (watchedSections.length > 0 && 'IntersectionObserver' in window) {
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const id = `#${entry.target.id}`;
-        sectionLinks.forEach((link) => {
-          link.classList.toggle('is-active', link.getAttribute('href') === id);
-        });
-      }
-    },
-    { rootMargin: '-25% 0px -60% 0px', threshold: 0 },
-  );
-  watchedSections.forEach((section) => sectionObserver.observe(section));
-}

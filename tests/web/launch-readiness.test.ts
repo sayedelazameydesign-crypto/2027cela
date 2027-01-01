@@ -1,8 +1,14 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { mailtoUrl, whatsappUrl } from '../../apps/web/src/lib/whatsapp';
 import { validateLead } from '../../apps/web/src/lib/lead';
 import { t } from '../../apps/web/src/lib/i18n';
+import { orderTokens } from '../../apps/web/src/lib/catalog';
+import { chromeTokens } from '../../apps/web/src/lib/layout';
+import { separationPricesMarkup, shopProductsMarkup } from '../../apps/web/src/lib/render';
+import { pageSchema } from '../../apps/web/src/lib/schema';
 import en from '../../apps/web/src/i18n/en.json';
 import siteConfig from '../../apps/web/site.config.json';
 
@@ -81,8 +87,61 @@ function readRawFile(file: string): string {
   return readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
 }
 
+/**
+ * Shared page chrome (apps/web/partials/*.html). The build injects these
+ * through the <!--include:header--> / <!--include:float--> / <!--include:footer-->
+ * markers; the checks below resolve them the same way, so they assert on
+ * the markup the site actually ships.
+ */
+const PARTIALS = {
+  en: {
+    header: readRawFile('apps/web/partials/header.en.html'),
+    float: readRawFile('apps/web/partials/float.en.html'),
+    footer: readRawFile('apps/web/partials/footer.en.html'),
+  },
+  ar: {
+    header: readRawFile('apps/web/partials/header.ar.html'),
+    float: readRawFile('apps/web/partials/float.ar.html'),
+    footer: readRawFile('apps/web/partials/footer.ar.html'),
+  },
+} as const;
+
+/** Inline the shared chrome exactly like the Vite build does. */
+function resolvePartials(content: string, file: string): string {
+  const chrome = chromeTokens(file.replace(/^apps\/web\//, ''));
+  const set = PARTIALS[chrome.isAr ? 'ar' : 'en'];
+  const withChrome = content
+    .replace('<!--include:header-->', () => set.header)
+    .replace('<!--include:float-->', () => set.float)
+    .replace('<!--include:footer-->', () => set.footer);
+  // The shop catalog and the separation price cards are rendered from the
+  // shared catalog at build time, so the fixture resolves them the same way.
+  const lang = chrome.isAr ? 'ar' : 'en';
+  const withCatalog = withChrome
+    .replace('<!--include:products-->', () => shopProductsMarkup(lang))
+    .replace('<!--include:prices-->', () => separationPricesMarkup(lang));
+  return injectSchema(withCatalog, chrome);
+}
+
+/** The JSON-LD blocks the build injects through the <!--include:schema--> marker. */
+function injectSchema(content: string, chrome: ReturnType<typeof chromeTokens>): string {
+  const blocks = pageSchema({
+    origin: LAUNCH_ORIGIN.replace(/\/+$/, ''),
+    route: chrome.route,
+    lang: chrome.isAr ? 'ar' : 'en',
+  });
+  const markup = blocks
+    .map(
+      (block) =>
+        `<script type="application/ld+json">\n${JSON.stringify(block, null, 2).replace(/</g, '\\u003c')}\n</script>`,
+    )
+    .join('\n\n');
+  return content.replace('<!--include:schema-->', () => markup);
+}
+
 /** Site HTML/public files are templates: __TOKEN__ placeholders are resolved from site.config.json at build time. */
-function renderSiteTemplate(content: string): string {
+function renderSiteTemplate(content: string, file = ''): string {
+  const chrome = chromeTokens(file.replace(/^apps\/web\//, ''));
   const values: Record<string, string> = {
     __SITE_ORIGIN__: LAUNCH_ORIGIN.replace(/\/+$/, ''),
     __CONTACT_EMAIL__: OPERATOR_EMAIL,
@@ -90,6 +149,10 @@ function renderSiteTemplate(content: string): string {
     __WHATSAPP_DISPLAY__: OPERATOR_WHATSAPP_DISPLAY,
     __WHATSAPP_URL__:
       OPERATOR_WHATSAPP_DIGITS.length >= 7 ? `https://wa.me/${OPERATOR_WHATSAPP_DIGITS}` : '#',
+    __ROOT__: chrome.root,
+    __HOME__: chrome.home,
+    __LANG_HREF__: chrome.langHref,
+    ...orderTokens(),
   };
   return content.replace(/__[A-Z0-9_]+__/g, (token) => {
     if (!(token in values)) throw new Error(`Unknown site config token ${token} in test template`);
@@ -98,7 +161,12 @@ function renderSiteTemplate(content: string): string {
 }
 
 function readSiteFile(file: string): string {
-  return renderSiteTemplate(readRawFile(file));
+  const raw = readRawFile(file);
+  if (!file.endsWith('.html')) return renderSiteTemplate(raw, file);
+  // Collapse whitespace: HTML collapses runs of whitespace when rendered, and
+  // the source is re-wrapped by the formatter, so the assertions below must
+  // not depend on where a line happens to break.
+  return renderSiteTemplate(resolvePartials(raw, file), file).replace(/\s+/g, ' ');
 }
 
 interface OrganizationLd {
@@ -326,14 +394,19 @@ describe('canonical / sitemap / robots consistency', () => {
       expect(raw, file).not.toContain(OPERATOR_WHATSAPP_DISPLAY);
     }
 
-    const main = readRawFile('apps/web/src/main.ts');
-    expect(main).toContain('siteConfig.whatsappNumber');
-    expect(main).toContain('siteConfig.email');
-    expect(main).not.toContain(OPERATOR_WHATSAPP_DIGITS);
-    expect(main).not.toContain(OPERATOR_EMAIL);
-    // Empty explicitly-set VITE_* values must not fall back with || to a literal default.
-    expect(main).not.toContain('VITE_WHATSAPP_NUMBER ||');
-    expect(main).not.toContain('VITE_CONTACT_EMAIL ||');
+    // The runtime defaults live in the shared chrome module that every page
+    // loads; no module may hard-code the contact values.
+    for (const file of ['apps/web/src/chrome.ts', 'apps/web/src/main.ts']) {
+      const source = readRawFile(file);
+      expect(source, file).not.toContain(OPERATOR_WHATSAPP_DIGITS);
+      expect(source, file).not.toContain(OPERATOR_EMAIL);
+      // Empty explicitly-set VITE_* values must not fall back with || to a literal default.
+      expect(source, file).not.toContain('VITE_WHATSAPP_NUMBER ||');
+      expect(source, file).not.toContain('VITE_CONTACT_EMAIL ||');
+    }
+    const chrome = readRawFile('apps/web/src/chrome.ts');
+    expect(chrome).toContain('siteConfig.whatsappNumber');
+    expect(chrome).toContain('siteConfig.email');
   });
 
   it('uses only the launched origin (plus the wa.me contact link) and no placeholder', () => {
@@ -389,7 +462,10 @@ describe('canonical / sitemap / robots consistency', () => {
       ['en', en],
       ['ar', ar],
     ] as const) {
-      expect(content, name).not.toMatch(/\[[^\]]+\]/);
+      // The JSON-LD blocks legitimately contain arrays; the placeholder check
+      // is about the human-readable copy and the contact anchors.
+      const copy = content.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+      expect(copy, name).not.toMatch(/\[[^\]]+\]/);
       expect(content, name).toContain(LAUNCH_ORIGIN);
       expect(content, name).toContain(OPERATOR_EMAIL);
       expect(content, name).toContain(`https://wa.me/${OPERATOR_WHATSAPP_DIGITS}`);
@@ -560,7 +636,8 @@ describe('privacy page branding', () => {
       // repository name belongs only to the deployed origin (canonical/hreflang).
       expect(title, name).toContain(brand);
       expect(title, name).not.toContain('2027cela');
-      expect(content, name).toMatch(new RegExp(`<span class="brand-mark"[^>]*>[^<]+</span>`));
+      // The shared header carries the brand mark (letter + registration mark).
+      expect(content, name).toMatch(/<span class="brand-mark"[^>]*>[^<]+/);
       expect(content, name).toContain(`<span>${brand}</span>`);
     }
   });
@@ -600,13 +677,19 @@ describe('Cloudflare Pages static config (public/_headers and _redirects)', () =
   });
 
   it('ships a bilingual custom 404 page linking home in both languages', () => {
-    const url = new URL('../../apps/web/public/404.html', import.meta.url);
+    const url = new URL('../../apps/web/404.html', import.meta.url);
     expect(existsSync(url)).toBe(true);
     const page = readFileSync(url, 'utf8');
     expect(page).toContain('404');
     expect(page).toContain('href="/"');
     expect(page).toContain('href="/ar/"');
     expect(page).toContain('noindex');
+    // The 404 page is served for any unmatched path while the browser keeps
+    // the requested URL, so its assets must resolve from the site root.
+    expect(page).toContain('<base href="/" />');
+    // It carries the same shared chrome as every other page.
+    expect(page).toContain('<!--include:header-->');
+    expect(page).toContain('<!--include:footer-->');
   });
 });
 
@@ -709,10 +792,11 @@ describe('Phase 2 accessibility, form reliability, and assets', () => {
     expect(css).toContain('font-size: 1.05rem;');
     expect(css).toContain('.bidi-ltr');
     // All four displayed WhatsApp numbers on the Arabic homepage are wrapped
-    // so the LTR digits cannot reorder inside the RTL sentences.
-    const arHome = readRawFile('apps/web/ar/index.html');
+    // so the LTR digits cannot reorder inside the RTL sentences (two in the
+    // quote panel, two in the shared footer partial).
+    const arHome = readSiteFile('apps/web/ar/index.html');
     expect(arHome.match(/class="bidi-ltr"/g)).toHaveLength(4);
-    expect(readRawFile('apps/web/index.html')).not.toContain('bidi-ltr');
+    expect(readSiteFile('apps/web/index.html')).not.toContain('bidi-ltr');
   });
 });
 
@@ -910,5 +994,242 @@ describe('digital color separation and shop (merged Sayed Elazamy Design offer)'
       expect(content, file).toContain(separationHref);
       expect(content, file).toContain(shopHref);
     }
+  });
+});
+
+describe('the shared chrome initializes on every page', () => {
+  const chromeSource = readRawFile('apps/web/src/chrome.ts');
+
+  /** The entry scripts a page loads, and whether they reach chrome.ts. */
+  function entryScripts(file: string): string[] {
+    return [...readRawFile(file).matchAll(/<script type="module" src="([^"]+)"/g)].map(
+      (m) => m[1] ?? '',
+    );
+  }
+
+  /** Does this module reach the shared chrome (it is chrome, or imports it)? */
+  function reachesChrome(entry: string): boolean {
+    if (entry === '/src/chrome.ts') return true;
+    const rel = entry.replace(/^\//, '');
+    const source = readRawFile(`apps/web/${rel}`);
+    return /from '\.\/chrome'|from '\.\.\/chrome'|import '\.\/chrome'/.test(source);
+  }
+
+  it('initializes itself, because it is the only entry script on the sub-pages', () => {
+    // A top-level call — not one nested in a function. The sub-pages load
+    // chrome.ts directly and nothing else would ever call initChrome(),
+    // which silently leaves the mobile menu dead on twelve pages.
+    expect(chromeSource).toMatch(/\ninitChrome\(\);\n/);
+    expect(chromeSource).toContain('if (initialized) return;');
+  });
+
+  it('is reached by the entry script of every page', () => {
+    const pages = [
+      'apps/web/index.html',
+      'apps/web/ar/index.html',
+      'apps/web/privacy.html',
+      'apps/web/ar/privacy.html',
+      'apps/web/terms.html',
+      'apps/web/ar/terms.html',
+      'apps/web/custom-t-shirt-printing.html',
+      'apps/web/ar/custom-t-shirt-printing.html',
+      'apps/web/screen-printing.html',
+      'apps/web/ar/screen-printing.html',
+      'apps/web/color-separation.html',
+      'apps/web/ar/color-separation.html',
+      'apps/web/shop.html',
+      'apps/web/ar/shop.html',
+      'apps/web/printing-guide.html',
+      'apps/web/ar/printing-guide.html',
+    ];
+    for (const file of pages) {
+      const entries = entryScripts(file);
+      expect(entries.length, file).toBeGreaterThan(0);
+      for (const entry of entries) {
+        expect(reachesChrome(entry), `${file}: ${entry}`).toBe(true);
+      }
+    }
+  });
+});
+
+describe('the inner-page stylesheet is not loaded by the homepages', () => {
+  const homepages = ['apps/web/index.html', 'apps/web/ar/index.html'];
+
+  const innerPages = [
+    'apps/web/privacy.html',
+    'apps/web/ar/privacy.html',
+    'apps/web/terms.html',
+    'apps/web/ar/terms.html',
+    'apps/web/custom-t-shirt-printing.html',
+    'apps/web/ar/custom-t-shirt-printing.html',
+    'apps/web/screen-printing.html',
+    'apps/web/ar/screen-printing.html',
+    'apps/web/color-separation.html',
+    'apps/web/ar/color-separation.html',
+    'apps/web/shop.html',
+    'apps/web/ar/shop.html',
+    'apps/web/printing-guide.html',
+    'apps/web/ar/printing-guide.html',
+    'apps/web/404.html',
+  ];
+
+  it('keeps the inner-page rules out of the shared stylesheet', () => {
+    // pages.css holds the rules for the inner pages only. If they drift back
+    // into styles.css, every visitor to the homepage downloads ~8 KB of
+    // render-blocking CSS it can never use — which is what the Lighthouse
+    // gate measures on the home page.
+    const shared = readRawFile('apps/web/src/styles.css');
+    const inner = readRawFile('apps/web/src/pages.css');
+    expect(inner).toContain('.page-hero');
+    expect(inner).toContain('.product-card');
+    expect(shared).not.toContain('.page-hero {');
+    expect(shared).not.toContain('.product-card {');
+  });
+
+  it('loads the inner-page stylesheet on the inner pages only', () => {
+    for (const file of homepages) {
+      expect(readRawFile(file), file).not.toContain('pages.css');
+      expect(readRawFile(file), file).toContain('/src/styles.css');
+    }
+    for (const file of innerPages) {
+      expect(readRawFile(file), file).toContain('/src/styles.css');
+      expect(readRawFile(file), file).toContain('/src/pages.css');
+    }
+  });
+
+  it('scopes the inner-page rules so they cannot reach the homepages', () => {
+    // A rule that is not scoped to an inner-page class would leak into the
+    // Arabic home page, which shares .section-num with the inner pages.
+    const inner = readRawFile('apps/web/src/pages.css');
+    expect(inner).not.toMatch(/^\[dir='rtl'\] \.section-num \{/m);
+    expect(inner).toContain("[dir='rtl'] .page-section > .section-num {");
+  });
+});
+
+describe('international sales copy on the three sales pages', () => {
+  const enShop = readSiteFile('apps/web/shop.html');
+  const arShop = readSiteFile('apps/web/ar/shop.html');
+  const enSeparation = readSiteFile('apps/web/color-separation.html');
+  const arSeparation = readSiteFile('apps/web/ar/color-separation.html');
+  const enApparel = readSiteFile('apps/web/custom-t-shirt-printing.html');
+  const arApparel = readSiteFile('apps/web/ar/custom-t-shirt-printing.html');
+
+  it('leads the shop with the outcome the buyer gets', () => {
+    expect(enShop).toContain('Press-ready designs that print right the first time');
+    expect(enShop).toContain('What lands in your inbox');
+    expect(enShop).toContain('named Pantone spot screens');
+  });
+
+  it('states the shop formats, channels, resolution, and license before ordering', () => {
+    for (const phrase of [
+      'Open, editable source files',
+      'Named spot channels',
+      'Print-ready resolution',
+      'A commercial license',
+      'no per-print fee',
+    ]) {
+      expect(enShop, phrase).toContain(phrase);
+    }
+  });
+
+  it('leads the separation page with the press outcome and the screen count', () => {
+    expect(enSeparation).toContain('Separations that burn clean and print right the first time');
+    expect(enSeparation).toContain('One screen per layer');
+    expect(enSeparation).toContain('300 DPI PSD');
+    expect(enSeparation).toContain('True Pantone spot channels, one per screen');
+    expect(enSeparation).toContain('Per-screen PDF proof');
+  });
+
+  it('tells the garment customer exactly what to send for an accurate quote', () => {
+    expect(enApparel).toContain('Your design, printed right');
+    expect(enApparel).toContain('What we need from you to quote accurately');
+    expect(enApparel).toContain('300 DPI at the final print size');
+    for (const phrase of ['Your artwork', 'Your colors', 'Print positions', 'Quantity']) {
+      expect(enApparel, phrase).toContain(phrase);
+    }
+  });
+
+  it('states what the garment customer receives, with the price confirmed in writing', () => {
+    expect(enApparel).toContain('What you get');
+    expect(enApparel).toContain('Approval before production');
+    expect(enApparel).toContain('A written price and timeline');
+    expect(enApparel).not.toContain('$');
+  });
+
+  it('keeps the Arabic pages in step with the English copy', () => {
+    expect(arShop).toContain('ما الذي يصل إلى بريدك');
+    expect(arShop).toContain('ترخيص تجاري');
+    expect(arSeparation).toContain('عدد قنوات الألوان');
+    expect(arApparel).toContain('ما الذي نطلبه منك لنعطيك عرضًا دقيقًا');
+    expect(arApparel).toContain('ما الذي تستلمه');
+  });
+
+  it('keeps the same section structure in both languages', () => {
+    const sections = (content: string): number =>
+      content.match(/<section class="page-section">/g)?.length ?? 0;
+    expect(sections(enShop)).toBe(sections(arShop));
+    expect(sections(enSeparation)).toBe(sections(arSeparation));
+    expect(sections(enApparel)).toBe(sections(arApparel));
+  });
+});
+
+describe('the downloadable guide is a real guide, not a placeholder', () => {
+  const GUIDE_SOURCE = 'apps/web/public/guide/guide-content.html';
+  const GUIDE_PDF = 'apps/web/public/guide/printing-guide.pdf';
+
+  /** The text the PDF draws on its pages. */
+  function pdfText(): string {
+    const raw = readFileSync(new URL(`../../${GUIDE_PDF}`, import.meta.url)).toString('latin1');
+    return [...raw.matchAll(/\((.*?)\) Tj/g)]
+      .map((match) => match[1] ?? '')
+      .join(' ')
+      .replace(/\\([()\\])/g, '$1');
+  }
+
+  it('ships a real four-page PDF', () => {
+    const bytes = readFileSync(new URL(`../../${GUIDE_PDF}`, import.meta.url));
+    expect(bytes.subarray(0, 8).toString('latin1')).toBe('%PDF-1.4');
+    const raw = bytes.toString('latin1');
+    expect(raw.match(/\/Type \/Page /g)?.length ?? 0).toBe(4);
+    expect(bytes.byteLength).toBeGreaterThan(10_000);
+    // The placeholder that used to ship here said so in as many words.
+    expect(raw.toLowerCase()).not.toContain('placeholder');
+  });
+
+  it('carries the guide content a visitor is promised', () => {
+    const text = pdfText();
+    for (const phrase of [
+      'Free T-Shirt Printing Guide',
+      'Screen Printing',
+      'DTF',
+      'DTG',
+      'Vinyl',
+      'How to Prep Your Artwork',
+      'Comparison Table',
+      'Color Separation',
+    ]) {
+      expect(text, phrase).toContain(phrase);
+    }
+  });
+
+  it('is generated from the guide source, not hand-edited', () => {
+    // The committed PDF must match what the generator produces from
+    // guide-content.html, so the two can never drift apart.
+    const source = readRawFile(GUIDE_SOURCE);
+    expect(source).toContain('The 4 techniques explained');
+    expect(source).toContain('Comparison Table');
+    expect(() =>
+      execFileSync(process.execPath, ['scripts/build-guide-pdf.mjs', '--check'], {
+        cwd: fileURLToPath(new URL('../../', import.meta.url)),
+        stdio: 'pipe',
+      }),
+    ).not.toThrow();
+  });
+
+  it('is linked from both guide pages and the file is really there', () => {
+    for (const rel of ['apps/web/printing-guide.html', 'apps/web/ar/printing-guide.html']) {
+      expect(readRawFile(rel), rel).toContain('/guide/printing-guide.pdf');
+    }
+    expect(existsSync(new URL(`../../${GUIDE_PDF}`, import.meta.url))).toBe(true);
   });
 });

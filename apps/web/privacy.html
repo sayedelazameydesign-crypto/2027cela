@@ -40,46 +40,92 @@
     <link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/privacy" />
     <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/privacy" />
     <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/pages.css" />
+    <!--include:schema-->
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">C</span>
-        <span>Celia Print</span>
-      </a>
-      <nav aria-label="Main">
-        <a href="/">Home</a>
-        <a href="/#quote">Request a quote</a>
-        <a href="/ar/privacy" hreflang="ar" lang="ar">العربية</a>
-      </nav>
-    </header>
-    <main>
-      <h1>Privacy</h1>
-      <p class="note">
-        Last updated: 2026-12-29. The operator details below apply to this website.
-      </p>
-      <h2>What we collect</h2>
-      <p>
-        The quote form asks for your name, one way to reply (email or phone), the garment type, the
-        approximate quantity, whether your design is ready, an optional date you need it by, and an
-        optional note. Nothing is saved on this website's server and no files are received, because
-        the site has no database, form backend, or upload service — you attach your design yourself
-        inside the WhatsApp or email message you choose to send.
-      </p>
-      <h2>What happens to your details</h2>
-      <p>
-        Details stay in your browser tab while you use the page. You decide whether to send the
-        quote. If you press WhatsApp or email, that app opens with a message you can edit, and you
-        send it yourself.
-      </p>
-      <h2>Cookies and tracking</h2>
-      <p>This version uses no analytics, advertising, or tracking cookies.</p>
-      <h2>Contact</h2>
-      <p>
-        Operator: Celia Print (garment printing and graphic design services), Cairo, Egypt. Email:
-        <a href="mailto:__CONTACT_EMAIL__" data-contact-email>__CONTACT_EMAIL__</a>. WhatsApp:
-        <a href="__WHATSAPP_URL__" data-whatsapp-link>__WHATSAPP_DISPLAY__</a>.
-      </p>
+    <!--include:header-->
+    <main id="main">
+      <section class="page-hero">
+        <div class="wrap">
+          <div class="page-hero-inner">
+            <p class="eyebrow">Legal · Last updated 2026-12-29</p>
+            <h1>Privacy</h1>
+            <p class="lead">
+              The operator details below apply to this website. It has no database, no form backend,
+              and no upload service.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-body">
+        <div class="wrap">
+          <section class="page-section">
+            <span class="section-num" dir="ltr" aria-hidden="true">PRIVACY / 01</span>
+            <h2>What we collect</h2>
+            <div class="prose">
+              <p>
+                The quote form asks for your name, one way to reply (email or phone), the garment
+                type, the approximate quantity, whether your design is ready, an optional date you
+                need it by, and an optional note. Nothing is saved on this website's server and no
+                files are received, because the site has no database, form backend, or upload
+                service — you attach your design yourself inside the WhatsApp or email message you
+                choose to send.
+              </p>
+            </div>
+          </section>
+
+          <section class="page-section">
+            <span class="section-num" dir="ltr" aria-hidden="true">PRIVACY / 02</span>
+            <h2>What happens to your details</h2>
+            <div class="prose">
+              <p>
+                Details stay in your browser tab while you use the page. You decide whether to send
+                the quote. If you press WhatsApp or email, that app opens with a message you can
+                edit, and you send it yourself.
+              </p>
+            </div>
+          </section>
+
+          <section class="page-section">
+            <span class="section-num" dir="ltr" aria-hidden="true">PRIVACY / 03</span>
+            <h2>Cookies and tracking</h2>
+            <div class="prose">
+              <p>This version uses no analytics, advertising, or tracking cookies.</p>
+            </div>
+          </section>
+
+          <section class="page-section">
+            <span class="section-num" dir="ltr" aria-hidden="true">PRIVACY / 04</span>
+            <h2>Contact</h2>
+            <div class="prose">
+              <p>
+                Operator: Celia Print (garment printing and graphic design services), Cairo, Egypt.
+                Email:
+                <a href="mailto:__CONTACT_EMAIL__" data-contact-email>__CONTACT_EMAIL__</a>.
+                WhatsApp: <a href="__WHATSAPP_URL__" data-whatsapp-link>__WHATSAPP_DISPLAY__</a>.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="page-cta">
+        <div class="wrap page-cta-inner">
+          <div>
+            <h2>Ready to order?</h2>
+            <p>Your details stay in your browser until you choose to send them yourself.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="/#quote">Request a quote</a>
+            <a class="btn secondary" href="__WHATSAPP_URL__" data-whatsapp-link>WhatsApp</a>
+          </div>
+        </div>
+      </section>
     </main>
+    <!--include:float-->
+    <!--include:footer-->
+    <script type="module" src="/src/chrome.ts"></script>
   </body>
 </html>

@@ -5,13 +5,22 @@
 On every pull request and on pushes to `main`:
 
 1. `pnpm install --frozen-lockfile` (fails if the lockfile is out of date)
-2. `pnpm format:check` (Prettier)
-3. `pnpm lint` (ESLint flat config in `eslint.config.js`)
-4. `pnpm typecheck` (`tsc --noEmit`, strict)
-5. `pnpm test` (unit, contract, and integration tests, offline)
-6. `pnpm build` (type-checks every package, then builds the static site into `apps/web/dist`;
-   `dist/` is git-ignored, so CI never commits build output)
-7. `pnpm run:demo` (end-to-end smoke run of the CLI)
+2. `pnpm audit` (dependency audit)
+3. `pnpm format:check` (Prettier)
+4. `pnpm lint` (ESLint flat config in `eslint.config.js`)
+5. `pnpm typecheck` (`tsc --noEmit`, strict)
+6. `pnpm test` (unit, contract, and integration tests, offline)
+7. `pnpm build:prod` (the launch-placeholder/site-config guard, then the static build into
+   `apps/web/dist`; `dist/` is git-ignored, so CI never commits build output)
+8. `pnpm exec playwright install --with-deps chromium`, then `pnpm test:e2e`
+   (browser tests: Playwright + axe + print)
+9. `pnpm lighthouse` (performance / SEO / accessibility gate)
+10. `pnpm run:demo` (end-to-end smoke run of the CLI)
+
+Steps 8 and 9 are the reason the browser suite runs in CI rather than locally: the
+development sandbox has no Chromium binary, so `pnpm test:e2e` cannot execute on a
+machine that has not run `pnpm exec playwright install chromium`. The e2e specs are
+therefore validated by CI, not by `pnpm test`.
 
 ESLint runs with TypeScript recommended rules. The type-aware
 `@typescript-eslint/no-floating-promises` rule is backed by `parserOptions.projectService`
