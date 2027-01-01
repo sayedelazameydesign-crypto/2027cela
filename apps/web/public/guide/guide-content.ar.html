@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>دليل طباعة التيشيرت المجاني - اطبع PDF</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm 16mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+        color: #1a1a1a;
+        line-height: 1.75;
+        margin: 0;
+      }
+      .page {
+        page-break-after: always;
+        min-height: 255mm;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+      .ph {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 2px solid #0e2a3f;
+        padding-bottom: 8px;
+        margin-bottom: 22px;
+      }
+      .ph .b {
+        font-weight: 700;
+        font-size: 14px;
+        color: #0e2a3f;
+      }
+      .ph .b small {
+        color: #888;
+        font-weight: 400;
+        margin-left: 6px;
+        font-size: 11px;
+      }
+      .ph .pn {
+        font-size: 11px;
+        color: #999;
+      }
+      .ct {
+        font-size: 32px;
+        font-weight: 800;
+        color: #0e2a3f;
+        line-height: 1.35;
+        margin: 0 0 10px;
+      }
+      .cs {
+        font-size: 15px;
+        color: #555;
+        margin: 0 0 18px;
+      }
+      .st {
+        font-size: 22px;
+        font-weight: 700;
+        color: #0e2a3f;
+        margin: 0 0 6px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #0e2a3f;
+      }
+      .si {
+        font-size: 13px;
+        color: #555;
+        margin: 0 0 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 16px;
+        font-size: 13px;
+      }
+      .stt th {
+        background: #f0f2f5;
+        text-align: right;
+        padding: 8px 10px;
+        font-weight: 600;
+        color: #333;
+        font-size: 11px;
+      }
+      .stt td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #e0e0e0;
+        color: #444;
+      }
+      .stt td:first-child {
+        font-weight: 600;
+        color: #0e2a3f;
+      }
+      .ctt th {
+        background: #0e2a3f;
+        color: #fff;
+        text-align: center;
+        padding: 9px 8px;
+        font-weight: 600;
+        font-size: 11px;
+      }
+      .ctt th:first-child {
+        text-align: right;
+      }
+      .ctt td {
+        padding: 9px 8px;
+        border-bottom: 1px solid #e0e0e0;
+        text-align: center;
+        vertical-align: middle;
+      }
+      .ctt td:first-child {
+        text-align: right;
+        font-weight: 600;
+        color: #0e2a3f;
+        background: #f7f8fa;
+      }
+      .ctt tr:nth-child(even) td {
+        background: #fafbfc;
+      }
+      .ctt tr:nth-child(even) td:first-child {
+        background: #f0f2f5;
+      }
+      .ctt .best {
+        color: #0e2a3f;
+        font-weight: 700;
+      }
+      .vb {
+        background: #0e2a3f;
+        color: #fff;
+        padding: 14px 16px;
+        border-radius: 6px;
+        margin: 14px 0 0;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      .vb p {
+        margin: 0 0 6px;
+      }
+      .m {
+        display: flex;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        align-items: flex-start;
+      }
+      .m:last-child {
+        border-bottom: none;
+      }
+      .mn {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        background: #c00;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .mt strong {
+        color: #0e2a3f;
+        display: block;
+        margin-bottom: 2px;
+      }
+      .mt span {
+        color: #555;
+      }
+      .csh {
+        font-size: 17px;
+        font-weight: 700;
+        color: #fff;
+        margin: 0 0 10px;
+        padding: 10px 14px;
+        background: #0e2a3f;
+        border-radius: 6px;
+      }
+      .csl {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 12px;
+      }
+      .csl li {
+        display: flex;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        align-items: flex-start;
+      }
+      .csl li:last-child {
+        border-bottom: none;
+      }
+      .csb {
+        flex-shrink: 0;
+        background: #0e2a3f;
+        color: #fff;
+        padding: 3px 9px;
+        border-radius: 3px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .cst {
+        flex: 1;
+        color: #333;
+      }
+      .cst strong {
+        color: #0e2a3f;
+      }
+      .cslk {
+        display: inline-block;
+        margin-top: 6px;
+        color: #0e2a3f;
+        text-decoration: underline;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .csn {
+        background: #eef5ff;
+        border-right: 4px solid #2563eb;
+        padding: 10px 14px;
+        font-size: 12px;
+        color: #1e3a8a;
+        border-radius: 4px 0 0 4px;
+        margin-top: 12px;
+      }
+      .csn strong {
+        color: #1e40af;
+      }
+      .fb {
+        margin-top: 16px;
+        padding-top: 10px;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+        color: #888;
+        display: flex;
+        justify-content: space-between;
+      }
+      .sh {
+        font-size: 15px;
+        font-weight: 700;
+        color: #0e2a3f;
+        margin: 20px 0 8px;
+      }
+      ul.cl {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 16px;
+      }
+      ul.cl li {
+        display: flex;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        align-items: flex-start;
+      }
+      .cl2 {
+        flex: 1;
+      }
+      .cl2 strong {
+        color: #0e2a3f;
+        display: block;
+        margin-bottom: 2px;
+      }
+      .cl2 span {
+        color: #555;
+      }
+      .cl2 .bad {
+        color: #c00;
+      }
+      .nb {
+        background: #f7f8fa;
+        border-right: 4px solid #0e2a3f;
+        padding: 12px 16px;
+        border-radius: 4px 0 0 4px;
+        margin-top: 14px;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      .nb strong {
+        color: #0e2a3f;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="ph">
+        <div class="b">سيليا برنت <small>القاهرة، مصر</small></div>
+        <div class="pn">صفحة 01 / 04</div>
+      </div>
+      <h1 class="ct">دليل طباعة<br />التيشيرت المجاني</h1>
+      <p class="cs">
+        طباعة الشاشة. DTF. DTG. فينيل. أيّها يناسب مشروعك؟ دليل عملي من 4 صفحات لكل من يطلب قطعة
+        مطبوعة أو يجهّزها.
+      </p>
+      <p style="font-size: 13px; color: #555; margin: 0 0 14px">
+        <strong>لمن هذا الدليل:</strong> المصممون، ومسؤولو المنتجات، وقادة الفرق، وأصحاب الأعمال،
+        وكل من يطلب تيشيرتات أو هوديز أو ملابس عمل مطبوعة. لا تحتاج إلى خبرة سابقة في الطباعة.
+      </p>
+      <h2 style="font-size: 16px; font-weight: 700; color: #0e2a3f; margin: 0 0 8px">
+        شرح التقنيات الأربع
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>التقنية</th>
+            <th>كيف تعمل</th>
+            <th>الأنسب لها</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>طباعة الشاشة</strong></td>
+            <td>
+              يُدفع الحبر عبر شبكة دقيقة إلى القماش، لونًا بعد لون. كل لون يحتاج إلى شبكته الخاصة.
+              يستقر الحبر فوق القماش ويثبت بالحرارة.
+            </td>
+            <td>
+              الطبعات الكبيرة بتصميم واحد. من 1 إلى 4 ألوان ثابتة. طبعات جريئة تحتفظ بلونها. إصدارات
+              الموضة، ورياض الفرق، ومنتجات الفعاليات.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>DTF</strong><br /><span style="font-size: 11px; color: #888"
+                >مباشر على الفيلم</span
+              >
+            </td>
+            <td>
+              يُطبع التصميم على فيلم PET خاص، ثم يُغطّى بمسحوق لاصق، ويُضغط بالحرارة على القطعة. الألوان
+              تأتي من CMYK مع حبر أبيض.
+            </td>
+            <td>
+              تفاصيل ملوّنة كاملة وأعمال قريبة من الصورة. يناسب القطن والبوليستر والمخلوط والقطع
+              الداكنة. الأفضل حين تحتاج تفاصيل لونية وطباعة تشبه الصورة.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>DTG</strong><br /><span style="font-size: 11px; color: #888"
+                >مباشر على القماش</span
+              >
+            </td>
+            <td>
+              رشّة حبر من رأس الطباعة مباشرة على القماش. يتشرّب الحبر داخل القطن ويثبت بالحرارة. وقد
+              تُستخدم معالجة أولية قبل الطباعة.
+            </td>
+            <td>
+              أعمال ملوّنة كاملة على القطن. ملمس ناعم لأن الحبر يدخل داخل القماش. الأفضل للتفاصيل
+              الدقيقة والقطع المفردة وتيشيرتات المصممين.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>فينيل / HTV</strong><br /><span style="font-size: 11px; color: #888"
+                >فينيل نقل حراري</span
+              >
+            </td>
+            <td>
+              يُقصّ التصميم من فينيل ملوّن، وتُزال الأجزاء الزائدة، ثم يُضغط بالحرارة على القطعة. كل لون
+              طبقة فينيل منفصلة.
+            </td>
+            <td>
+              الشعارات والأسماء والأرقام والنصوص البسيطة بلون واحد. مناسب للزي الرسمي والقطع المفردة
+              والتصاميم ذات 1 إلى 3 ألوان مسطّحة. سريع ونظيف للنصوص الصغيرة.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="nb">
+        <strong>قاعدة عامة:</strong> ألوان كاملة وتفاصيل فوتوغرافية: DTF أو DTG. تصميم واحد مكرّر
+        بألوان مسطّحة: طباعة الشاشة. أسماء وأرقام على الزي: فينيل. وعند الشك، أرسل لنا فكرتك ونخبرك
+        بصراحة أي تقنية تناسبها.
+      </div>
+      <div class="fb">
+        <span>سيليا برنت &middot; القاهرة، مصر</span
+        ><span>دليل طباعة التيشيرت المجاني &middot; صفحة 01</span>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="ph">
+        <div class="b">سيليا برنت <small>القاهرة، مصر</small></div>
+        <div class="pn">صفحة 02 / 04</div>
+      </div>
+      <h2 class="st">كيف تجهّز ملفك</h2>
+      <p class="si">
+        الملف الجيد يعني طباعة جيدة. هذه هي الأمور الستة الأهم قبل أن ترسل تصميمك إلى مطبعة.
+      </p>
+      <ul class="cl">
+        <li>
+          <div class="ci"></div>
+          <div class="cl2">
+            <strong>صيغة الملف</strong
+            ><span
+              >استخدم <strong>PDF</strong> (المفضّل)، أو AI، أو EPS.
+              <span class="bad">تجنّب JPG أو PNG كملف نهائي للطباعة</span>، لأنهما يضغطان الملف
+              ويفقدان التفاصيل. احتفظ بنسخة المصدر المتجهية أو متعددة الطبقات (AI، أو EPS، أو PSD
+              بطبقات) كمرجع رئيسي.</span
+            >
+          </div>
+        </li>
+        <li>
+          <div class="ci"></div>
+          <div class="cl2">
+            <strong>الدقة</strong
+            ><span
+              ><strong>300 DPI كحد أدنى</strong> عند مقاس الطباعة النهائي لأي عمل نقطي.
+              <span class="bad">صور الويب بدقة 72 DPI تخرج مطبوعة ضبابية</span>، فهي تبدو سليمة على
+              الشاشة لكنها تتكسّر على القماش. أما الأعمال المتجهية فهي مستقلة عن الدقة
+              والمفضّلة.</span
+            >
+          </div>
+        </li>
+        <li>
+          <div class="ci"></div>
+          <div class="cl2">
+            <strong>نظام الألوان</strong
+            ><span
+              >استخدم <strong>CMYK</strong> للطباعة بالألوان الطابعة (DTF، وDTG، وطباعة الشاشة
+              بالألوان الطابعة المحاكاة). <span class="bad">لا ترسل ملفات RGB</span>، لأن الألوان
+              تتغيّر وتخرج باهتة على القماش. أما طباعة الشاشة بألوان ثابتة فاستخدم ألوان Pantone
+              (PMS) أو طبقات ألوان ثابتة مسماة.</span
+            >
+          </div>
+        </li>
+        <li>
+          <div class="ci"></div>
+          <div class="cl2">
+            <strong>الحواف الزائدة</strong
+            ><span
+              >للطباعة حتى الحافة (الألوان تصل إلى حد القطعة)، أضف <strong>3 مم</strong> حافة زائدة
+              خارج حد القص، لأن المطبعة تحتاج مساحة إضافية حتى لا تظهر حواف بيضاء. أما التصاميم داخل
+              القطعة فلا تحتاج حافة زائدة.</span
+            >
+          </div>
+        </li>
+        <li>
+          <div class="ci"></div>
+          <div class="cl2">
+            <strong>النصوص: حوّلها إلى مسارات</strong
+            ><span
+              >حوّل كل النصوص إلى منحنيات (مسارات) قبل الإرسال.
+              <span class="bad">الخطوط المضمّنة في الملف قد تختفي أو تُستبدل</span> على جهاز المطبعة.
+              في Illustrator: اختر النص ثم Create Outlines (Shift+Ctrl/Cmd+O). واحتفظ بنسخة محفوظة
+              فيها النصوص حيّة لتحريرها لاحقًا إن احتجت.</span
+            >
+          </div>
+        </li>
+        <li>
+          <div class="ci"></div>
+          <div class="cl2">
+            <strong>اضبط مقاس التصميم</strong
+            ><span
+              >أنشئ الملف بمقاس الطباعة الحقيقي (بالمليمتر أو البوصة)، لا ملفًا صغيرًا على الويب ثم
+              تكبيره. المقاس المعتاد للصدر كاملًا من 300 إلى 400 مم تقريبًا. وللظهر الكامل حتى 450 مم
+              تقريبًا. اسألنا عن مقاسات القطع إن كنت غير متأكد.</span
+            >
+          </div>
+        </li>
+      </ul>
+      <h2 class="sh">مرجع سريع للمواصفات</h2>
+      <table class="stt">
+        <thead>
+          <tr>
+            <th>العنصر</th>
+            <th>المطلوب</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>صيغة الملف</td>
+            <td>PDF (المفضّل)، أو AI، أو EPS، ويكون متجهيًا إن أمكن</td>
+          </tr>
+          <tr>
+            <td>الدقة</td>
+            <td>300 DPI كحد أدنى للنقطي، والأعمال المتجهية لا تحتاج DPI</td>
+          </tr>
+          <tr>
+            <td>نظام الألوان</td>
+            <td>CMYK للألوان الطابعة، وPantone أو الألوان الثابتة لفصل ألوان الشاشة</td>
+          </tr>
+          <tr>
+            <td>الحواف الزائدة</td>
+            <td>3 مم من كل جانب للتصاميم التي تصل إلى الحافة</td>
+          </tr>
+          <tr>
+            <td>النصوص</td>
+            <td>محوّلة إلى مسارات، بلا خطوط مضمّنة</td>
+          </tr>
+          <tr>
+            <td>مقاس التصميم</td>
+            <td>بمقاس الطباعة الحقيقي، لا بمقاسات الويب</td>
+          </tr>
+          <tr>
+            <td>ما ترسله</td>
+            <td>ملف PDF واحد جاهز للطباعة، مع أي ملف مصدر بطبقات إن كان لديك</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 14px; font-size: 12px; color: #888">
+        <strong>لست متأكدًا أن ملفك جاهز للطباعة؟</strong> أرسله لنا قبل أن تطلب، ونخبرك بصراحة بما
+        ينقصه. لا يتم حفظ أي شيء على هذا الموقع.
+      </div>
+      <div class="fb">
+        <span>سيليا برنت &middot; القاهرة، مصر</span
+        ><span>دليل طباعة التيشيرت المجاني &middot; صفحة 02</span>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="ph">
+        <div class="b">سيليا برنت <small>القاهرة، مصر</small></div>
+        <div class="pn">صفحة 03 / 04</div>
+      </div>
+      <h2 class="st">جدول المقارنة</h2>
+      <p class="si">
+        جنبًا إلى جنب: ما تناسب كل تقنية، وما الذي تتوقعه منها. أما السعر ومدة التنفيذ لطباعة قطعة
+        ملابس فيُؤكَّدان لكل طلب على حدة، فأرسل التصميم والكمية.
+      </p>
+      <table class="ctt">
+        <thead>
+          <tr>
+            <th></th>
+            <th>طباعة الشاشة</th>
+            <th>DTF</th>
+            <th>DTG</th>
+            <th>فينيل / HTV</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>الأنسب لها</td>
+            <td class="best">طبعات كبيرة بتصميم واحد</td>
+            <td>تفاصيل ملوّنة كاملة، أي قماش</td>
+            <td>تفاصيل ملوّنة كاملة على القطن</td>
+            <td>أسماء وأرقام ونصوص بسيطة</td>
+          </tr>
+          <tr>
+            <td>أقصى عدد ألوان</td>
+            <td>من 4 إلى 6 ألوان ثابتة</td>
+            <td class="best">بلا حد (CMYK)</td>
+            <td class="best">بلا حد (CMYK)</td>
+            <td>من 1 إلى 3</td>
+          </tr>
+          <tr>
+            <td>مستوى التفاصيل</td>
+            <td>متوسط</td>
+            <td class="best">عالٍ</td>
+            <td class="best">عالٍ جدًا</td>
+            <td>منخفض</td>
+          </tr>
+          <tr>
+            <td>ثبات اللون بعد 50 غسلة</td>
+            <td class="gr">&#9733;&#9733;&#9733;&#9733;&#9733;</td>
+            <td class="gr">&#9733;&#9733;&#9733;&#9733;</td>
+            <td class="gr">&#9733;&#9733;&#9733;</td>
+            <td class="gr">&#9733;&#9733;&#9733;&#9733;</td>
+          </tr>
+          <tr>
+            <td>ملمس الطباعة</td>
+            <td>مرتفع قليلًا</td>
+            <td>طبقة فيلم رقيقة</td>
+            <td>ناعم (الحبر داخل القماش)</td>
+            <td>أملس، مرتفع قليلًا</td>
+          </tr>
+          <tr>
+            <td>القطع الداكنة</td>
+            <td>تحتاج طبقة أساس بيضاء</td>
+            <td class="best">ممتاز</td>
+            <td>جيد (قد تظهر شفافية)</td>
+            <td>يناسب أي لون</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="vb">
+        <p>
+          <strong>كيف تقرأ هذا الجدول:</strong> لا توجد تقنية واحدة "أفضل"، وكل تقنية تحل مشكلة
+          مختلفة.
+        </p>
+        <p>
+          <strong>اختر طباعة الشاشة</strong> حين تطبع تصميمًا واحدًا بألوان مسطّحة وتريد طبعة جريئة لا
+          شفافة.
+        </p>
+        <p>
+          <strong>اختر DTF</strong> حين تحتاج تفاصيل ملوّنة كاملة على أي قماش، بما في ذلك القطع
+          الداكنة.
+        </p>
+        <p><strong>اختر DTG</strong> حين تحتاج تفاصيل ملوّنة كاملة على القطن بملمس ناعم.</p>
+        <p>
+          <strong>اختر فينيل أو HTV</strong> حين تحتاج أسماء وأرقامًا وشعارات أو نصًا بسيطًا واضحًا على
+          الزي والقطع المفردة.
+        </p>
+      </div>
+      <div class="fb">
+        <span>سيليا برنت &middot; القاهرة، مصر</span
+        ><span>دليل طباعة التيشيرت المجاني &middot; صفحة 03</span>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="ph">
+        <div class="b">سيليا برنت <small>القاهرة، مصر</small></div>
+        <div class="pn">صفحة 04 / 04</div>
+      </div>
+      <h2 class="st">أخطاء شائعة وفصل الألوان</h2>
+      <p class="si">
+        خمسة أخطاء تُفسد الطباعة، ومتى يحتاج تصميمك فعلًا إلى ملفات فصل ألوان احترافية.
+      </p>
+      <h2 class="sh" style="margin-top: 16px">5 أخطاء تُفسد الطباعة</h2>
+      <div class="m">
+        <div class="mn">1</div>
+        <div class="mt">
+          <strong>إرسال ملف RGB</strong
+          ><span
+            >RGB مخصص للشاشات، لا للقماش. الألوان تخرج باهتة ومبهورة. حوّل دائمًا إلى CMYK قبل
+            الإرسال، أو أرسل ملف PDF متجهيًا إن أمكن.</span
+          >
+        </div>
+      </div>
+      <div class="m">
+        <div class="mn">2</div>
+        <div class="mt">
+          <strong>استخدام أعمال بدقة 72 DPI</strong
+          ><span
+            >الملف الذي يبدو حادًا على هاتفك يخرج ضبابيًا على التيشيرت. اعمل دائمًا بدقة 300 DPI عند
+            مقاس الطباعة الحقيقي، أو استخدم أعمالًا متجهية بالكامل.</span
+          >
+        </div>
+      </div>
+      <div class="m">
+        <div class="mn">3</div>
+        <div class="mt">
+          <strong>عدم تحويل النصوص إلى مسارات</strong
+          ><span
+            >الخطوط غير المثبّتة على جهاز المطبعة ستُستبدل أو تختفي. حوّل كل النصوص إلى مسارات قبل
+            الإرسال، واحتفظ بنسخة فيها النصوص حيّة.</span
+          >
+        </div>
+      </div>
+      <div class="m">
+        <div class="mn">4</div>
+        <div class="mt">
+          <strong>عدم إضافة حافة زائدة للتصميم الممتد للحافة</strong
+          ><span
+            >التصميم الذي يذهب إلى حد القطعة دون حافة زائدة يترك خطًا أبيض رفيعًا بعد القص. أضف دائمًا
+            3 مم حافة زائدة للأعمال الممتدة إلى الحافة.</span
+          >
+        </div>
+      </div>
+      <div class="m">
+        <div class="mn">5</div>
+        <div class="mt">
+          <strong>ألوان ثابتة أكثر من اللازم لطباعة الشاشة</strong
+          ><span
+            >كل لون ثابت يحتاج إلى شبكته الخاصة، وبلفّته الخاصة. التصاميم التي يزيد عدد ألوانها
+            الثابتة على 4 إلى 6 ألوان تصبح باهظة التكلفة بسرعة. للتصاميم متعددة الألوان المعقدة، فكّر
+            في الطباعة بالألوان الطابعة CMYK أو في DTF.</span
+          >
+        </div>
+      </div>
+      <h2 class="sh" style="margin-top: 16px">ما هو فصل الألوان؟</h2>
+      <div class="csh">ملفات فصل ألوان جاهزة للطباعة لمطبعات الشاشة</div>
+      <ul class="csl">
+        <li>
+          <div class="csb">ما هو</div>
+          <div class="cstx">
+            <strong
+              >مجموعة أفلام جاهزة للطباعة، فيلم لكل لون، تستخدمها محلات طباعة الشاشة لحرق
+              الشبكات.</strong
+            >
+            كل لون في تصميمك يصبح طبقة (شبكة) منفصلة تُطبع واحدة تلو الأخرى.
+          </div>
+        </li>
+        <li>
+          <div class="csb">متى تحتاجه</div>
+          <div class="cstx">
+            <strong>حين يحتوي تصميمك على عدة ألوان مسطّحة ثابتة وأنت تطلب طباعة شاشة.</strong
+            ><span
+              >تحتاج فيلمًا منفصلًا لكل لون، وهي ألوان ثابتة لا ألوان طابعة CMYK. أما اللون الطابع
+              (الفوتوغرافي متعدد الألوان) فيحتاج فصلًا محاكى أو فصل CMYK.</span
+            >
+          </div>
+        </li>
+        <li>
+          <div class="csb">ماذا تحصل عليه</div>
+          <div class="cstx">
+            <strong
+              >فيلم واحد عالي الدقة لكل لون، بمقاس الطباعة الصحيح، ونظام الألوان الصحيح، ومع علامات
+              ضبط.</strong
+            >
+            جاهز للتسليم لأي محل طباعة شاشة، بلا إعادة تجهيز ولا مراسلة عن المواصفات.
+          </div>
+        </li>
+        <li>
+          <div class="csb">تجهيز ملف DTF</div>
+          <div class="cstx">
+            <strong
+              >لطلبات DTF نجهّز ملف الطباعة أيضًا: ملف CMYK مع قناة بيضاء بدقة 300 DPI، بمقاس مساحة
+              الطباعة، وبملف ألوان صحيح.</strong
+            >
+            يذهب مباشرة إلى طابعة DTF، بلا تجهيز يدوي من جانبك.
+          </div>
+        </li>
+        <li>
+          <div class="csb">إعادة الرسم متجهيًا</div>
+          <div class="cstx">
+            <strong>يمكن إعادة رسم تصميم منخفض الدقة أو نقطي إلى عمل متجهي نظيف</strong>، مفصول
+            تمامًا، وكل لون فيه مسار نظيف جاهز للفصل أو للطباعة المباشرة.
+          </div>
+        </li>
+      </ul>
+      <div class="csn">
+        <strong>لمحلات الطباعة في كل العالم:</strong> نقدّم ملفات فصل ألوان جاهزة للطباعة بأسعار
+        ثابتة: الألوان الثابتة $15، والمحاكاة والألوان الطابعة $20 إلى $25، وتجهيز DTF بـ $15. أول
+        فصل لوني مجاني. التسليم خلال 12 إلى 24 ساعة.
+        <a class="cslk" href="/ar/color-separation"
+          >تفاصيل أكثر في صفحة فصل الألوان &rarr; /ar/color-separation</a
+        >
+      </div>
+      <div style="margin-top: 14px; font-size: 12px; color: #888">
+        الدليل الكامل وكل الأسعار متاحة أيضًا في
+        <a class="cslk" href="/ar/shop">المتجر الرقمي &rarr; /ar/shop</a>، وهي تصاميم جاهزة وحزم
+        تجهيز للطباعة.
+      </div>
+      <div class="fb">
+        <span>سيليا برنت &middot; القاهرة، مصر</span
+        ><span>دليل طباعة التيشيرت المجاني &middot; صفحة 04</span>
+      </div>
+    </div>
+  </body>
+</html>

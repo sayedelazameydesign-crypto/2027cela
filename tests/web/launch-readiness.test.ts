@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { extractPdfLinks, extractPdfText } from '../../scripts/lib/pdf-text.mjs';
 import { mailtoUrl, whatsappUrl } from '../../apps/web/src/lib/whatsapp';
 import { validateLead } from '../../apps/web/src/lib/lead';
 import { t } from '../../apps/web/src/lib/i18n';
@@ -1193,63 +1194,185 @@ describe('international sales copy on the three sales pages', () => {
   });
 });
 
-describe('the downloadable guide is a real guide, not a placeholder', () => {
-  const GUIDE_SOURCE = 'apps/web/public/guide/guide-content.html';
-  const GUIDE_PDF = 'apps/web/public/guide/printing-guide.pdf';
+describe('the downloadable guides are real guides, not placeholders', () => {
+  /**
+   * The two guides: the English one and the Arabic one. The Arabic file
+   * keeps its words as glyph ids, so both are read back through the text
+   * they draw rather than by looking for wording in the raw bytes.
+   */
+  const GUIDES = [
+    {
+      id: 'english',
+      source: 'apps/web/public/guide/guide-content.html',
+      pdf: 'apps/web/public/guide/printing-guide.pdf',
+      sourcePhrases: ['The 4 techniques explained', 'Comparison Table'],
+      phrases: [
+        'Free T-Shirt Printing Guide',
+        'Screen Printing',
+        'DTF',
+        'DTG',
+        'Vinyl',
+        'How to Prep Your Artwork',
+        'Comparison Table',
+        'Color Separation',
+      ],
+    },
+    {
+      id: 'arabic',
+      source: 'apps/web/public/guide/guide-content.ar.html',
+      pdf: 'apps/web/public/guide/printing-guide.ar.pdf',
+      sourcePhrases: ['شرح التقنيات الأربع', 'جدول المقارنة'],
+      phrases: [
+        'دليل طباعة التيشيرت المجاني',
+        'طباعة الشاشة',
+        'DTF',
+        'DTG',
+        'فينيل',
+        'كيف تجهّز ملفك',
+        'جدول المقارنة',
+        'فصل الألوان',
+      ],
+    },
+  ] as const;
 
-  /** The text the PDF draws on its pages. */
-  function pdfText(): string {
-    const raw = readFileSync(new URL(`../../${GUIDE_PDF}`, import.meta.url)).toString('latin1');
-    return [...raw.matchAll(/\((.*?)\) Tj/g)]
-      .map((match) => match[1] ?? '')
-      .join(' ')
-      .replace(/\\([()\\])/g, '$1');
+  for (const guide of GUIDES) {
+    describe(`the ${guide.id} guide`, () => {
+      /** The text the PDF draws on its pages. */
+      function pdfText(): string {
+        return extractPdfText(readFileSync(new URL(`../../${guide.pdf}`, import.meta.url)));
+      }
+
+      it('ships a real four-page PDF', () => {
+        const bytes = readFileSync(new URL(`../../${guide.pdf}`, import.meta.url));
+        expect(bytes.subarray(0, 8).toString('latin1')).toBe('%PDF-1.4');
+        const raw = bytes.toString('latin1');
+        expect(raw.match(/\/Type \/Page /g)?.length ?? 0).toBe(4);
+        expect(bytes.byteLength).toBeGreaterThan(10_000);
+        // The placeholder that used to ship here said so in as many words.
+        expect(raw.toLowerCase()).not.toContain('placeholder');
+      });
+
+      it('carries the guide content a visitor is promised', () => {
+        const text = pdfText();
+        for (const phrase of guide.phrases) {
+          expect(text, phrase).toContain(phrase);
+        }
+      });
+
+      it('is generated from the guide source, not hand-edited', () => {
+        // The committed PDF must match what the generator produces from
+        // the guide source, so the two can never drift apart.
+        const source = readRawFile(guide.source);
+        for (const phrase of guide.sourcePhrases) {
+          expect(source, phrase).toContain(phrase);
+        }
+        expect(() =>
+          execFileSync(process.execPath, ['scripts/build-guide-pdf.mjs', '--check'], {
+            cwd: fileURLToPath(new URL('../../', import.meta.url)),
+            stdio: 'pipe',
+          }),
+        ).not.toThrow();
+      });
+    });
   }
 
-  it('ships a real four-page PDF', () => {
-    const bytes = readFileSync(new URL(`../../${GUIDE_PDF}`, import.meta.url));
-    expect(bytes.subarray(0, 8).toString('latin1')).toBe('%PDF-1.4');
-    const raw = bytes.toString('latin1');
-    expect(raw.match(/\/Type \/Page /g)?.length ?? 0).toBe(4);
-    expect(bytes.byteLength).toBeGreaterThan(10_000);
-    // The placeholder that used to ship here said so in as many words.
-    expect(raw.toLowerCase()).not.toContain('placeholder');
+  it('embeds the Arabic font, so the Arabic guide reads without it', () => {
+    const raw = readFileSync(
+      new URL('../../apps/web/public/guide/printing-guide.ar.pdf', import.meta.url),
+    ).toString('latin1');
+    // The Arabic face travels inside the file: a TrueType program and the
+    // font descriptor that points at it.
+    expect(raw).toContain('/Subtype /CIDFontType2');
+    expect(raw).toContain('/FontFile2');
+    expect(raw).toContain('/Subtype /Type0');
   });
 
-  it('carries the guide content a visitor is promised', () => {
-    const text = pdfText();
-    for (const phrase of [
-      'Free T-Shirt Printing Guide',
-      'Screen Printing',
-      'DTF',
-      'DTG',
-      'Vinyl',
-      'How to Prep Your Artwork',
-      'Comparison Table',
-      'Color Separation',
-    ]) {
-      expect(text, phrase).toContain(phrase);
-    }
-  });
-
-  it('is generated from the guide source, not hand-edited', () => {
-    // The committed PDF must match what the generator produces from
-    // guide-content.html, so the two can never drift apart.
-    const source = readRawFile(GUIDE_SOURCE);
-    expect(source).toContain('The 4 techniques explained');
-    expect(source).toContain('Comparison Table');
-    expect(() =>
-      execFileSync(process.execPath, ['scripts/build-guide-pdf.mjs', '--check'], {
-        cwd: fileURLToPath(new URL('../../', import.meta.url)),
-        stdio: 'pipe',
-      }),
-    ).not.toThrow();
-  });
-
-  it('is linked from both guide pages and the file is really there', () => {
+  it('links each guide from its own page and both from each page', () => {
+    expect(readRawFile('apps/web/printing-guide.html')).toContain('/guide/printing-guide.pdf');
+    expect(readRawFile('apps/web/ar/printing-guide.html')).toContain(
+      '/guide/printing-guide.ar.pdf',
+    );
     for (const rel of ['apps/web/printing-guide.html', 'apps/web/ar/printing-guide.html']) {
+      expect(readRawFile(rel), rel).toContain('/guide/printing-guide.ar.pdf');
       expect(readRawFile(rel), rel).toContain('/guide/printing-guide.pdf');
     }
-    expect(existsSync(new URL(`../../${GUIDE_PDF}`, import.meta.url))).toBe(true);
+    for (const guide of GUIDES) {
+      expect(existsSync(new URL(`../../${guide.pdf}`, import.meta.url)), guide.pdf).toBe(true);
+    }
   });
+});
+
+describe('the guides carry real clickable links', () => {
+  /**
+   * The links of the two guides are checked as PDF annotations — the objects
+   * a reader clicks — and not by looking for addresses in the body text: a
+   * guide whose links only look like links in its text has no links at all.
+   */
+  const LINKED_GUIDES = [
+    {
+      id: 'english',
+      source: 'apps/web/public/guide/guide-content.html',
+      pdf: 'apps/web/public/guide/printing-guide.pdf',
+      links: ['/color-separation', '/shop'],
+    },
+    {
+      id: 'arabic',
+      source: 'apps/web/public/guide/guide-content.ar.html',
+      pdf: 'apps/web/public/guide/printing-guide.ar.pdf',
+      links: ['/ar/color-separation', '/ar/shop'],
+    },
+  ] as const;
+
+  for (const guide of LINKED_GUIDES) {
+    describe(`the ${guide.id} guide`, () => {
+      /** The annotations of the guide PDF. */
+      function annotations(): ReturnType<typeof extractPdfLinks> {
+        return extractPdfLinks(readFileSync(new URL(`../../${guide.pdf}`, import.meta.url)));
+      }
+
+      it('declares the links in the guide source', () => {
+        const source = readRawFile(guide.source);
+        for (const href of guide.links) {
+          expect(source, href).toContain(`href="${href}"`);
+        }
+      });
+
+      it('turns every link of the source into a clickable area', () => {
+        const source = readRawFile(guide.source);
+        const declared = [...source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(
+          (match) => match[1] ?? '',
+        );
+        expect(declared.length).toBeGreaterThan(0);
+        const opened = new Set(annotations().map((link) => link.uri));
+        for (const href of declared) {
+          expect(opened, `${guide.id}: ${href}`).toContain(`${LAUNCH_ORIGIN}${href}`);
+        }
+      });
+
+      it('points every link at the live site and at nothing else', () => {
+        for (const link of annotations()) {
+          expect(link.uri, guide.id).toMatch(
+            new RegExp(`^${LAUNCH_ORIGIN.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/`),
+          );
+        }
+      });
+
+      it('keeps every clickable area on the page it belongs to', () => {
+        const links = annotations();
+        expect(links.length).toBeGreaterThanOrEqual(guide.links.length);
+        for (const link of links) {
+          const [x0, y0, x1, y1] = link.rect;
+          expect(x1, guide.id).toBeGreaterThan(x0);
+          expect(y1, guide.id).toBeGreaterThan(y0);
+          expect(x0, guide.id).toBeGreaterThanOrEqual(0);
+          expect(y0, guide.id).toBeGreaterThanOrEqual(0);
+          // A4 at 72 points to the inch.
+          expect(x1, guide.id).toBeLessThanOrEqual(595.28);
+          expect(y1, guide.id).toBeLessThanOrEqual(841.89);
+          expect(link.page, guide.id).toBeGreaterThanOrEqual(1);
+          expect(link.page, guide.id).toBeLessThanOrEqual(4);
+        }
+      });
+    });
+  }
 });
