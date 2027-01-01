@@ -30,10 +30,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 4173;
 const TARGET_URL = `http://127.0.0.1:${PORT}/`;
 
-// Calibrated from the first real CI measurements (2026-12-30, two runs of
-// .github/workflows/lighthouse.yml on GitHub-hosted runners): performance
-// 0.87 / 0.93, accessibility + best-practices + seo 1.00 / 1.00. The
-// performance threshold keeps 0.07+ headroom under the worst observed
+// Calibrated from real CI measurements on GitHub-hosted runners.
+// 2026-12-30 (main, before the inner pages existed): performance
+// 0.87 / 0.93, accessibility + best-practices + seo 1.00 / 1.00.
+// 2027-01-01 (this branch): the inner-page rules were moved out of the
+// shared stylesheet, and the home page went from 0.84 to 0.91 / 0.95.
+// The performance threshold keeps ~0.11 headroom under the worst observed
 // score to absorb runner variance; the deterministic categories sit 0.05
 // above theirs so genuine regressions still trip the gate.
 const THRESHOLDS = {

@@ -200,12 +200,36 @@ describe('the sales pages never publish garment prices, minimums, or timelines',
     'apps/web/ar/custom-t-shirt-printing.html',
   ] as const;
 
+  /**
+   * The printable guide is a public asset like any page, so it obeys the
+   * same rule: no garment prices, no garment minimums, no garment
+   * timelines. The PDF is generated from the guide's source, so both are
+   * checked — the PDF's text is stored uncompressed and can be read back.
+   */
+  const GUIDE_SOURCE = 'apps/web/public/guide/guide-content.html';
+  const GUIDE_PDF = 'apps/web/public/guide/printing-guide.pdf';
+
+  /** The visible text of the PDF: the strings it draws on each page. */
+  function pdfText(rel: string): string {
+    const raw = readFileSync(new URL(`../../${rel}`, import.meta.url)).toString('latin1');
+    return [...raw.matchAll(/\((.*?)\) Tj/g)]
+      .map((match) => match[1] ?? '')
+      .join(' ')
+      .replace(/\\([()\\])/g, '$1');
+  }
+
   it('publishes only the fixed digital prices', () => {
     for (const rel of SCOPED) {
       const text = visibleText(page(rel).html);
       const allowed = new Set(['9', '15', '19', '20', '25', '39']);
       for (const [, price] of text.matchAll(/\$(\d+)/g)) {
         expect(allowed, `${rel}: unexpected price $${price}`).toContain(price);
+      }
+    }
+    for (const text of [visibleText(readSource(GUIDE_SOURCE)), pdfText(GUIDE_PDF)]) {
+      const allowed = new Set(['9', '15', '19', '20', '25', '39']);
+      for (const [, price] of text.matchAll(/\$(\d+)/g)) {
+        expect(allowed, `guide: unexpected price $${price}`).toContain(price);
       }
     }
   });
@@ -217,6 +241,12 @@ describe('the sales pages never publish garment prices, minimums, or timelines',
       expect(text, rel).not.toMatch(/\b\d+\s*(?:pieces|units|pcs)\b/i);
       expect(text, rel).not.toMatch(/\b\d+\s*(?:business|working)?\s*days?\b/i);
       expect(text, rel).not.toMatch(/\b\d+\s*weeks?\b/i);
+    }
+    for (const text of [visibleText(readSource(GUIDE_SOURCE)), pdfText(GUIDE_PDF)]) {
+      expect(text, 'guide').not.toMatch(/minimum quantity of \d+/i);
+      expect(text, 'guide').not.toMatch(/\b\d+\s*(?:pieces|units|pcs)\b/i);
+      expect(text, 'guide').not.toMatch(/\b\d+\s*(?:business|working)?\s*days?\b/i);
+      expect(text, 'guide').not.toMatch(/\b\d+\s*weeks?\b/i);
     }
   });
 });

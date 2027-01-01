@@ -9,7 +9,8 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && pnpm --filter @repo/web build",
-    "build:prod": "node scripts/check-launch-ready.mjs && pnpm build",
+    "build:prod": "node scripts/check-launch-ready.mjs && pnpm guide:pdf && pnpm build",
+    "guide:pdf": "node scripts/build-guide-pdf.mjs",
     "typecheck": "tsc -p tsconfig.json && pnpm --filter @repo/web typecheck",
     "test": "vitest run",
     "test:watch": "vitest",

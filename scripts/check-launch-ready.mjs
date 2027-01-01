@@ -171,12 +171,53 @@ function checkTextFiles(root, config) {
   }
 }
 
+/**
+ * The downloadable guide. It used to ship as a one-line placeholder PDF that
+ * said so in as many words, on a page that promises a four-page guide — so
+ * the guard checks that the file is a real four-page PDF with the guide's
+ * own content in it.
+ */
+function checkGuideAssets(root) {
+  const pdfRel = 'apps/web/public/guide/printing-guide.pdf';
+  const sourceRel = 'apps/web/public/guide/guide-content.html';
+  const full = join(root, pdfRel);
+  if (!existsSync(full)) {
+    findings.push(`${pdfRel}: missing the downloadable guide`);
+    return;
+  }
+  const raw = readFileSync(full).toString('latin1');
+  if (!raw.startsWith('%PDF-')) {
+    findings.push(`${pdfRel}: not a PDF file`);
+    return;
+  }
+  const pages = raw.match(/\/Type \/Page /g)?.length ?? 0;
+  if (pages !== 4) {
+    findings.push(`${pdfRel}: expected a 4-page guide, found ${pages} page(s)`);
+  }
+  if (raw.toLowerCase().includes('placeholder')) {
+    findings.push(`${pdfRel}: still the placeholder file — run: pnpm guide:pdf`);
+  }
+  if (raw.length < 10_000) {
+    findings.push(`${pdfRel}: too small to be the guide (${raw.length} bytes)`);
+  }
+  for (const phrase of ['Free T-Shirt Printing Guide', 'Comparison Table']) {
+    if (!raw.includes(phrase)) {
+      findings.push(`${pdfRel}: does not contain "${phrase}"`);
+    }
+  }
+  const source = join(root, sourceRel);
+  if (!existsSync(source)) {
+    findings.push(`${sourceRel}: missing the guide source`);
+  }
+}
+
 const root = process.argv[2]
   ? resolve(process.argv[2])
   : resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const siteConfig = checkSiteConfig(root);
 checkTextFiles(root, siteConfig);
+checkGuideAssets(root);
 
 if (findings.length > 0) {
   error(`Launch guard BLOCKED the production build (${findings.length} finding(s)):`);

@@ -1,4 +1,6 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { mailtoUrl, whatsappUrl } from '../../apps/web/src/lib/whatsapp';
 import { validateLead } from '../../apps/web/src/lib/lead';
@@ -1168,5 +1170,66 @@ describe('international sales copy on the three sales pages', () => {
     expect(sections(enShop)).toBe(sections(arShop));
     expect(sections(enSeparation)).toBe(sections(arSeparation));
     expect(sections(enApparel)).toBe(sections(arApparel));
+  });
+});
+
+describe('the downloadable guide is a real guide, not a placeholder', () => {
+  const GUIDE_SOURCE = 'apps/web/public/guide/guide-content.html';
+  const GUIDE_PDF = 'apps/web/public/guide/printing-guide.pdf';
+
+  /** The text the PDF draws on its pages. */
+  function pdfText(): string {
+    const raw = readFileSync(new URL(`../../${GUIDE_PDF}`, import.meta.url)).toString('latin1');
+    return [...raw.matchAll(/\((.*?)\) Tj/g)]
+      .map((match) => match[1] ?? '')
+      .join(' ')
+      .replace(/\\([()\\])/g, '$1');
+  }
+
+  it('ships a real four-page PDF', () => {
+    const bytes = readFileSync(new URL(`../../${GUIDE_PDF}`, import.meta.url));
+    expect(bytes.subarray(0, 8).toString('latin1')).toBe('%PDF-1.4');
+    const raw = bytes.toString('latin1');
+    expect(raw.match(/\/Type \/Page /g)?.length ?? 0).toBe(4);
+    expect(bytes.byteLength).toBeGreaterThan(10_000);
+    // The placeholder that used to ship here said so in as many words.
+    expect(raw.toLowerCase()).not.toContain('placeholder');
+  });
+
+  it('carries the guide content a visitor is promised', () => {
+    const text = pdfText();
+    for (const phrase of [
+      'Free T-Shirt Printing Guide',
+      'Screen Printing',
+      'DTF',
+      'DTG',
+      'Vinyl',
+      'How to Prep Your Artwork',
+      'Comparison Table',
+      'Color Separation',
+    ]) {
+      expect(text, phrase).toContain(phrase);
+    }
+  });
+
+  it('is generated from the guide source, not hand-edited', () => {
+    // The committed PDF must match what the generator produces from
+    // guide-content.html, so the two can never drift apart.
+    const source = readRawFile(GUIDE_SOURCE);
+    expect(source).toContain('The 4 techniques explained');
+    expect(source).toContain('Comparison Table');
+    expect(() =>
+      execFileSync(process.execPath, ['scripts/build-guide-pdf.mjs', '--check'], {
+        cwd: fileURLToPath(new URL('../../', import.meta.url)),
+        stdio: 'pipe',
+      }),
+    ).not.toThrow();
+  });
+
+  it('is linked from both guide pages and the file is really there', () => {
+    for (const rel of ['apps/web/printing-guide.html', 'apps/web/ar/printing-guide.html']) {
+      expect(readRawFile(rel), rel).toContain('/guide/printing-guide.pdf');
+    }
+    expect(existsSync(new URL(`../../${GUIDE_PDF}`, import.meta.url))).toBe(true);
   });
 });
