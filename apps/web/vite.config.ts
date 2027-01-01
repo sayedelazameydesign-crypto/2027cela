@@ -113,6 +113,9 @@ function siteConfigPlugin(env: Record<string, string>): Plugin {
 
   const values: Record<string, string> = {
     __SITE_ORIGIN__: origin,
+    // The copyright year follows the build clock, so a footer written in
+    // one year does not claim another year after it has been rebuilt.
+    __BUILD_YEAR__: String(new Date().getFullYear()),
     __CONTACT_EMAIL__: email,
     __WHATSAPP_NUMBER__: whatsappDigits,
     __WHATSAPP_DISPLAY__: whatsappValid

@@ -144,6 +144,8 @@ function renderSiteTemplate(content: string, file = ''): string {
   const chrome = chromeTokens(file.replace(/^apps\/web\//, ''));
   const values: Record<string, string> = {
     __SITE_ORIGIN__: LAUNCH_ORIGIN.replace(/\/+$/, ''),
+    // Resolved from the build clock, like the build does.
+    __BUILD_YEAR__: String(new Date().getFullYear()),
     __CONTACT_EMAIL__: OPERATOR_EMAIL,
     __WHATSAPP_NUMBER__: OPERATOR_WHATSAPP_DIGITS,
     __WHATSAPP_DISPLAY__: OPERATOR_WHATSAPP_DISPLAY,
@@ -1049,6 +1051,24 @@ describe('the shared chrome initializes on every page', () => {
         expect(reachesChrome(entry), `${file}: ${entry}`).toBe(true);
       }
     }
+  });
+});
+
+describe('the copyright year follows the build', () => {
+  it('is a build-time token, not a hand-written year', () => {
+    for (const rel of ['apps/web/partials/footer.en.html', 'apps/web/partials/footer.ar.html']) {
+      const text = readRawFile(rel);
+      expect(text, rel).toContain('© __BUILD_YEAR__');
+      expect(text, rel).not.toMatch(/© 20\d\d/);
+    }
+  });
+
+  it('resolves to the current year in the built site', () => {
+    const built = new URL('../../apps/web/dist/index.html', import.meta.url);
+    if (!existsSync(built)) return; // the build has not run in this checkout
+    const html = readFileSync(built, 'utf8');
+    expect(html).toContain(`© ${new Date().getFullYear()}`);
+    expect(html).not.toContain('© __BUILD_YEAR__');
   });
 });
 

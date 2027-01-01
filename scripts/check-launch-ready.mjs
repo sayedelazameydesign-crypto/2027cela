@@ -53,6 +53,8 @@ const TEXT_FILES = [
 const SITE_CONFIG_REL = 'apps/web/site.config.json';
 const ALLOWED_TOKENS = new Set([
   '__SITE_ORIGIN__',
+  // Resolved from the build clock at build time (see vite.config.ts).
+  '__BUILD_YEAR__',
   '__CONTACT_EMAIL__',
   '__WHATSAPP_NUMBER__',
   '__WHATSAPP_DISPLAY__',
