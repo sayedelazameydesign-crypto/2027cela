@@ -282,6 +282,93 @@ FAQ المهيكلة (`FAQPage`) المطابقة للمحتوى المرئي ح
   منشورة؛ فحص `scripts/check-direction2.mjs` بعد البناء يتحقق من ذلك على الصفحات الستّة
   وعلى `llms.txt`، ومن مطابقة الرسائل التسعة للأسعار المنشورة.
 
+## المرحلة 9 — خطة الإطلاق والأرشفة العالمية (Direction 3)
+
+### 9.1 الأصل العام في مكان واحد
+
+الأصل العام (origin) الذي تُبنى منه كل الروابط المطلقة موجود في **مكان واحد فقط**:
+`apps/web/site.config.json` → `origin`. منه تُشتق وقت البناء:
+
+| ما يُشتق                                | كيف               |
+| -------------------------------------- | ----------------- |
+| `rel="canonical"` و`hreflang` لكل صفحة | `__SITE_ORIGIN__` |
+| `sitemap.xml` (١٦ رابطًا)               | `__SITE_ORIGIN__` |
+| سطر `Sitemap:` في `robots.txt`         | `__SITE_ORIGIN__` |
+| كل `@id` في كتل JSON-LD                | `__SITE_ORIGIN__` |
+| روابط `/llms.txt`                      | `__SITE_ORIGIN__` |
+
+`scripts/check-launch-ready.mjs` يرفض أي أصل مكتوب حرفيًا في القوالب، و
+`scripts/check-launch-origin.mjs` يتحقق من البناء نفسه: كل رابط مطلق في كل صفحة
+يشير إلى نفس الأصل، و`sitemap.xml` بـ١٦ رابطًا على نفس الأصل، و`robots.txt` و`llms.txt`
+متسقة معه، و**لا يبقى أي أصل آخر في البناء** (وهو ما يمنع تكرار المحتوى).
+تغيير النطاق = سطر واحد في `site.config.json` + إعادة البناء.
+
+### 9.2 المسار المجاني: نطاق `pages.dev` بعلامة تجارية
+
+نطاق Cloudflare Pages المجاني هو `<اسم المشروع>.pages.dev`، وهو قابل للفهرسة
+عاديًا لدى Google وBing. المسار الأقوى بلا أي تكلفة:
+
+1. في Cloudflare: Pages → المشروع `2027cela` → **Rename** إلى `celiaprint`.
+   يصبح النطاق `https://celiaprint.pages.dev`، ويحوّل Cloudflare النطاق القديم
+   `2027cela.pages.dev` إلى **301** على الجديد تلقائيًا (لا تكرار محتوى، ولا
+   إعداد يدوي).
+2. في هذا المستودع: `origin` → `https://celiaprint.pages.dev`، ثم بناء ونشر.
+3. `gh workflow run deploy.yml --ref main --field project_name=celiaprint`
+   (اسم المشروع مدخل في `deploy.yml`؛ الإنتاج مثبّت على `main`).
+
+> **الترتيب مهم:** اربط النطاق أو غيّر اسم المشروع في Cloudflare **قبل** نشر
+> بناء يحمل canonical على نطاق غير موجود، وإلا خدم الموقع canonical إلى ميت.
+
+### 9.3 المسار المدفوع: نطاق مخصّص
+
+لو اشتريت نطاقًا مثل `celiaprint.com` (نحو ‎$10/سنة):
+
+1. Cloudflare Pages → المشروع → **Custom domains** → أضف النطاق.
+2. Cloudflare ينشئ **301 من `2027cela.pages.dev` إلى النطاق المخصّص** تلقائيًا —
+   على مستوى الـ zone، **لا** في `public/_redirects` (قواعد `_redirects` لا
+   تميّز المضيف، redirect كامل النطاق فيها يسبّب حلقة لا نهائية على
+   النطاق المخصّص نفسه).
+3. حدّث `origin` إلى النطاق المخصّص وانشر. تحقّق بـ
+   `curl -I https://2027cela.pages.dev/shop` أن الحالة `301` والموقع الوجهة
+   هو النطاق الجديد.
+
+### 9.4 قائمة تحقق نهائية (نفّذها بالترتيب)
+
+- [ ] **A. النطاق** — اتبع 9.2 أو 9.3. لا تنشر قبل اكتمال هذه الخطوة.
+- [ ] **B. التحقق المحلي** — `pnpm build:prod && pnpm test && pnpm typecheck && pnpm lint && pnpm format:check`
+      ثم `node scripts/check-direction2.mjs && node scripts/check-launch-origin.mjs`.
+- [ ] **C. الدمج** — ادمج PR #47 إلى `main` بعد نجاح `CI / checks` (يشغّل
+      Playwright + axe + Lighthouse على Chromium — لا يُشغَّل محليًا).
+- [ ] **D. النشر** — `gh workflow run deploy.yml --ref main` (أو من تبويب
+      Actions). البوابة المعتمدة هي `production` وبها أسرار Cloudflare.
+- [ ] **E. الفحص الحيّ** — على النطاق النهائي: ١٦ صفحة + `404` ترجع 200/404
+      صحيحًا، و`/sitemap.xml` و`/robots.txt` و`/llms.txt` ترجع 200،
+      و`curl -I` على النطاق القديم يعيد 301 إلى الجديد.
+- [ ] **F. Search Console** — أضف المورد من نوع **Domain** على النطاق النهائي
+      (يتطلب التحقق عبر DNS). أرسل `sitemap.xml` من
+      **Sitemaps → Sitemap XML**. لا تستخدم `/ping` — أوقف جوجل نقطة `ping` رسميًا.
+      استخدم **URL Inspection** على `/shop` و`/color-separation` بعد النشر.
+- [ ] **G. Bing Webmaster Tools** — استورد الموقع من Search Console (أسهل)،
+      وأرسل `sitemap.xml`. Bing يغذّي نتائج ChatGPT وCopilot.
+- [ ] **H. التحقق من البيانات المنظَّمة** — على
+      `https://search.google.com/test/rich-results?url=<URL>` لكل من
+      `/shop` و`/color-separation` و`/custom-t-shirt-printing`، للتأكد من ظهور
+      الأسعار والخدمات. محليًا: `node scripts/check-direction2.mjs` يتحقق من
+      صحة الـ 36 كتلة ومن تطابقها مع ما يراه الزائر.
+- [ ] **I. الأرشفة بالذكاء الاصطناعي** — `robots.txt` يسمح صراحةً لـ
+      `GPTBot` و`OAI-SearchBot` و`ChatGPT-User` و`ClaudeBot` و`PerplexityBot`
+      و`Google-Extended` و`Applebot-Extended`، و`/llms.txt` يقدّم ملخصًا
+      قابلًا للقراءة الآلية. لا خطوة إضافية مطلوبة.
+- [ ] **J. القياس** — بعد أسبوعين: Search Console → **Pages** (الأرشفة)
+      و**Performance** (الأحبار والظهور)، وBing → **IndexNow** (فهرسة فورية مجانية).
+
+### 9.5 ما لا يمكن أداؤته من بيئة الوكيل
+
+الخطوات التي تتطلب حسابًا أو لوحة تحكم أو متصفحًا — ربط نطاق في Cloudflare،
+رفع `sitemap.xml` في Search Console / Bing، وتشغيل Rich Results Test — تحتاج
+دخولك أنت. كل ما عداها مُحضَّر في المستودع: الأرشيف جاهز للنشر، والبيانات
+المنظَّمة صالحة ومطابقة، والتحقق آلي عبر السكربتين.
+
 ## قيود معروفة متبقية
 
 - **النموذج بلا JavaScript:** النموذج مصمم للعمل مع JS (المعاينة ثم الإرسال اليدوي من الزائر).
