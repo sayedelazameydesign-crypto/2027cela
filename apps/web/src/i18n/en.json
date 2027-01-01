@@ -61,5 +61,12 @@
   "sep.result.vectorize.title": "Vector redraw — send whatever you have",
   "sep.result.vectorize.body": "A photo, screenshot, or low-resolution logo is enough to start. We redraw it as clean, editable vector artwork and deliver AI / EPS / SVG sources you can reuse and edit yourself.",
   "sep.underbase": "Printing on a dark garment? A white underbase is built into this separation, so your colors stay bright on the shirt.",
-  "sep.ctaMessage": "Hello, the separation advisor recommended: {title}. I will send my artwork, garment color, and ink type."
+  "sep.ctaMessage": "Hello, the separation advisor recommended: {title}. I will send my artwork, garment color, and ink type.",
+  "send.button": "Send my request",
+  "send.sending": "Sending…",
+  "send.sent": "Request sent",
+  "send.success": "Request received — reference {ref}. We will reply on the contact you gave us.",
+  "send.successNoRef": "Request received. We will reply on the contact you gave us.",
+  "send.invalid": "Some details were not accepted. Check the form and try again, or send the summary on WhatsApp.",
+  "send.error": "We could not send the request just now. Your summary is still here — try again, or send it yourself on WhatsApp or email."
 }

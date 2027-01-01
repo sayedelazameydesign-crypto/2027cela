@@ -119,6 +119,7 @@
       }
     </script>
     <script type="module" src="/src/main.ts"></script>
+    <meta name="quote-endpoint" content="__QUOTE_ENDPOINT__" />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
@@ -663,9 +664,9 @@
             <p class="section-eyebrow">احصل على سعرك</p>
             <h2>طلب عرض سعر</h2>
             <p class="lead">
-              املأ النموذج المختصر وعاين طلبك. لا يُحفظ شيء على هذا الموقع ولا يُرسل شيء تلقائياً: أنت
-              من يرسل الرسالة بنفسه عبر واتساب أو البريد، ويمكنك إرفاق ملف التصميم من هناك إن وُجد
-              لديك. سنردّ عليك بالسعر والمدة المؤكدين لطلبك.
+              املأ النموذج المختصر وعاين طلبك، ثم أرسله من هذه الصفحة مباشرة — أو أرسل الملخص بنفسك
+              عبر واتساب أو البريد. ملفات التصميم تُرفَق منك داخل واتساب أو البريد، لأن الموقع لا
+              يوفر خدمة رفع ملفات. سنردّ عليك بالسعر والمدة المؤكدين لطلبك.
             </p>
           </div>
           <div class="quote-grid">
@@ -748,13 +749,24 @@
                 ></textarea>
                 <span class="field-error" id="err-message" hidden></span>
               </label>
+              <div class="hp" aria-hidden="true">
+                <label
+                  >الموقع
+                  <input
+                    id="lead-website"
+                    name="website"
+                    type="text"
+                    tabindex="-1"
+                    autocomplete="off"
+                /></label>
+              </div>
               <button type="submit" class="btn-accent">معاينة طلبي</button>
               <p id="lead-errors" class="sr-only" role="alert"></p>
             </form>
             <aside class="side-panel reveal" aria-label="ماذا يحدث بعد إرسال طلبك">
               <h3>ماذا يحدث بعد ذلك؟</h3>
               <ol class="side-steps">
-                <li>ترسل الملخص — وتُرفق ملف التصميم في واتساب أو البريد إن وُجد لديك.</li>
+                <li>ترسل الملخص من هذه الصفحة، أو تحتفظ به لواتساب أو البريد — وتُرفق ملف التصميم هناك إن وُجد لديك.</li>
                 <li>نتناقش معك في القطعة والتقنية والألوان والكمية.</li>
                 <li>تصلك الأسعار والمدة المؤكدة كتابةً، وتعتمد التصميم قبل بدء الإنتاج.</li>
               </ol>
@@ -846,10 +858,13 @@
         <button id="btn-copy" type="button" class="secondary">نسخ الملخص</button>
         <p id="copy-status" class="copy-status" role="status" hidden></p>
         <label class="check"
-          ><input id="consent" type="checkbox" /> أوافق على أن تتواصل معي سيليا برنت بخصوص هذا
-          الطلب. سأرسل الرسالة بنفسي.</label
+          ><input id="consent" type="checkbox" /> أوافق على أن تحتفظ سيليا برنت بهذه البيانات
+          وتتواصل معي بخصوص هذا الطلب (انظر <a href="/ar/privacy">سياسة الخصوصية</a>).</label
         >
         <p id="consent-hint" class="small">ضع علامة على خانة الموافقة لتفعيل الإرسال.</p>
+        <button id="btn-send" type="button" class="btn-accent" disabled>أرسل طلبي</button>
+        <p id="send-status" class="send-status" role="status" aria-live="polite" hidden></p>
+        <p class="small">تفضّل إرسالها بنفسك؟ واتساب والبريد في الأسفل.</p>
         <a id="btn-whatsapp" class="btn" target="_blank" rel="noopener" hidden
           >الإرسال عبر واتساب (أنت تضغط إرسال)</a
         >

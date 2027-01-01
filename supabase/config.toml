@@ -1,0 +1,12 @@
+# Celia Print lead storage: a dedicated Supabase project (never the shared
+# `ai-2027-24x7` project). See docs/web-launch.md, Phase 12.
+project_id = "hodtcmsaothqhecmfgbe"
+
+[api]
+enabled = true
+
+# The quote form is called from the browser, so the function is public.
+# Abuse is limited by server-side validation, the honeypot, the body-size cap,
+# and the origin allow-list — not by a JWT.
+[functions.submit-quote]
+verify_jwt = false

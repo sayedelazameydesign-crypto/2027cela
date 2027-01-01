@@ -32,6 +32,9 @@ const ALLOWED_HOSTS = new Set([
   'www.sitemaps.org',
   'www.w3.org',
 ]);
+// The quote form's submit endpoint (Supabase edge function). It is the only
+// non-site origin the shipped build may call, and it is read from site.config.json.
+if (config.quoteEndpoint) ALLOWED_HOSTS.add(new URL(config.quoteEndpoint).host);
 
 const problems = [];
 
@@ -112,7 +115,7 @@ for (const match of llms.matchAll(/__SITE_ORIGIN__|https?:\/\/[^\s"'<>]+/g)) {
 const foreign = files.filter((file) => {
   const text = readFileSync(file, 'utf8');
   const host = new URL(ORIGIN).host;
-  return [...text.matchAll(/https?:\/\/([^\s"'<>()\\/`]+)/g)].some(
+  return [...text.matchAll(/https?:\/\/([^\s"'<>()\\/`;]+)/g)].some(
     (m) => !ALLOWED_HOSTS.has(m[1]) && m[1] !== host,
   );
 });
