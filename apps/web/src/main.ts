@@ -15,6 +15,7 @@ import { MAX_SUGGESTIONS, recommendTechniques } from './lib/advisor';
 import { mailtoUrl, whatsappUrl } from './lib/whatsapp';
 import { dictFor, t, type Dict, type Lang } from './lib/i18n';
 import { requestSource } from './lib/source';
+import { postQuote, quotePayload } from './lib/submit';
 import { CONTACT_EMAIL, initChrome, WHATSAPP_NUMBER } from './chrome';
 
 // Shared header/reveal/contact behaviour — the same module the sub-pages load.
@@ -182,8 +183,19 @@ const btnEmail = el<HTMLAnchorElement>('btn-email');
 const btnClose = el<HTMLButtonElement>('btn-close');
 const btnCopy = el<HTMLButtonElement>('btn-copy');
 const copyStatus = el<HTMLElement>('copy-status');
+const btnSend = el<HTMLButtonElement>('btn-send');
+const sendStatus = el<HTMLElement>('send-status');
+const honeypot = el<HTMLInputElement>('lead-website');
+
+// The backend that stores a submitted request. It ships as a <meta> tag so the
+// same build can be pointed at another endpoint (or have it removed, which
+// leaves the preview + WhatsApp/email flow working on its own).
+const QUOTE_ENDPOINT =
+  document.querySelector('meta[name="quote-endpoint"]')?.getAttribute('content')?.trim() ?? '';
 
 let current: LeadInput | null = null;
+/** idle → sending → sent | failed; a new preview resets it to idle. */
+let sendState: 'idle' | 'sending' | 'sent' | 'failed' = 'idle';
 
 function messageVars(lead: LeadInput): Record<string, string> {
   return {
@@ -237,9 +249,27 @@ function setLink(a: HTMLAnchorElement, href: string | null): void {
 }
 
 /** Sending needs the visitor's consent; the visitor presses send themselves. */
+function setSendStatus(message: string, kind: 'ok' | 'error' | ''): void {
+  sendStatus.textContent = message;
+  sendStatus.hidden = message === '';
+  sendStatus.classList.toggle('is-ok', kind === 'ok');
+  sendStatus.classList.toggle('is-error', kind === 'error');
+}
+
 function updateActions(): void {
   const consented = current !== null && consent.checked;
   consentHint.hidden = consent.checked;
+
+  // The direct send needs consent, a valid preview, and no send in flight.
+  const canSend = consented && sendState !== 'sending' && sendState !== 'sent';
+  btnSend.disabled = !canSend;
+  btnSend.setAttribute('aria-disabled', String(!canSend));
+  btnSend.textContent =
+    sendState === 'sent'
+      ? t(dict, 'send.sent')
+      : sendState === 'sending'
+        ? t(dict, 'send.sending')
+        : t(dict, 'send.button');
 
   btnWhatsapp.hidden = WHATSAPP_NUMBER === '';
   if (current && consented) {
@@ -274,6 +304,9 @@ function openPreview(lead: LeadInput): void {
   consent.checked = false;
   copyStatus.textContent = '';
   copyStatus.hidden = true;
+  // A new preview is a new request: forget the previous send result.
+  sendState = 'idle';
+  setSendStatus('', '');
   updateActions();
   dialog.showModal();
 }
@@ -353,6 +386,47 @@ async function copySummary(): Promise<void> {
 
 btnCopy.addEventListener('click', () => {
   void copySummary();
+});
+
+/**
+ * Send the previewed request straight to the backend. The server re-validates
+ * every field (and the page tag) before storing anything; its answer drives
+ * the status line, so the visitor always learns what happened — and the
+ * WhatsApp/email links stay available whatever the outcome.
+ */
+async function sendRequest(): Promise<void> {
+  if (current === null || !consent.checked || sendState === 'sending') return;
+  sendState = 'sending';
+  setSendStatus(t(dict, 'send.sending'), '');
+  updateActions();
+  const result = await postQuote(
+    QUOTE_ENDPOINT,
+    quotePayload(current, {
+      sourceLabel: source,
+      locale: lang,
+      honeypot: honeypot.value,
+    }),
+  );
+  if (result.status === 'ok') {
+    sendState = 'sent';
+    setSendStatus(
+      result.id === null
+        ? t(dict, 'send.successNoRef')
+        : t(dict, 'send.success', { ref: result.id.slice(0, 8) }),
+      'ok',
+    );
+  } else {
+    sendState = 'failed';
+    setSendStatus(
+      result.status === 'invalid' ? t(dict, 'send.invalid') : t(dict, 'send.error'),
+      'error',
+    );
+  }
+  updateActions();
+}
+
+btnSend.addEventListener('click', () => {
+  void sendRequest();
 });
 
 // ---------- Work gallery: garment filters & image lightbox ----------

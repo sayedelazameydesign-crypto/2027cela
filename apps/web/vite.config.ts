@@ -14,6 +14,8 @@ interface SiteConfigFile {
   whatsappNumber: string;
   whatsappDisplay: string;
   organizationDescription: { en: string; ar: string };
+  /** Supabase edge function that receives quote requests ("" disables it). */
+  quoteEndpoint: string;
 }
 
 const page = (p: string) => fileURLToPath(new URL(p, import.meta.url));
@@ -111,8 +113,33 @@ function siteConfigPlugin(env: Record<string, string>): Plugin {
   const whatsappValid = whatsappDigits.length >= 7;
   const configDigits = siteConfig.whatsappNumber.replace(/\D/g, '');
 
+  // The quote form posts here. An empty value disables the direct path, so the
+  // form falls back to the preview + WhatsApp/email flow (see src/lib/submit.ts).
+  const quoteEndpointRaw = (
+    hasOwn(env, 'VITE_QUOTE_ENDPOINT') ? (env.VITE_QUOTE_ENDPOINT ?? '') : siteConfig.quoteEndpoint
+  ).trim();
+  let quoteEndpoint = '';
+  let quoteOrigin = '';
+  if (quoteEndpointRaw !== '') {
+    let parsed: URL;
+    try {
+      parsed = new URL(quoteEndpointRaw);
+    } catch {
+      throw new Error(`Invalid quote endpoint in apps/web/site.config.json: ${quoteEndpointRaw}`);
+    }
+    if (!/^https?:$/.test(parsed.protocol)) {
+      throw new Error(`Quote endpoint must be http(s): ${quoteEndpointRaw}`);
+    }
+    quoteEndpoint = parsed.toString();
+    quoteOrigin = parsed.origin;
+  }
+
   const values: Record<string, string> = {
     __SITE_ORIGIN__: origin,
+    __QUOTE_ENDPOINT__: quoteEndpoint,
+    // Injected into the Content-Security-Policy so only this origin is
+    // reachable from the browser besides the site itself.
+    __QUOTE_CSP_ORIGIN__: quoteOrigin === '' ? '' : ` ${quoteOrigin}`,
     // The copyright year follows the build clock, so a footer written in
     // one year does not claim another year after it has been rebuilt.
     __BUILD_YEAR__: String(new Date().getFullYear()),
@@ -228,7 +255,7 @@ function siteConfigPlugin(env: Record<string, string>): Plugin {
     closeBundle() {
       // Public-dir files (robots.txt/sitemap.xml/llms.txt) are copied as-is by Vite,
       // so resolve their tokens after the bundle/public copy has been written.
-      for (const rel of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
+      for (const rel of ['robots.txt', 'sitemap.xml', 'llms.txt', '_headers']) {
         const file = join(outDir, rel);
         if (!existsSync(file)) continue;
         let content = readFileSync(file, 'utf8');

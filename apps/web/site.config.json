@@ -6,5 +6,6 @@
   "organizationDescription": {
     "en": "Garment printing and graphic design services in Cairo, Egypt.",
     "ar": "خدمات طباعة الملابس والتصميم الجرافيكي في القاهرة، مصر."
-  }
+  },
+  "quoteEndpoint": "https://hodtcmsaothqhecmfgbe.supabase.co/functions/v1/submit-quote"
 }

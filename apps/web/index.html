@@ -131,6 +131,7 @@
       }
     </script>
     <script type="module" src="/src/main.ts"></script>
+    <meta name="quote-endpoint" content="__QUOTE_ENDPOINT__" />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
@@ -694,9 +695,9 @@
             <p class="section-eyebrow">Get your price</p>
             <h2>Request a quote</h2>
             <p class="lead">
-              Fill in the short form and preview your request. Nothing is stored on this website and
-              nothing is sent automatically: you send the message yourself on WhatsApp or by email,
-              and you can attach your design file there if you have one. We reply with the confirmed
+              Fill in the short form and preview your request, then send it straight from this page —
+              or send the summary yourself on WhatsApp or email. Design files are attached by you in
+              WhatsApp or email, because the site has no upload service. We reply with the confirmed
               price and timeline for your order.
             </p>
           </div>
@@ -780,6 +781,17 @@
                 ></textarea>
                 <span class="field-error" id="err-message" hidden></span>
               </label>
+              <div class="hp" aria-hidden="true">
+                <label
+                  >Website
+                  <input
+                    id="lead-website"
+                    name="website"
+                    type="text"
+                    tabindex="-1"
+                    autocomplete="off"
+                /></label>
+              </div>
               <button type="submit" class="btn-accent">Preview my request</button>
               <p id="lead-errors" class="sr-only" role="alert"></p>
             </form>
@@ -787,8 +799,8 @@
               <h3>What happens next?</h3>
               <ol class="side-steps">
                 <li>
-                  You send the summary — and attach your design file in WhatsApp or email if you
-                  have one.
+                  You send the summary from this page, or keep it for WhatsApp or email — attaching
+                  your design file there if you have one.
                 </li>
                 <li>We discuss garment, technique, colors, and quantity with you.</li>
                 <li>
@@ -881,10 +893,13 @@
         <button id="btn-copy" type="button" class="secondary">Copy summary</button>
         <p id="copy-status" class="copy-status" role="status" hidden></p>
         <label class="check"
-          ><input id="consent" type="checkbox" /> I agree that Celia Print may contact me about this
-          request. I will send the message myself.</label
+          ><input id="consent" type="checkbox" /> I agree that Celia Print may store these details
+          and contact me about this request (see the <a href="/privacy">privacy policy</a>).</label
         >
         <p id="consent-hint" class="small">Tick the consent box to enable sending.</p>
+        <button id="btn-send" type="button" class="btn-accent" disabled>Send my request</button>
+        <p id="send-status" class="send-status" role="status" aria-live="polite" hidden></p>
+        <p class="small">Prefer to send it yourself? WhatsApp and email are below.</p>
         <a id="btn-whatsapp" class="btn" target="_blank" rel="noopener" hidden
           >Send via WhatsApp (you press send)</a
         >

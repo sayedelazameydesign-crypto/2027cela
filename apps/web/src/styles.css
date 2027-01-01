@@ -1765,6 +1765,29 @@ textarea[aria-invalid='true'] {
   font-size: 0.9rem;
   margin: 0;
 }
+
+/* Status line of the direct send (success or failure, announced politely). */
+.send-status {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.send-status.is-ok {
+  color: #0e7c3f;
+}
+.send-status.is-error {
+  color: #b42318;
+}
+
+/* Honeypot: hidden from people, visible to naive bots. Not focusable. */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 .grid-form > button[type='submit'] {
   grid-column: 1 / -1;
   min-height: 54px;

@@ -81,6 +81,8 @@ const LAUNCH_ORIGIN = siteConfig.origin;
 const OPERATOR_EMAIL = siteConfig.email;
 const OPERATOR_WHATSAPP_DIGITS = siteConfig.whatsappNumber;
 const OPERATOR_WHATSAPP_DISPLAY = siteConfig.whatsappDisplay;
+const QUOTE_ORIGIN =
+  siteConfig.quoteEndpoint === '' ? '' : new URL(siteConfig.quoteEndpoint).origin;
 
 const WORK_FILES = [
   'work-cartoon-tee-design.jpg',
@@ -163,6 +165,11 @@ function renderSiteTemplate(content: string, file = ''): string {
     __ROOT__: chrome.root,
     __HOME__: chrome.home,
     __LANG_HREF__: chrome.langHref,
+    // The quote endpoint and the CSP origin it adds, exactly as the build
+    // derives them from site.config.json.
+    __QUOTE_ENDPOINT__: siteConfig.quoteEndpoint,
+    __QUOTE_CSP_ORIGIN__:
+      siteConfig.quoteEndpoint === '' ? '' : ` ${new URL(siteConfig.quoteEndpoint).origin}`,
     ...orderTokens(),
   };
   return content.replace(/__[A-Z0-9_]+__/g, (token) => {
@@ -432,6 +439,11 @@ describe('canonical / sitemap / robots consistency', () => {
         if (url.startsWith('https://formbold.com/')) {
           continue;
         }
+        // The quote form posts to the configured backend (Supabase); that one
+        // origin is expected, everything else must stay on the launch origin.
+        if (QUOTE_ORIGIN !== '' && url.startsWith(`${QUOTE_ORIGIN}/`)) {
+          continue;
+        }
         expect(new URL(url).origin, `${file}: ${url}`).toBe(LAUNCH_ORIGIN);
       }
     }
@@ -485,12 +497,17 @@ describe('canonical / sitemap / robots consistency', () => {
     expect(en).toContain('Cairo, Egypt');
     expect(en).toContain('garment printing');
     expect(en).toContain('the garment type');
-    expect(en).toContain('no files are received');
+    // The privacy pages must state where the request goes and that uploads
+    // are not received by the site itself.
+    expect(en).toContain('No design files are received');
+    expect(en).toContain('Supabase');
+    expect(en).toContain('Send my request');
     expect(ar).toContain('سيليا برنت');
     expect(ar).toContain('القاهرة، مصر');
     expect(ar).toContain('طباعة الملابس');
     expect(ar).toContain('نوع القطعة');
-    expect(ar).toContain('لا تُستقبل أي ملفات');
+    expect(ar).toContain('لا تُستقبل أي ملفات تصميم');
+    expect(ar).toContain('أرسل طلبي');
   });
 });
 

@@ -65,6 +65,9 @@ const ALLOWED_TOKENS = new Set([
   '__WHATSAPP_NUMBER__',
   '__WHATSAPP_DISPLAY__',
   '__WHATSAPP_URL__',
+  // Quote form endpoint + its CSP origin (see apps/web/vite.config.ts).
+  '__QUOTE_ENDPOINT__',
+  '__QUOTE_CSP_ORIGIN__',
   // Locale-aware chrome tokens (see apps/web/src/lib/layout.ts).
   '__ROOT__',
   '__HOME__',
