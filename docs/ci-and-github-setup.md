@@ -57,14 +57,22 @@ Deployment is a **separate, manual** workflow, so CI still never deploys:
 
 - Trigger: `workflow_dispatch` only, restricted in code to `refs/heads/main` (Actions tab, or
   `gh workflow run deploy.yml --ref main`); dispatching from another ref fails before deploy.
-- Inputs: `project_name` only (default `2027cela`). The Pages production branch is fixed to `main`
-  in the workflow.
+- Inputs: `project_name` (default `2027cela`), `rename_from` (the project that serves the site
+  today), `allow_create` (whether the target project may be created) and `retire_old` (whether the
+  old project is deleted once the new hostname is verified). The Pages production branch is fixed
+  to `main` in the workflow.
 - Job: `deploy`, on the protected `production` environment, with a 20-minute timeout and
   `contents: read`.
 - Steps: frozen install → `pnpm audit` → `format:check` → `lint` → `typecheck` → `test` →
-  `pnpm build:prod` (the launch-placeholder/site-config guard plus the site build) → create the
-  Pages project if it does not exist → deploy `apps/web/dist` with `wrangler pages deploy`. The
-  gates re-run on the exact commit being deployed; they are not assumed from a separate CI run.
+  `pnpm build:prod` (the launch-placeholder/site-config guard plus the site build) → free the
+  target project name → create the Pages project if it does not exist (only with
+  `allow_create=true`) → deploy `apps/web/dist` with `wrangler pages deploy` → wait for the new
+  hostname to answer 200 with the new build → optionally delete the old project. The gates re-run
+  on the exact commit being deployed; they are not assumed from a separate CI run.
+- Moving the site to another `pages.dev` hostname: the hostname of a Pages project is fixed when
+  the project is created — renaming a project frees its name but does not move its address. So
+  the move is: free the new name, create the project that carries it, deploy to it, verify the
+  new hostname, and retire the old project. See `docs/web-launch.md` §9.2.
 - Secrets used (environment `production`): `CLOUDFLARE_API_TOKEN` (Pages:Edit and
   Account:Read) and `CLOUDFLARE_ACCOUNT_ID`. Nothing else is needed; the public contact values are
   sourced from `apps/web/site.config.json` (optional `VITE_*` build overrides aside).

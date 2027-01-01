@@ -15,6 +15,24 @@ name: Deploy
 #
 # The production branch is fixed to main in code below; dispatching this
 # workflow from any other ref fails before install/build/deploy.
+#
+# Moving the site to another pages.dev hostname
+# ----------------------------------------------
+# The hostname of a Pages project is fixed when the project is created:
+# renaming a project frees its *name*, it does not move its address. So
+# moving the site to a new hostname is done the way Cloudflare does it:
+#
+#   1. free the new name (rename an old project back if a previous attempt
+#      already took it),
+#   2. create the project that will carry the new hostname,
+#   3. deploy to it,
+#   4. wait until the new hostname answers 200 with the new build,
+#   5. retire the old project, so the old hostname stops serving a second
+#      copy of the site.
+#
+# `rename_from` names the old project, `project_name` the new one, and
+# `allow_create=true` is what allows the new project to be created. The old
+# project is left alone unless `retire_old=true` is passed as well.
 
 on:
   workflow_dispatch:
@@ -25,15 +43,24 @@ on:
         default: '2027cela'
       rename_from:
         description: >
-          Rename an existing Pages project to project_name before deploying
-          (one-time migration; leave empty to deploy as-is). Cloudflare then
-          serves the new hostname and 301s the old one on its own.
+          The Pages project that serves the site today. When it differs from
+          project_name, the workflow moves the site to the new hostname: it
+          frees the new name, creates the project that carries it, deploys,
+          verifies the new hostname, and reports the old one.
         required: false
         default: ''
       allow_create:
         description: >
-          Create the project if it does not exist (a first deploy). Leave
-          false so a mistyped name cannot publish a second live site.
+          Create the project if it does not exist (the project that carries
+          the new hostname). Leave false so a mistyped name cannot publish a
+          second live site.
+        required: false
+        default: 'false'
+      retire_old:
+        description: >
+          Delete the old project once the new hostname is verified, so the old
+          hostname stops serving duplicate content. Leave false to keep the
+          old project (it keeps serving the old build) for now.
         required: false
         default: 'false'
 
@@ -92,56 +119,38 @@ jobs:
       - name: Build production bundle
         run: pnpm build:prod
 
-      - name: Rename the Pages project (one-time migration)
+      - name: Free the target project name
         if: inputs.rename_from != '' && inputs.rename_from != inputs.project_name
         env:
           FROM: ${{ inputs.rename_from }}
           TO: ${{ inputs.project_name }}
         run: |
           set -euo pipefail
+          # A previous attempt may have renamed the old project onto the name
+          # the new hostname needs. The name has to be free before the new
+          # project can claim the hostname, so it is moved back. The old
+          # project keeps serving its own hostname either way: renaming a
+          # project changes its name, not its address.
           projects="$(pnpm wrangler pages project list --json)"
-          if jq -e --arg name "$TO" 'any(.[]; .["Project Name"] == $name)' <<<"$projects" >/dev/null; then
-            echo "::notice title=Pages project::$TO already exists — the rename is skipped."
+          if ! jq -e --arg name "$TO" 'any(.[]; .["Project Name"] == $name)' <<<"$projects" >/dev/null; then
+            echo "::notice title=Pages project::The name $TO is free — nothing to move back."
             exit 0
           fi
-          if ! jq -e --arg name "$FROM" 'any(.[]; .["Project Name"] == $name)' <<<"$projects" >/dev/null; then
-            echo "::error title=Pages project::There is no project named $FROM — check the name."
-            exit 1
+          if jq -e --arg name "$FROM" 'any(.[]; .["Project Name"] == $name)' <<<"$projects" >/dev/null; then
+            echo "::notice title=Pages project::Both $TO and $FROM exist — leaving them as they are."
+            exit 0
           fi
           response="$(curl -sS -X PATCH \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             -H "Content-Type: application/json" \
-            --data "{\"name\":\"$TO\"}" \
-            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$FROM")"
-          echo "$response" > rename-response.json
+            --data "{\"name\":\"$FROM\"}" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$TO")"
           if ! jq -e '.success == true' <<<"$response" >/dev/null; then
-            echo "::error title=Pages project::The rename API call did not succeed."
+            echo "::error title=Pages project::Could not move $TO back to $FROM."
             jq -r '.errors[]? | "::error title=Pages project::\(.message)"' <<<"$response" || true
             exit 1
           fi
-          echo "::notice title=Pages project::Renamed $FROM to $TO."
-
-      - name: Wait for the new hostname and check the old one
-        if: inputs.rename_from != '' && inputs.rename_from != inputs.project_name
-        env:
-          FROM: ${{ inputs.rename_from }}
-          TO: ${{ inputs.project_name }}
-        run: |
-          set -euo pipefail
-          code="000"
-          for _ in $(seq 1 30); do
-            code="$(curl -s -o /dev/null -w '%{http_code}' "https://$TO.pages.dev/" || echo 000)"
-            if [ "$code" = "200" ]; then break; fi
-            sleep 10
-          done
-          echo "::notice title=Pages project::https://$TO.pages.dev/ answers $code."
-          if [ "$code" != "200" ]; then
-            echo "::error title=Pages project::The new hostname does not answer yet — not deploying over it."
-            exit 1
-          fi
-          old_code="$(curl -s -o /dev/null -w '%{http_code}' "https://$FROM.pages.dev/" || echo 000)"
-          old_target="$(curl -s -o /dev/null -w '%{redirect_url}' "https://$FROM.pages.dev/" || true)"
-          echo "::notice title=Pages project::https://$FROM.pages.dev/ answers $old_code -> ${old_target:-no redirect target}"
+          echo "::notice title=Pages project::Moved $TO back to $FROM — the name $TO is free for the new project."
 
       - name: Ensure Cloudflare Pages project exists
         env:
@@ -157,7 +166,7 @@ jobs:
           # site under a second hostname — duplicate content on the same
           # account. That has to be asked for, not assumed.
           if [ "$ALLOW_CREATE" != "true" ]; then
-            echo "::error title=Pages project::There is no project named $PROJECT_NAME. Pass allow_create=true to create it (a first deploy), or use rename_from to rename the existing project instead."
+            echo "::error title=Pages project::There is no project named $PROJECT_NAME. Pass allow_create=true to create it (the project that carries the new hostname), or dispatch with rename_from to move the site off the old project."
             exit 1
           fi
           pnpm wrangler pages project create "$PROJECT_NAME" \
@@ -171,3 +180,62 @@ jobs:
           pnpm wrangler pages deploy apps/web/dist
           --project-name="$PROJECT_NAME"
           --branch="main"
+
+      - name: Wait for the new hostname and check the old one
+        if: inputs.rename_from != '' && inputs.rename_from != inputs.project_name
+        env:
+          FROM: ${{ inputs.rename_from }}
+          TO: ${{ inputs.project_name }}
+        run: |
+          set -euo pipefail
+          # The hostname only exists once the project has a deployment, so
+          # this waits for what was just deployed.
+          code="000"
+          for _ in $(seq 1 30); do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "https://$TO.pages.dev/" || true)"
+            code="${code:-000}"
+            if [ "$code" = "200" ]; then break; fi
+            sleep 10
+          done
+          echo "::notice title=Pages project::https://$TO.pages.dev/ answers $code."
+          if [ "$code" != "200" ]; then
+            echo "::error title=Pages project::The new hostname does not answer — the old project is left untouched."
+            exit 1
+          fi
+          # The new host has to serve the build that was just deployed, not
+          # the one the old project happens to be serving.
+          size="$(curl -s -o /tmp/guide.pdf -w '%{size_download}' "https://$TO.pages.dev/guide/printing-guide.pdf" || true)"
+          if [ "${size:-0}" -lt 10000 ]; then
+            echo "::error title=Pages project::The new host serves a placeholder guide ($size bytes) — not the new build."
+            exit 1
+          fi
+          echo "::notice title=Pages project::The new host serves the new guide ($size bytes)."
+          old_code="$(curl -s -o /dev/null -w '%{http_code}' "https://$FROM.pages.dev/" || true)"
+          old_target="$(curl -s -o /dev/null -w '%{redirect_url}' "https://$FROM.pages.dev/" || true)"
+          echo "::notice title=Pages project::https://$FROM.pages.dev/ answers ${old_code:-000} -> ${old_target:-no redirect target}"
+
+      - name: Retire the old project
+        if: inputs.retire_old == 'true' && inputs.rename_from != '' && inputs.rename_from != inputs.project_name
+        env:
+          FROM: ${{ inputs.rename_from }}
+        run: |
+          set -euo pipefail
+          # The old project is deleted only after the new hostname has been
+          # verified. Its hostname then stops resolving: a pages.dev host
+          # cannot 301 to another project, so the old address is retired
+          # rather than redirected.
+          projects="$(pnpm wrangler pages project list --json)"
+          if ! jq -e --arg name "$FROM" 'any(.[]; .["Project Name"] == $name)' <<<"$projects" >/dev/null; then
+            echo "::notice title=Pages project::There is no project named $FROM — nothing to retire."
+            exit 0
+          fi
+          response="$(curl -sS -X DELETE \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$FROM")"
+          if ! jq -e '.success == true' <<<"$response" >/dev/null; then
+            echo "::error title=Pages project::Could not delete the old project $FROM."
+            jq -r '.errors[]? | "::error title=Pages project::\(.message)"' <<<"$response" || true
+            exit 1
+          fi
+          echo "::notice title=Pages project::Deleted the old project $FROM — https://$FROM.pages.dev/ stops resolving."
