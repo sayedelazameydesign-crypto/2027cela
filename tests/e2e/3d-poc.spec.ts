@@ -135,6 +135,8 @@ test('EN custom t-shirt page carries the studio with a static poster fallback', 
   }
   await expect(page.locator('#studio-size')).toBeEnabled();
   // The quote CTA next to the studio keeps the manual-send flow intact.
-  await expect(page.locator('a[href="/?from=custom-t-shirt-printing#quote"]')).toBeVisible();
+  await expect(
+    page.locator('.studio a[href="/?from=custom-t-shirt-printing#quote"]'),
+  ).toBeVisible();
   await expectNoAxeViolations(page);
 });
