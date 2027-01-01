@@ -83,7 +83,7 @@ for (const file of files) {
 // The sitemap must list every public route exactly once, on the launch origin.
 const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1] ?? '');
-if (locs.length !== 16) problems.push(`sitemap.xml: expected 16 URLs, found ${locs.length}`);
+if (locs.length !== 20) problems.push(`sitemap.xml: expected 20 URLs, found ${locs.length}`);
 for (const loc of locs) {
   if (!loc.startsWith(`${ORIGIN}/`)) problems.push(`sitemap.xml: ${loc} is not on ${ORIGIN}`);
 }

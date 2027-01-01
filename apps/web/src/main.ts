@@ -14,6 +14,7 @@ import {
 import { MAX_SUGGESTIONS, recommendTechniques } from './lib/advisor';
 import { mailtoUrl, whatsappUrl } from './lib/whatsapp';
 import { dictFor, t, type Dict, type Lang } from './lib/i18n';
+import { requestSource } from './lib/source';
 import { CONTACT_EMAIL, initChrome, WHATSAPP_NUMBER } from './chrome';
 
 // Shared header/reveal/contact behaviour — the same module the sub-pages load.
@@ -25,6 +26,12 @@ initChrome();
 
 const lang: Lang = document.documentElement.lang.startsWith('ar') ? 'ar' : 'en';
 const dict: Dict = dictFor(lang);
+
+// The page the request came from, carried in the `?from=` link the visitor
+// followed (see lib/source.ts). It travels inside the summary the visitor
+// sends themselves — no cookies, no storage, no analytics — so the operator
+// can count which page produced each enquiry.
+const source = requestSource(window.location.search, window.location.pathname);
 
 function el<T extends HTMLElement>(id: string): T {
   const node = document.getElementById(id);
@@ -186,6 +193,7 @@ function messageVars(lead: LeadInput): Record<string, string> {
     neededBy: lead.neededBy === '' ? t(dict, 'order.notSet') : lead.neededBy,
     design: designLabel(lead.designStatus),
     message: lead.message === '' ? t(dict, 'order.notSet') : lead.message,
+    source,
   };
 }
 
@@ -206,6 +214,7 @@ function renderPreview(lead: LeadInput): void {
     lead.neededBy === '' ? t(dict, 'order.notSet') : lead.neededBy,
   );
   addMeta(t(dict, 'order.design'), designLabel(lead.designStatus));
+  addMeta(t(dict, 'order.source'), source);
   printArea.append(meta);
 
   if (lead.message !== '') {

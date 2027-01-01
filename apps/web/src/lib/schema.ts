@@ -182,6 +182,19 @@ function webPageSchema(ctx: SchemaContext, name: string, description: string): J
   };
 }
 
+/**
+ * Routes whose own page publishes a Service (plus the FAQs it answers).
+ * Kept next to the generator so a new service page cannot ship without its
+ * structured data — the launch checks assert each of these emits Service,
+ * FAQPage (when it has questions), and BreadcrumbList.
+ */
+export const SERVICE_PAGE_KEYS = new Set([
+  'custom-t-shirt-printing',
+  'screen-printing',
+  'graphic-design',
+  'garment-design',
+]);
+
 /** The JSON-LD blocks for one page (empty for pages that keep their own). */
 export function pageSchema(ctx: SchemaContext): Json[] {
   const route = ctx.route.replace(/\/$/, '') || '/';
@@ -198,7 +211,7 @@ export function pageSchema(ctx: SchemaContext): Json[] {
       breadcrumbSchema(ctx, ctx.lang === 'ar' ? 'فصل الألوان' : 'Color separation'),
     ];
   }
-  if (key === 'custom-t-shirt-printing' || key === 'screen-printing') {
+  if (SERVICE_PAGE_KEYS.has(key)) {
     const meta = serviceMeta[key];
     const faqs = serviceFaqs[key] ?? [];
     const name = meta ? meta.name[ctx.lang] : '';

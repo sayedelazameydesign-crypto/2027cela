@@ -39,6 +39,10 @@ const SITE_FILES = [
   'apps/web/ar/custom-t-shirt-printing.html',
   'apps/web/screen-printing.html',
   'apps/web/ar/screen-printing.html',
+  'apps/web/graphic-design.html',
+  'apps/web/ar/graphic-design.html',
+  'apps/web/garment-design.html',
+  'apps/web/ar/garment-design.html',
   'apps/web/color-separation.html',
   'apps/web/ar/color-separation.html',
   'apps/web/shop.html',
@@ -61,6 +65,10 @@ const PAGES: { file: string; path: string }[] = [
   { file: 'apps/web/ar/custom-t-shirt-printing.html', path: '/ar/custom-t-shirt-printing' },
   { file: 'apps/web/screen-printing.html', path: '/screen-printing' },
   { file: 'apps/web/ar/screen-printing.html', path: '/ar/screen-printing' },
+  { file: 'apps/web/graphic-design.html', path: '/graphic-design' },
+  { file: 'apps/web/ar/graphic-design.html', path: '/ar/graphic-design' },
+  { file: 'apps/web/garment-design.html', path: '/garment-design' },
+  { file: 'apps/web/ar/garment-design.html', path: '/ar/garment-design' },
   { file: 'apps/web/color-separation.html', path: '/color-separation' },
   { file: 'apps/web/ar/color-separation.html', path: '/ar/color-separation' },
   { file: 'apps/web/shop.html', path: '/shop' },
@@ -498,6 +506,10 @@ describe('site icons and social preview', () => {
     'apps/web/ar/custom-t-shirt-printing.html',
     'apps/web/screen-printing.html',
     'apps/web/ar/screen-printing.html',
+    'apps/web/graphic-design.html',
+    'apps/web/ar/graphic-design.html',
+    'apps/web/garment-design.html',
+    'apps/web/ar/garment-design.html',
     'apps/web/color-separation.html',
     'apps/web/ar/color-separation.html',
     'apps/web/shop.html',
@@ -748,7 +760,9 @@ describe('Phase 2 accessibility, form reliability, and assets', () => {
   it('serves AVIF/WebP via <picture> with the JPEG fallback kept, and tuned hero loading', () => {
     for (const file of HOME_PAGES) {
       const content = readRawFile(file);
-      expect(content.match(/<picture>/g)?.length, file).toBe(13);
+      // Hero + three service cards + the team-orders card + the seven work pieces
+      // + the about image.
+      expect(content.match(/<picture>/g)?.length, file).toBe(14);
       expect(content, file).toContain('type="image/avif"');
       expect(content, file).toContain('type="image/webp"');
       expect(content, file).toContain('fetchpriority="high"');
@@ -1038,6 +1052,10 @@ describe('the shared chrome initializes on every page', () => {
       'apps/web/ar/custom-t-shirt-printing.html',
       'apps/web/screen-printing.html',
       'apps/web/ar/screen-printing.html',
+      'apps/web/graphic-design.html',
+      'apps/web/ar/graphic-design.html',
+      'apps/web/garment-design.html',
+      'apps/web/ar/garment-design.html',
       'apps/web/color-separation.html',
       'apps/web/ar/color-separation.html',
       'apps/web/shop.html',
@@ -1085,6 +1103,10 @@ describe('the inner-page stylesheet is not loaded by the homepages', () => {
     'apps/web/ar/custom-t-shirt-printing.html',
     'apps/web/screen-printing.html',
     'apps/web/ar/screen-printing.html',
+    'apps/web/graphic-design.html',
+    'apps/web/ar/graphic-design.html',
+    'apps/web/garment-design.html',
+    'apps/web/ar/garment-design.html',
     'apps/web/color-separation.html',
     'apps/web/ar/color-separation.html',
     'apps/web/shop.html',

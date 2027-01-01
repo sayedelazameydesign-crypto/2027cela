@@ -638,6 +638,80 @@ export const serviceFaqs: Record<string, FaqEntry[]> = {
       },
     },
   ],
+  'graphic-design': [
+    {
+      question: {
+        en: 'Can you design the artwork if I only have an idea?',
+        ar: 'هل يمكنكم تصميم الرسمة إذا كانت مجرد فكرة؟',
+      },
+      answer: {
+        en: 'Yes. Send the idea in whatever form you have — a sketch, references, photos, or a written description. We develop it into garment artwork, show you the result, and confirm the price and the timeline in writing before printing.',
+        ar: 'نعم. أرسل الفكرة بأي شكل متاح — رسمة يدوية أو مراجع أو صور أو وصف مكتوب. نطوّرها إلى تصميم ملابس، ونعرض عليك النتيجة، ونؤكد السعر والمدة كتابةً قبل الطباعة.',
+      },
+    },
+    {
+      question: {
+        en: 'Can you redraw a low-resolution logo or an existing image?',
+        ar: 'هل يمكنكم إعادة رسم لوجو أو صورة بدقة منخفضة؟',
+      },
+      answer: {
+        en: 'Often, yes. We redraw artwork as clean editable vector files, so the logo or the illustration prints crisply at the final size on the garment. We will tell you honestly if a file cannot be reproduced faithfully before you pay for anything.',
+        ar: 'في الغالب نعم. نعيد رسمها كملف فيكتور نظيف قابل للتعديل، فيُطبع اللوجو أو الرسمة بوضوح بالمقاس النهائي على القطعة. وسنخبرك بصدق إن كان الملف لا يسمح بنتيجة أمينة قبل أن تدفع أي شيء.',
+      },
+    },
+    {
+      question: {
+        en: 'What files do I get after the design is approved?',
+        ar: 'ما الملفات التي أستلمها بعد اعتماد التصميم؟',
+      },
+      answer: {
+        en: 'You receive the design at print size as AI, EPS, SVG, PDF, or PNG as agreed, with the colours called out for the chosen print technique — including Pantone spot references and a white underbase for dark garments when the design needs them.',
+        ar: 'تستلم التصميم بمقاس الطباعة بصيغ AI أو EPS أو SVG أو PDF أو PNG حسب المتفق، مع تحديد الألوان للتقنية المختارة — بما يشمل مراجع Pantone وUnderbase أبيض للقطع الداكنة إن احتاج التصميم ذلك.',
+      },
+    },
+    {
+      question: {
+        en: 'Who owns the artwork you design?',
+        ar: 'لمن تعود ملكية التصميم الذي تصممونه؟',
+      },
+      answer: {
+        en: 'The rights to each design are agreed with you in writing before the work starts, so both sides know exactly what you can reuse, print, and resell.',
+        ar: 'تُحدَّد حقوق كل تصميم بالاتفاق الكتابي قبل بدء العمل، فيعرف الطرفان تمامًا ما يمكنك إعادة استخدامه وطباعته وبيعه.',
+      },
+    },
+  ],
+  'garment-design': [
+    {
+      question: {
+        en: 'Can you design one garment or a whole small collection?',
+        ar: 'هل تصممون قطعة واحدة أم مجموعة صغيرة كاملة؟',
+      },
+      answer: {
+        en: 'Both. A single T-shirt design and a small collection with several pieces, colourways, and a size range are handled the same way, and the scope and the price are confirmed with you in writing before the work starts.',
+        ar: 'الاثنان. تصميم تيشيرت واحد ومجموعة صغيرة من عدة قطع وألوان ومدى مقاسات يُداران بالطريقة نفسها، ويُؤكَّد نطاق العمل والسعر كتابةً قبل بدء التنفيذ.',
+      },
+    },
+    {
+      question: {
+        en: "Do you design kids' clothing?",
+        ar: 'هل تصممون ملابس أطفال؟',
+      },
+      answer: {
+        en: "Yes. We design kids' T-shirts and two-piece sets: the artwork, the colourways, and where each print sits on the front and the back of the piece.",
+        ar: 'نعم. نصمم تيشيرتات أطفال وأطقم من قطعتين: الرسمة والألوان وموضع كل طبعة على أمام القطعة وظهرها.',
+      },
+    },
+    {
+      question: {
+        en: 'Can you print the designs you draw?',
+        ar: 'هل تطبعون التصميمات التي ترسمونها؟',
+      },
+      answer: {
+        en: 'Yes. Design and printing happen in the same place, so the artwork is prepared for the technique that will actually print it, and nothing is lost between the designer and the press.',
+        ar: 'نعم. التصميم والطباعة في المكان نفسه، فتُجهَّز الرسمة للتقنية التي ستطبعها فعلًا، ولا يضيع شيء بين المصمم والمكبس.',
+      },
+    },
+  ],
 };
 
 /** Service metadata for the Service schema of each service page. */
@@ -668,6 +742,38 @@ export const serviceMeta: Record<string, ServiceMeta> = {
     description: {
       en: 'Screen printing is the classic garment-printing technique — durable with great value per piece at volume, on t-shirts, hoodies, workwear, and team or event clothing in Cairo, Egypt.',
       ar: 'طباعة السلك سكرين هي التقنية الكلاسيكية لطباعة الملابس — متينة وقيمتها ممتازة لكل قطعة مع الكمية، على التيشيرتات والهوديز وملابس العمل وملابس الفرق والفعاليات في القاهرة، مصر.',
+    },
+    areaServed: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
+  },
+  'graphic-design': {
+    id: 'graphic-design',
+    name: {
+      en: 'Garment graphic design in Cairo',
+      ar: 'تصميم جرافيك للملابس في القاهرة',
+    },
+    serviceType: {
+      en: 'Garment graphic design — logos, illustration, and typography drawn for clothing and prepared for the print technique',
+      ar: 'تصميم جرافيك للملابس — لوجو ورسومات وتايبوغرافي تُرسم للقطعة وتُجهَّز لتقنية الطباعة',
+    },
+    description: {
+      en: 'Garment graphic design in Cairo, Egypt: the artwork, the logo, or the illustration is designed for the garment it will be printed on, prepared for the technique that will print it, and approved by the customer before production.',
+      ar: 'تصميم جرافيك للملابس في القاهرة، مصر: تُصمَّم الرسمة أو اللوجو أو العمل التوضيحي للقطعة التي ستُطبع عليها، وتُجهَّز للتقنية التي ستطبعها، ويعتمدها العميل قبل الإنتاج.',
+    },
+    areaServed: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
+  },
+  'garment-design': {
+    id: 'garment-design',
+    name: {
+      en: 'Garment design and small-collection design',
+      ar: 'تصميم ملابس وتصميم مجموعات صغيرة',
+    },
+    serviceType: {
+      en: "Garment design — printed artwork, placement, colourways, and size range for T-shirts, hoodies, tank tops, and kids' sets",
+      ar: 'تصميم ملابس — الرسمة المطبوعة وموضعها والألوان ومدى المقاسات لتيشيرتات وهوديز وتانك توب وأطقم أطفال',
+    },
+    description: {
+      en: "Garment design in Cairo, Egypt: the printed artwork, where it sits on the piece, the colourways, and the size range for T-shirts, hoodies, tank tops, workwear, and kids' sets — designed in-house and printed in the same studio.",
+      ar: 'تصميم ملابس في القاهرة، مصر: الرسمة المطبوعة وموضعها على القطعة والألوان ومدى المقاسات لتيشيرتات وهوديز وتانك توب وملابس عمل وأطقم أطفال — تصميم داخلي وطباعة في الاستوديو نفسه.',
     },
     areaServed: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
   },

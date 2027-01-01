@@ -96,4 +96,28 @@
     <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/printing-guide" />
     <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/printing-guide" />
   </url>
+  <url>
+    <loc>__SITE_ORIGIN__/graphic-design</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/graphic-design" />
+    <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/graphic-design" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/graphic-design" />
+  </url>
+  <url>
+    <loc>__SITE_ORIGIN__/ar/graphic-design</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/graphic-design" />
+    <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/graphic-design" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/graphic-design" />
+  </url>
+  <url>
+    <loc>__SITE_ORIGIN__/garment-design</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/garment-design" />
+    <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/garment-design" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/garment-design" />
+  </url>
+  <url>
+    <loc>__SITE_ORIGIN__/ar/garment-design</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/garment-design" />
+    <xhtml:link rel="alternate" hreflang="ar" href="__SITE_ORIGIN__/ar/garment-design" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/garment-design" />
+  </url>
 </urlset>
