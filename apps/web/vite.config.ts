@@ -262,6 +262,10 @@ export default defineConfig(({ mode }) => {
           colorSeparation: page('./color-separation.html'),
           shop: page('./shop.html'),
           printingGuide: page('./printing-guide.html'),
+          // Phase 0 proof of concept (docs/3d-roadmap.md): unpublished,
+          // noindex, and deliberately absent from the sitemap, the main
+          // navigation, and the launch-readiness page lists.
+          preview3d: page('./3d-preview.html'),
           notFound: page('./404.html'),
           arIndex: page('./ar/index.html'),
           arPrivacy: page('./ar/privacy.html'),
@@ -273,6 +277,7 @@ export default defineConfig(({ mode }) => {
           arColorSeparation: page('./ar/color-separation.html'),
           arShop: page('./ar/shop.html'),
           arPrintingGuide: page('./ar/printing-guide.html'),
+          arPreview3d: page('./ar/3d-preview.html'),
         },
       },
     },

@@ -41,6 +41,7 @@
     <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/custom-t-shirt-printing" />
     <link rel="stylesheet" href="/src/styles.css" />
     <link rel="stylesheet" href="/src/pages.css" />
+    <link rel="stylesheet" href="/src/3d-poc.css" />
     <!--include:schema-->
   </head>
   <body>
@@ -82,6 +83,181 @@
             </ul>
             <div class="prose">
               <p>See examples in <a href="/#work">our work</a>.</p>
+            </div>
+          </section>
+
+          <section class="page-section" aria-labelledby="studio-heading">
+            <span class="section-num" dir="ltr" aria-hidden="true">APPAREL / 3D</span>
+            <h2 id="studio-heading">Preview it in 3D before you order</h2>
+            <div class="prose">
+              <p>
+                Turn the garment, try the seven techniques in different print sizes and positions,
+                then save the preview image and attach it to your quote request. Nothing is uploaded
+                — the preview is made in your browser.
+              </p>
+            </div>
+
+            <div class="studio">
+              <div
+                class="studio-stage"
+                id="studio-stage"
+                tabindex="0"
+                role="group"
+                aria-label="3D garment preview"
+                aria-describedby="studio-hint"
+              >
+                <img
+                  class="studio-poster"
+                  src="/work/work-amaretto-coffee-tee.avif"
+                  width="1037"
+                  height="633"
+                  alt="A printed t-shirt, shown as a still photo while the 3D preview loads"
+                />
+              </div>
+              <p class="studio-state" id="studio-state">
+                Preview: Oversized t-shirt, Paper white, Screen printing technique, front position.
+              </p>
+              <p class="studio-hint" id="studio-hint">
+                Drag to rotate · Arrow keys work too when the preview is focused
+              </p>
+              <p class="sr-only" id="studio-live" role="status" aria-live="polite"></p>
+              <button type="button" class="btn btn-accent studio-load" id="studio-load">
+                Load the 3D preview
+              </button>
+
+              <fieldset class="studio-controls" id="studio-controls" disabled>
+                <legend>Preview controls</legend>
+
+                <div>
+                  <label class="studio-field-label" for="studio-garment">Garment</label>
+                  <select id="studio-garment" name="garment">
+                    <option value="tshirt" selected>Oversized t-shirt</option>
+                    <option value="hoodie">Hoodie</option>
+                    <option value="tank">Tank top</option>
+                    <option value="kids">Kids' two-piece set</option>
+                  </select>
+                </div>
+
+                <div>
+                  <span class="studio-field-label" id="studio-color-label">Garment color</span>
+                  <div class="studio-swatches" role="group" aria-labelledby="studio-color-label">
+                    <button
+                      type="button"
+                      class="studio-swatch sw-paper"
+                      data-color="paper"
+                      aria-pressed="true"
+                    >
+                      <span class="sr-only">Paper white</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="studio-swatch sw-ink"
+                      data-color="ink"
+                      aria-pressed="false"
+                    >
+                      <span class="sr-only">Ink black</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="studio-swatch sw-brand"
+                      data-color="brand"
+                      aria-pressed="false"
+                    >
+                      <span class="sr-only">Celia green</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="studio-swatch sw-accent"
+                      data-color="accent"
+                      aria-pressed="false"
+                    >
+                      <span class="sr-only">Burnt orange</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="studio-swatch sw-navy"
+                      data-color="navy"
+                      aria-pressed="false"
+                    >
+                      <span class="sr-only">Deep navy</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="studio-field-label" for="studio-technique">Print technique</label>
+                  <select id="studio-technique" name="technique">
+                    <option value="screen" selected>Screen printing</option>
+                    <option value="foam">Foam</option>
+                    <option value="rubber">Rubber</option>
+                    <option value="waterbased">Water-based</option>
+                    <option value="plastisol">Plastisol</option>
+                    <option value="vinyl">Vinyl</option>
+                    <option value="dtf">DTF</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="studio-field-label" for="studio-position">Print position</label>
+                  <select id="studio-position" name="position">
+                    <option value="front" selected>Front</option>
+                    <option value="back">Back</option>
+                    <option value="chest">Left chest</option>
+                    <option value="sleeve">Sleeve</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="studio-field-label" for="studio-size">Print size</label>
+                  <input
+                    type="range"
+                    id="studio-size"
+                    name="print-size"
+                    min="60"
+                    max="130"
+                    step="5"
+                    value="100"
+                  />
+                </div>
+
+                <div>
+                  <span class="studio-field-label" id="studio-view-label">View</span>
+                  <div class="studio-view-row" role="group" aria-labelledby="studio-view-label">
+                    <button
+                      type="button"
+                      class="btn secondary studio-view-btn"
+                      id="studio-front"
+                      aria-pressed="true"
+                    >
+                      Front view
+                    </button>
+                    <button
+                      type="button"
+                      class="btn secondary studio-view-btn"
+                      id="studio-back"
+                      aria-pressed="false"
+                    >
+                      Back view
+                    </button>
+                  </div>
+                </div>
+
+                <div class="studio-export-row">
+                  <button type="button" class="btn btn-accent" id="studio-export">
+                    Save preview image (PNG)
+                  </button>
+                </div>
+              </fieldset>
+
+              <p class="studio-note">
+                Illustrative preview only: shine, height, and placement are approximations. The
+                final print size, technique, and price are confirmed in writing in your quote.
+              </p>
+              <p>
+                <a class="btn btn-accent" href="/?from=custom-t-shirt-printing#quote"
+                  >Request a quote with this preview</a
+                >
+              </p>
             </div>
           </section>
 
@@ -300,6 +476,6 @@
     </main>
     <!--include:float-->
     <!--include:footer-->
-    <script type="module" src="/src/chrome.ts"></script>
+    <script type="module" src="/src/3d/studio-ui.ts"></script>
   </body>
 </html>
