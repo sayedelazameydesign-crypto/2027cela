@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { chromeTokens } from './src/lib/layout.ts';
 
 interface SiteConfigFile {
   origin: string;
@@ -25,6 +26,39 @@ const organizationJsonLd = readFileSync(
   new URL('./partials/organization.jsonld', import.meta.url),
   'utf8',
 );
+
+// Shared page chrome (header, footer, floating CTAs). The markup lives in
+// apps/web/partials/*.html and is injected at build time through the
+// <!--include:header--> / <!--include:float--> / <!--include:footer-->
+// markers, so every page carries the exact same "Print Atelier" layout and
+// the two languages cannot drift apart.
+const partials = {
+  en: {
+    header: readFileSync(new URL('./partials/header.en.html', import.meta.url), 'utf8'),
+    footer: readFileSync(new URL('./partials/footer.en.html', import.meta.url), 'utf8'),
+    float: readFileSync(new URL('./partials/float.en.html', import.meta.url), 'utf8'),
+  },
+  ar: {
+    header: readFileSync(new URL('./partials/header.ar.html', import.meta.url), 'utf8'),
+    footer: readFileSync(new URL('./partials/footer.ar.html', import.meta.url), 'utf8'),
+    float: readFileSync(new URL('./partials/float.ar.html', import.meta.url), 'utf8'),
+  },
+} as const;
+
+/**
+ * Replace an <!--include:…--> marker with a shared partial, keeping the
+ * marker's own indentation so the generated HTML stays tidy.
+ */
+function injectPartial(html: string, marker: string, markup: string): string {
+  const pattern = new RegExp(`^([ \\t]*)${marker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm');
+  return html.replace(pattern, (_match, pad: string) =>
+    markup
+      .trimEnd()
+      .split('\n')
+      .map((line) => pad + line)
+      .join('\n'),
+  );
+}
 
 function hasOwn(env: Record<string, string>, key: string): boolean {
   return Object.prototype.hasOwnProperty.call(env, key);
@@ -97,9 +131,24 @@ function siteConfigPlugin(env: Record<string, string>): Plugin {
       outDir = resolve(config.root, config.build.outDir);
     },
     transformIndexHtml(html, ctx) {
-      const isAr = /(^|\/)ar(\/|$)/.test(ctx.path);
-      const withPartial = html.replace('<!--ORG_JSONLD-->', () => organizationJsonLd.trimEnd());
+      const chrome = chromeTokens(ctx.path === '/' ? '/index.html' : ctx.path);
+      const isAr = chrome.isAr;
+      const withPartials = injectPartial(
+        injectPartial(
+          injectPartial(html, '<!--include:header-->', partials[isAr ? 'ar' : 'en'].header),
+          '<!--include:float-->',
+          partials[isAr ? 'ar' : 'en'].float,
+        ),
+        '<!--include:footer-->',
+        partials[isAr ? 'ar' : 'en'].footer,
+      );
+      const withPartial = withPartials.replace('<!--ORG_JSONLD-->', () =>
+        organizationJsonLd.trimEnd(),
+      );
       return render(withPartial, 'HTML', {
+        __ROOT__: chrome.root,
+        __HOME__: chrome.home,
+        __LANG_HREF__: chrome.langHref,
         __ORG_DESCRIPTION__: isAr
           ? siteConfig.organizationDescription.ar
           : siteConfig.organizationDescription.en,
@@ -159,6 +208,8 @@ export default defineConfig(({ mode }) => {
           screenPrinting: page('./screen-printing.html'),
           colorSeparation: page('./color-separation.html'),
           shop: page('./shop.html'),
+          printingGuide: page('./printing-guide.html'),
+          notFound: page('./404.html'),
           arIndex: page('./ar/index.html'),
           arPrivacy: page('./ar/privacy.html'),
           arTerms: page('./ar/terms.html'),
@@ -166,6 +217,7 @@ export default defineConfig(({ mode }) => {
           arScreenPrinting: page('./ar/screen-printing.html'),
           arColorSeparation: page('./ar/color-separation.html'),
           arShop: page('./ar/shop.html'),
+          arPrintingGuide: page('./ar/printing-guide.html'),
         },
       },
     },

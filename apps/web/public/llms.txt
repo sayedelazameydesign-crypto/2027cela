@@ -41,6 +41,7 @@ The available techniques are screen printing (سلك سكرين), DTF, vinyl (ف
 - Screen printing (English): __SITE_ORIGIN__/screen-printing — Arabic: __SITE_ORIGIN__/ar/screen-printing
 - Color separation (English): __SITE_ORIGIN__/color-separation — Arabic: __SITE_ORIGIN__/ar/color-separation
 - Digital designs shop (English): __SITE_ORIGIN__/shop — Arabic: __SITE_ORIGIN__/ar/shop
+- Free printing guide (English): __SITE_ORIGIN__/printing-guide — Arabic: __SITE_ORIGIN__/ar/printing-guide
 
 ## Contact
 

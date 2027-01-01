@@ -35,6 +35,16 @@ const TEXT_FILES = [
   'apps/web/ar/color-separation.html',
   'apps/web/shop.html',
   'apps/web/ar/shop.html',
+  'apps/web/printing-guide.html',
+  'apps/web/ar/printing-guide.html',
+  'apps/web/404.html',
+  // Shared page chrome, injected into every page at build time.
+  'apps/web/partials/header.en.html',
+  'apps/web/partials/header.ar.html',
+  'apps/web/partials/footer.en.html',
+  'apps/web/partials/footer.ar.html',
+  'apps/web/partials/float.en.html',
+  'apps/web/partials/float.ar.html',
   'apps/web/public/robots.txt',
   'apps/web/public/sitemap.xml',
   'apps/web/public/llms.txt',
@@ -47,6 +57,10 @@ const ALLOWED_TOKENS = new Set([
   '__WHATSAPP_NUMBER__',
   '__WHATSAPP_DISPLAY__',
   '__WHATSAPP_URL__',
+  // Locale-aware chrome tokens (see apps/web/src/lib/layout.ts).
+  '__ROOT__',
+  '__HOME__',
+  '__LANG_HREF__',
 ]);
 
 const PRIVACY_FILES = new Set(['apps/web/privacy.html', 'apps/web/ar/privacy.html']);

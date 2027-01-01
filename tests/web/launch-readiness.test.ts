@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { mailtoUrl, whatsappUrl } from '../../apps/web/src/lib/whatsapp';
 import { validateLead } from '../../apps/web/src/lib/lead';
 import { t } from '../../apps/web/src/lib/i18n';
+import { chromeTokens } from '../../apps/web/src/lib/layout';
 import en from '../../apps/web/src/i18n/en.json';
 import siteConfig from '../../apps/web/site.config.json';
 
@@ -81,8 +82,38 @@ function readRawFile(file: string): string {
   return readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
 }
 
+/**
+ * Shared page chrome (apps/web/partials/*.html). The build injects these
+ * through the <!--include:header--> / <!--include:float--> / <!--include:footer-->
+ * markers; the checks below resolve them the same way, so they assert on
+ * the markup the site actually ships.
+ */
+const PARTIALS = {
+  en: {
+    header: readRawFile('apps/web/partials/header.en.html'),
+    float: readRawFile('apps/web/partials/float.en.html'),
+    footer: readRawFile('apps/web/partials/footer.en.html'),
+  },
+  ar: {
+    header: readRawFile('apps/web/partials/header.ar.html'),
+    float: readRawFile('apps/web/partials/float.ar.html'),
+    footer: readRawFile('apps/web/partials/footer.ar.html'),
+  },
+} as const;
+
+/** Inline the shared chrome exactly like the Vite build does. */
+function resolvePartials(content: string, file: string): string {
+  const chrome = chromeTokens(file.replace(/^apps\/web\//, ''));
+  const set = PARTIALS[chrome.isAr ? 'ar' : 'en'];
+  return content
+    .replace('<!--include:header-->', () => set.header)
+    .replace('<!--include:float-->', () => set.float)
+    .replace('<!--include:footer-->', () => set.footer);
+}
+
 /** Site HTML/public files are templates: __TOKEN__ placeholders are resolved from site.config.json at build time. */
-function renderSiteTemplate(content: string): string {
+function renderSiteTemplate(content: string, file = ''): string {
+  const chrome = chromeTokens(file.replace(/^apps\/web\//, ''));
   const values: Record<string, string> = {
     __SITE_ORIGIN__: LAUNCH_ORIGIN.replace(/\/+$/, ''),
     __CONTACT_EMAIL__: OPERATOR_EMAIL,
@@ -90,6 +121,9 @@ function renderSiteTemplate(content: string): string {
     __WHATSAPP_DISPLAY__: OPERATOR_WHATSAPP_DISPLAY,
     __WHATSAPP_URL__:
       OPERATOR_WHATSAPP_DIGITS.length >= 7 ? `https://wa.me/${OPERATOR_WHATSAPP_DIGITS}` : '#',
+    __ROOT__: chrome.root,
+    __HOME__: chrome.home,
+    __LANG_HREF__: chrome.langHref,
   };
   return content.replace(/__[A-Z0-9_]+__/g, (token) => {
     if (!(token in values)) throw new Error(`Unknown site config token ${token} in test template`);
@@ -98,7 +132,12 @@ function renderSiteTemplate(content: string): string {
 }
 
 function readSiteFile(file: string): string {
-  return renderSiteTemplate(readRawFile(file));
+  const raw = readRawFile(file);
+  if (!file.endsWith('.html')) return renderSiteTemplate(raw, file);
+  // Collapse whitespace: HTML collapses runs of whitespace when rendered, and
+  // the source is re-wrapped by the formatter, so the assertions below must
+  // not depend on where a line happens to break.
+  return renderSiteTemplate(resolvePartials(raw, file), file).replace(/\s+/g, ' ');
 }
 
 interface OrganizationLd {
@@ -326,14 +365,19 @@ describe('canonical / sitemap / robots consistency', () => {
       expect(raw, file).not.toContain(OPERATOR_WHATSAPP_DISPLAY);
     }
 
-    const main = readRawFile('apps/web/src/main.ts');
-    expect(main).toContain('siteConfig.whatsappNumber');
-    expect(main).toContain('siteConfig.email');
-    expect(main).not.toContain(OPERATOR_WHATSAPP_DIGITS);
-    expect(main).not.toContain(OPERATOR_EMAIL);
-    // Empty explicitly-set VITE_* values must not fall back with || to a literal default.
-    expect(main).not.toContain('VITE_WHATSAPP_NUMBER ||');
-    expect(main).not.toContain('VITE_CONTACT_EMAIL ||');
+    // The runtime defaults live in the shared chrome module that every page
+    // loads; no module may hard-code the contact values.
+    for (const file of ['apps/web/src/chrome.ts', 'apps/web/src/main.ts']) {
+      const source = readRawFile(file);
+      expect(source, file).not.toContain(OPERATOR_WHATSAPP_DIGITS);
+      expect(source, file).not.toContain(OPERATOR_EMAIL);
+      // Empty explicitly-set VITE_* values must not fall back with || to a literal default.
+      expect(source, file).not.toContain('VITE_WHATSAPP_NUMBER ||');
+      expect(source, file).not.toContain('VITE_CONTACT_EMAIL ||');
+    }
+    const chrome = readRawFile('apps/web/src/chrome.ts');
+    expect(chrome).toContain('siteConfig.whatsappNumber');
+    expect(chrome).toContain('siteConfig.email');
   });
 
   it('uses only the launched origin (plus the wa.me contact link) and no placeholder', () => {
@@ -560,7 +604,8 @@ describe('privacy page branding', () => {
       // repository name belongs only to the deployed origin (canonical/hreflang).
       expect(title, name).toContain(brand);
       expect(title, name).not.toContain('2027cela');
-      expect(content, name).toMatch(new RegExp(`<span class="brand-mark"[^>]*>[^<]+</span>`));
+      // The shared header carries the brand mark (letter + registration mark).
+      expect(content, name).toMatch(/<span class="brand-mark"[^>]*>[^<]+/);
       expect(content, name).toContain(`<span>${brand}</span>`);
     }
   });
@@ -600,13 +645,19 @@ describe('Cloudflare Pages static config (public/_headers and _redirects)', () =
   });
 
   it('ships a bilingual custom 404 page linking home in both languages', () => {
-    const url = new URL('../../apps/web/public/404.html', import.meta.url);
+    const url = new URL('../../apps/web/404.html', import.meta.url);
     expect(existsSync(url)).toBe(true);
     const page = readFileSync(url, 'utf8');
     expect(page).toContain('404');
     expect(page).toContain('href="/"');
     expect(page).toContain('href="/ar/"');
     expect(page).toContain('noindex');
+    // The 404 page is served for any unmatched path while the browser keeps
+    // the requested URL, so its assets must resolve from the site root.
+    expect(page).toContain('<base href="/" />');
+    // It carries the same shared chrome as every other page.
+    expect(page).toContain('<!--include:header-->');
+    expect(page).toContain('<!--include:footer-->');
   });
 });
 
@@ -709,10 +760,11 @@ describe('Phase 2 accessibility, form reliability, and assets', () => {
     expect(css).toContain('font-size: 1.05rem;');
     expect(css).toContain('.bidi-ltr');
     // All four displayed WhatsApp numbers on the Arabic homepage are wrapped
-    // so the LTR digits cannot reorder inside the RTL sentences.
-    const arHome = readRawFile('apps/web/ar/index.html');
+    // so the LTR digits cannot reorder inside the RTL sentences (two in the
+    // quote panel, two in the shared footer partial).
+    const arHome = readSiteFile('apps/web/ar/index.html');
     expect(arHome.match(/class="bidi-ltr"/g)).toHaveLength(4);
-    expect(readRawFile('apps/web/index.html')).not.toContain('bidi-ltr');
+    expect(readSiteFile('apps/web/index.html')).not.toContain('bidi-ltr');
   });
 });
 

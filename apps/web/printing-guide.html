@@ -45,179 +45,155 @@
     </script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true">C</span>
-          <span class="brand-text">Celia Print</span>
-        </a>
-        <nav aria-label="Main">
-          <a href="/">Home</a>
-          <a href="/#quote">Request a quote</a>
-          <a href="/ar/" hreflang="ar" lang="ar">العربية</a>
-        </nav>
-      </div>
-    </header>
-
-    <main class="guide-page">
-      <div class="wrap">
-        <div class="guide-hero reveal">
-          <span class="section-num" dir="ltr" aria-hidden="true">GUIDE / 01</span>
-          <h1>Free T-Shirt Printing Guide</h1>
-          <p class="guide-subtitle">4 pages · 4 techniques · zero fluff</p>
-          <p class="guide-description">
-            Screen printing, DTF, DTG, or vinyl — which one fits your project? Get the 4-page PDF
-            that breaks down each technique, shows you how to prep your artwork, and gives you a
-            side-by-side comparison table. Download it for free, no sign-up required.
-          </p>
-        </div>
-
-        <div class="download-card reveal">
-          <div class="download-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none">
-              <rect
-                x="8"
-                y="20"
-                width="48"
-                height="36"
-                rx="4"
-                stroke="currentColor"
-                stroke-width="2"
-              />
-              <path
-                d="M32 8v20M20 28l12 12 12-12"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+    <!--include:header-->
+    <main id="main">
+      <section class="page-hero">
+        <div class="wrap">
+          <div class="page-hero-inner">
+            <p class="eyebrow">Free guide · PDF</p>
+            <h1>Free T-Shirt Printing Guide</h1>
+            <p class="lead">
+              Screen printing, DTF, DTG, or vinyl — which one fits your project? Get the 4-page PDF
+              that breaks down each technique, shows you how to prep your artwork, and gives you a
+              side-by-side comparison table. Download it for free, no sign-up required.
+            </p>
+            <ul class="page-hero-meta">
+              <li class="tag">4 pages</li>
+              <li class="tag">4 techniques</li>
+              <li class="tag">Zero fluff</li>
+            </ul>
           </div>
-          <div class="download-text">
+        </div>
+      </section>
+
+      <div class="page-body">
+        <div class="wrap">
+          <section class="page-section">
+            <span class="section-num" dir="ltr" aria-hidden="true">GUIDE / 01</span>
             <h2>Download the guide</h2>
-            <p>PDF · 4 pages · ~200 KB · instant download</p>
-          </div>
-          <a href="/guide/printing-guide.pdf" download class="btn btn-accent btn-lg">
-            ⬇ Download the guide (free)
-          </a>
+            <div class="download-card">
+              <div class="download-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect
+                    x="8"
+                    y="20"
+                    width="48"
+                    height="36"
+                    rx="4"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M32 8v20M20 28l12 12 12-12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div class="download-text">
+                <h2>PDF · 4 pages · ~200 KB · instant download</h2>
+                <p>No sign-up, no email required for the download.</p>
+              </div>
+              <a href="/guide/printing-guide.pdf" download class="btn btn-accent btn-lg">
+                ⬇ Download the guide (free)
+              </a>
+            </div>
+          </section>
+
+          <section class="page-section">
+            <span class="section-num" dir="ltr" aria-hidden="true">GUIDE / 02</span>
+            <h2>What's inside</h2>
+            <div class="preview-grid">
+              <div class="preview-card">
+                <span class="preview-num" aria-hidden="true">01</span>
+                <h3>The 4 techniques</h3>
+                <p>
+                  Screen printing, DTF, DTG, and vinyl — what each one does, how it works, and what
+                  it's best for.
+                </p>
+              </div>
+              <div class="preview-card">
+                <span class="preview-num" aria-hidden="true">02</span>
+                <h3>How to prep your artwork</h3>
+                <p>
+                  File format, resolution, color mode (CMYK vs RGB), bleed, and text outlining — the
+                  checklist before you send a file.
+                </p>
+              </div>
+              <div class="preview-card">
+                <span class="preview-num" aria-hidden="true">03</span>
+                <h3>Comparison table</h3>
+                <p>
+                  Minimum quantity, cost per piece at volume, max colors, detail level, production
+                  time, and wash durability — side by side.
+                </p>
+              </div>
+              <div class="preview-card">
+                <span class="preview-num" aria-hidden="true">04</span>
+                <h3>Common mistakes + color separation</h3>
+                <p>
+                  5 mistakes that ruin a print, and when your design actually needs press-ready
+                  color separation files.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-section">
+            <span class="section-num" dir="ltr" aria-hidden="true">GUIDE / 03</span>
+            <h2>Get new guides and shop drops</h2>
+            <div class="email-optin">
+              <p class="optin-description">
+                One email when we publish a new guide or release a new design in the shop. Not a
+                weekly newsletter — only when there's something new.
+              </p>
+              <form
+                action="https://formbold.com/s/35jlR3Vy25"
+                method="POST"
+                class="optin-form"
+                novalidate
+              >
+                <div class="form-row">
+                  <label for="guide-email" class="sr-only">Email address</label>
+                  <input
+                    type="email"
+                    id="guide-email"
+                    name="email"
+                    placeholder="your@email.com"
+                    required
+                    autocomplete="email"
+                  />
+                  <button type="submit" class="btn btn-accent">Subscribe</button>
+                </div>
+                <p class="privacy-note">
+                  Unsubscribe anytime. We only send when there's something new.
+                </p>
+              </form>
+            </div>
+          </section>
         </div>
-
-        <section class="guide-preview reveal">
-          <h2>What's inside</h2>
-          <div class="preview-grid">
-            <div class="preview-card">
-              <span class="preview-num" aria-hidden="true">01</span>
-              <h3>The 4 techniques</h3>
-              <p>
-                Screen printing, DTF, DTG, and vinyl — what each one does, how it works, and what
-                it's best for.
-              </p>
-            </div>
-            <div class="preview-card">
-              <span class="preview-num" aria-hidden="true">02</span>
-              <h3>How to prep your artwork</h3>
-              <p>
-                File format, resolution, color mode (CMYK vs RGB), bleed, and text outlining — the
-                checklist before you send a file.
-              </p>
-            </div>
-            <div class="preview-card">
-              <span class="preview-num" aria-hidden="true">03</span>
-              <h3>Comparison table</h3>
-              <p>
-                Minimum quantity, cost per piece at volume, max colors, detail level, production
-                time, and wash durability — side by side.
-              </p>
-            </div>
-            <div class="preview-card">
-              <span class="preview-num" aria-hidden="true">04</span>
-              <h3>Common mistakes + color separation</h3>
-              <p>
-                5 mistakes that ruin a print, and when your design actually needs press-ready color
-                separation files.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section class="guide-cta reveal">
-          <h2>Not sure which technique fits?</h2>
-          <p>
-            Tell us your garment, quantity, and design — we'll recommend the right technique and
-            confirm the price in writing.
-          </p>
-          <a class="btn btn-accent" href="/#quote">Request a quote</a>
-          <a class="btn secondary" href="/custom-t-shirt-printing">Custom t-shirt printing</a>
-        </section>
-
-        <section class="email-optin reveal">
-          <h2>Get new guides and shop drops</h2>
-          <p class="optin-description">
-            One email when we publish a new guide or release a new design in the shop. Not a weekly
-            newsletter — only when there's something new.
-          </p>
-          <form
-            action="https://formbold.com/s/35jlR3Vy25"
-            method="POST"
-            class="optin-form"
-            novalidate
-          >
-            <div class="form-row">
-              <label for="guide-email" class="sr-only">Email address</label>
-              <input
-                type="email"
-                id="guide-email"
-                name="email"
-                placeholder="your@email.com"
-                required
-                autocomplete="email"
-              />
-              <button type="submit" class="btn btn-accent">Subscribe</button>
-            </div>
-            <p class="privacy-note">
-              Unsubscribe anytime. We only send when there's something new.
-            </p>
-          </form>
-        </section>
       </div>
-    </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner" data-wordmark="CELIA PRINT">
-        <div class="footer-grid">
+      <section class="page-cta">
+        <div class="wrap page-cta-inner">
           <div>
-            <h3>Celia Print</h3>
+            <h2>Not sure which technique fits?</h2>
             <p>
-              Garment printing and graphic design for businesses, teams, and events — Cairo, Egypt.
+              Tell us your garment, quantity, and design — we'll recommend the right technique and
+              confirm the price in writing.
             </p>
           </div>
-          <div>
-            <h3>Explore</h3>
-            <ul>
-              <li><a href="/">Home</a></li>
-              <li><a href="/#services">Services</a></li>
-              <li><a href="/#work">Our work</a></li>
-              <li><a href="/#quote">Request a quote</a></li>
-              <li><a href="/printing-guide">Free printing guide</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>More</h3>
-            <ul>
-              <li><a href="/custom-t-shirt-printing">Custom T-Shirt Printing</a></li>
-              <li><a href="/screen-printing">Screen Printing</a></li>
-              <li><a href="/color-separation">Color Separation</a></li>
-              <li><a href="/shop">Digital Shop</a></li>
-              <li><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></li>
-              <li><a href="/ar/printing-guide" hreflang="ar" lang="ar">العربية</a></li>
-            </ul>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="/#quote">Request a quote</a>
+            <a class="btn secondary" href="/custom-t-shirt-printing">Custom t-shirt printing</a>
           </div>
         </div>
-        <p class="fine">
-          <a class="back-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
-          © 2026 Celia Print · Cairo, Egypt
-        </p>
-      </div>
-    </footer>
+      </section>
+    </main>
+    <!--include:float-->
+    <!--include:footer-->
+    <script type="module" src="/src/chrome.ts"></script>
   </body>
 </html>

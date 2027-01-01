@@ -1,0 +1,152 @@
+// Shared page chrome for every page of the site (progressive enhancement).
+//
+// The "Print Atelier" layout (sticky header, mobile disclosure, scroll
+// reveal, footer wordmark, WhatsApp/email anchors) is identical on the
+// homepage and on every sub-page, so the behaviour that supports it lives
+// here instead of in main.ts. main.ts still calls initChrome() for the
+// homepage; the sub-pages load this module on its own.
+//
+// Everything in this file is an enhancement: without JS the header, the
+// navigation links, and the contact anchors all work exactly as before.
+
+import siteConfig from '../site.config.json';
+
+// Public contact values (embedded in the bundle, so they are NOT secrets).
+// apps/web/site.config.json is the single source for the static HTML, JSON-LD,
+// sitemap/robots output, and these runtime defaults. A VITE_* build variable,
+// when present (including explicitly empty), overrides the config value:
+// empty disables that channel instead of silently falling back to a default.
+export const WHATSAPP_NUMBER: string = (
+  import.meta.env.VITE_WHATSAPP_NUMBER ?? siteConfig.whatsappNumber
+).replace(/\D/g, '');
+export const CONTACT_EMAIL: string = (
+  import.meta.env.VITE_CONTACT_EMAIL ?? siteConfig.email
+).trim();
+
+/** Keep static WhatsApp/email anchors in sync with the effective build config. */
+function syncStaticContactLinks(): void {
+  document.querySelectorAll<HTMLAnchorElement>('[data-whatsapp-link]').forEach((a) => {
+    if (WHATSAPP_NUMBER.length < 7) {
+      a.hidden = true;
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+    } else {
+      a.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+      a.removeAttribute('aria-disabled');
+    }
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-contact-email]').forEach((a) => {
+    if (!CONTACT_EMAIL) {
+      a.hidden = true;
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+    } else {
+      a.href = `mailto:${CONTACT_EMAIL}`;
+      if (a.textContent.includes('@')) a.textContent = CONTACT_EMAIL;
+      a.removeAttribute('aria-disabled');
+    }
+  });
+}
+
+/**
+ * Scroll reveal. Everything is fully visible without JS: adding .reveal-on
+ * here only enables the hidden start state for .reveal items, which the
+ * observer then animates in (CSS honors prefers-reduced-motion).
+ */
+function initReveal(): void {
+  const revealEls = document.querySelectorAll<HTMLElement>('.reveal');
+  if (revealEls.length === 0 || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('reveal-on');
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.12 },
+  );
+  revealEls.forEach((node) => io.observe(node));
+}
+
+/**
+ * Header polish: the mobile disclosure, a scrolled elevation state, and an
+ * active-section cue. The navigation markup is shared with the homepage, so
+ * the same script drives it on every page.
+ */
+function initHeader(): void {
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const primaryNav = document.getElementById('primary-nav');
+  const navToggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+
+  function closeNav(returnFocus = false): void {
+    if (!navToggle || !primaryNav) return;
+    navToggle.setAttribute('aria-expanded', 'false');
+    primaryNav.classList.remove('is-open');
+    if (returnFocus) navToggle.focus();
+  }
+
+  navToggle?.addEventListener('click', () => {
+    if (!primaryNav) return;
+    const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!isOpen));
+    primaryNav.classList.toggle('is-open', !isOpen);
+  });
+
+  primaryNav?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
+    link.addEventListener('click', () => closeNav());
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navToggle?.getAttribute('aria-expanded') === 'true') {
+      closeNav(true);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) closeNav();
+  });
+
+  if (header) {
+    const updateHeader = (): void => {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+  }
+
+  // Highlight the section currently in view. Only same-document anchors are
+  // watched; sub-pages link back to the homepage sections, so there is
+  // nothing to highlight there.
+  const sectionLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('#primary-nav a[href^="#"]'),
+  );
+  const watchedSections = sectionLinks
+    .map((link) => document.querySelector<HTMLElement>(link.getAttribute('href') ?? ''))
+    .filter((node): node is HTMLElement => node !== null);
+
+  if (watchedSections.length > 0 && 'IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = `#${entry.target.id}`;
+          sectionLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('href') === id);
+          });
+        }
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 },
+    );
+    watchedSections.forEach((section) => sectionObserver.observe(section));
+  }
+}
+
+/** Initialize the shared chrome. Safe to call once per page. */
+export function initChrome(): void {
+  syncStaticContactLinks();
+  initReveal();
+  initHeader();
+}
