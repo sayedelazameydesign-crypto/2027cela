@@ -1050,6 +1050,60 @@ describe('the shared chrome initializes on every page', () => {
   });
 });
 
+describe('the inner-page stylesheet is not loaded by the homepages', () => {
+  const homepages = ['apps/web/index.html', 'apps/web/ar/index.html'];
+
+  const innerPages = [
+    'apps/web/privacy.html',
+    'apps/web/ar/privacy.html',
+    'apps/web/terms.html',
+    'apps/web/ar/terms.html',
+    'apps/web/custom-t-shirt-printing.html',
+    'apps/web/ar/custom-t-shirt-printing.html',
+    'apps/web/screen-printing.html',
+    'apps/web/ar/screen-printing.html',
+    'apps/web/color-separation.html',
+    'apps/web/ar/color-separation.html',
+    'apps/web/shop.html',
+    'apps/web/ar/shop.html',
+    'apps/web/printing-guide.html',
+    'apps/web/ar/printing-guide.html',
+    'apps/web/404.html',
+  ];
+
+  it('keeps the inner-page rules out of the shared stylesheet', () => {
+    // pages.css holds the rules for the inner pages only. If they drift back
+    // into styles.css, every visitor to the homepage downloads ~8 KB of
+    // render-blocking CSS it can never use — which is what the Lighthouse
+    // gate measures on the home page.
+    const shared = readRawFile('apps/web/src/styles.css');
+    const inner = readRawFile('apps/web/src/pages.css');
+    expect(inner).toContain('.page-hero');
+    expect(inner).toContain('.product-card');
+    expect(shared).not.toContain('.page-hero {');
+    expect(shared).not.toContain('.product-card {');
+  });
+
+  it('loads the inner-page stylesheet on the inner pages only', () => {
+    for (const file of homepages) {
+      expect(readRawFile(file), file).not.toContain('pages.css');
+      expect(readRawFile(file), file).toContain('/src/styles.css');
+    }
+    for (const file of innerPages) {
+      expect(readRawFile(file), file).toContain('/src/styles.css');
+      expect(readRawFile(file), file).toContain('/src/pages.css');
+    }
+  });
+
+  it('scopes the inner-page rules so they cannot reach the homepages', () => {
+    // A rule that is not scoped to an inner-page class would leak into the
+    // Arabic home page, which shares .section-num with the inner pages.
+    const inner = readRawFile('apps/web/src/pages.css');
+    expect(inner).not.toMatch(/^\[dir='rtl'\] \.section-num \{/m);
+    expect(inner).toContain("[dir='rtl'] .page-section > .section-num {");
+  });
+});
+
 describe('international sales copy on the three sales pages', () => {
   const enShop = readSiteFile('apps/web/shop.html');
   const arShop = readSiteFile('apps/web/ar/shop.html');

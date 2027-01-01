@@ -21,7 +21,7 @@ import { error as logError, log } from 'node:console';
 import { get as httpGet } from 'node:http';
 import process from 'node:process';
 import { clearTimeout, setTimeout } from 'node:timers';
-import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -115,6 +115,26 @@ async function waitForServer(url, timeoutMs = 60_000) {
   return false;
 }
 
+/**
+ * The audits that dragged a category below its threshold: every audit in the
+ * category that did not score 1.0, with the audits that carry the most
+ * weight first.
+ */
+function failingAudits(report, category) {
+  const refs = report.categories?.[category]?.auditRefs ?? [];
+  const rows = [];
+  for (const ref of refs) {
+    const audit = report.audits?.[ref.id];
+    if (!audit || typeof audit.score !== 'number') continue;
+    if (audit.scoreDisplayMode === 'notApplicable' || audit.scoreDisplayMode === 'manual') continue;
+    if (audit.score >= 1) continue;
+    rows.push({ weight: ref.weight ?? 0, id: ref.id, title: audit.title, score: audit.score });
+  }
+  return rows
+    .sort((a, b) => b.weight - a.weight || a.score - b.score)
+    .map((row) => `${row.id} "${row.title}" score ${row.score} (weight ${row.weight})`);
+}
+
 const build = spawnSync('pnpm', ['--filter', '@repo/web', 'build'], {
   cwd: root,
   stdio: 'inherit',
@@ -168,15 +188,55 @@ try {
   const report = JSON.parse(readFileSync(reportPath, 'utf8'));
   rmSync(reportPath, { force: true });
 
+  // Keep the full report for the workflow artifact, so a failure can be
+  // inspected without re-running the audit.
+  if (process.env.LIGHTHOUSE_REPORT_DIR) {
+    const dir = process.env.LIGHTHOUSE_REPORT_DIR;
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'lighthouse-report.json'), JSON.stringify(report, null, 2));
+  }
+
   let failed = false;
+  const failures = [];
   log(`Lighthouse scores for ${TARGET_URL}:`);
   for (const [category, minimum] of Object.entries(THRESHOLDS)) {
     const score = report.categories?.[category]?.score;
     const shown = typeof score === 'number' ? score.toFixed(2) : 'n/a';
     log(`  ${category}: ${shown} (minimum ${minimum})`);
-    if (typeof score !== 'number' || score < minimum) failed = true;
+    if (typeof score !== 'number' || score < minimum) {
+      failed = true;
+      failures.push({ category, score: shown, minimum, audits: failingAudits(report, category) });
+    }
+  }
+  // The core metrics behind the performance score. A score alone says
+  // "something got slower"; the metrics say what to look at.
+  const metrics = report.audits?.metrics?.details?.items?.[0];
+  if (metrics) {
+    log('  metrics:');
+    for (const [key, label] of [
+      ['firstContentfulPaint', 'FCP'],
+      ['largestContentfulPaint', 'LCP'],
+      ['totalBlockingTime', 'TBT'],
+      ['cumulativeLayoutShift', 'CLS'],
+      ['speedIndex', 'SI'],
+    ]) {
+      if (typeof metrics[key] === 'number') {
+        log(`    ${label}: ${Math.round(metrics[key])} ms`);
+      }
+    }
   }
   if (failed) {
+    // Name the audits that dragged the category down. A bare "below
+    // threshold" tells nobody what to fix, and the step log is the only
+    // place this information exists.
+    for (const failure of failures) {
+      const detail = failure.audits.length
+        ? failure.audits.join(' | ')
+        : 'no weighted audit scored below 1.0';
+      const message = `${failure.category} ${failure.score} < ${failure.minimum}: ${detail}`;
+      logError(`::error title=Lighthouse ${failure.category}::${message}`);
+      logError(message);
+    }
     logError('Lighthouse gate: one or more categories are below threshold');
     process.exit(1);
   }
