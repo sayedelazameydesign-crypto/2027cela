@@ -25,7 +25,7 @@ test('EN preview: poster first, live 3D controls after explicit load', async ({ 
   await page.goto('/3d-preview.html');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.locator('.studio-poster')).toBeVisible();
-  await expect(page.locator('#studio-controls')).toBeDisabled();
+  await expect(page.locator('#studio-size')).toBeDisabled();
   await expectNoAxeViolations(page);
 
   await page.click('#studio-load');
@@ -45,7 +45,7 @@ test('EN preview: poster first, live 3D controls after explicit load', async ({ 
   }
 
   await expect(page.locator('.studio-canvas')).toBeVisible();
-  await expect(page.locator('#studio-controls')).toBeEnabled();
+  await expect(page.locator('#studio-size')).toBeEnabled();
 
   await page.click('.studio-swatch[data-color="brand"]');
   await expect(page.locator('#studio-state')).toContainText('Celia green');
@@ -90,7 +90,7 @@ test('AR preview is RTL and localizes the studio state', async ({ page }) => {
   await page.goto('/ar/3d-preview.html');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.locator('#studio-controls')).toBeDisabled();
+  await expect(page.locator('#studio-size')).toBeDisabled();
 
   await page.click('#studio-load');
   await expect
@@ -117,7 +117,7 @@ test('EN custom t-shirt page carries the studio with a static poster fallback', 
   await page.goto('/custom-t-shirt-printing');
   await expect(page.locator('#studio-heading')).toBeVisible();
   await expect(page.locator('.studio-poster')).toBeVisible();
-  await expect(page.locator('#studio-controls')).toBeDisabled();
+  await expect(page.locator('#studio-size')).toBeDisabled();
   await expectNoAxeViolations(page);
 
   await page.click('#studio-load');
@@ -133,7 +133,7 @@ test('EN custom t-shirt page carries the studio with a static poster fallback', 
     await expect(page.locator('.studio-poster')).toBeVisible();
     return;
   }
-  await expect(page.locator('#studio-controls')).toBeEnabled();
+  await expect(page.locator('#studio-size')).toBeEnabled();
   // The quote CTA next to the studio keeps the manual-send flow intact.
   await expect(page.locator('a[href="/?from=custom-t-shirt-printing#quote"]')).toBeVisible();
   await expectNoAxeViolations(page);
