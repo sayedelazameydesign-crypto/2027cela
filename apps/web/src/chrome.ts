@@ -144,9 +144,19 @@ function initHeader(): void {
   }
 }
 
-/** Initialize the shared chrome. Safe to call once per page. */
+/** Initialize the shared chrome. Safe to call more than once per page. */
+let initialized = false;
+
 export function initChrome(): void {
+  if (initialized) return;
+  initialized = true;
   syncStaticContactLinks();
   initReveal();
   initHeader();
 }
+
+// This module is the entry script on every page that has no other one — the
+// shop, the service pages, the guide, and the legal pages — so the shared
+// chrome has to initialize itself here. initChrome() is idempotent, so the
+// homepage and the separation advisor can still call it explicitly.
+initChrome();

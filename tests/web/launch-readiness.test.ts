@@ -995,6 +995,61 @@ describe('digital color separation and shop (merged Sayed Elazamy Design offer)'
   });
 });
 
+describe('the shared chrome initializes on every page', () => {
+  const chromeSource = readRawFile('apps/web/src/chrome.ts');
+
+  /** The entry scripts a page loads, and whether they reach chrome.ts. */
+  function entryScripts(file: string): string[] {
+    return [...readRawFile(file).matchAll(/<script type="module" src="([^"]+)"/g)].map(
+      (m) => m[1] ?? '',
+    );
+  }
+
+  /** Does this module reach the shared chrome (it is chrome, or imports it)? */
+  function reachesChrome(entry: string): boolean {
+    if (entry === '/src/chrome.ts') return true;
+    const rel = entry.replace(/^\//, '');
+    const source = readRawFile(`apps/web/${rel}`);
+    return /from '\.\/chrome'|from '\.\.\/chrome'|import '\.\/chrome'/.test(source);
+  }
+
+  it('initializes itself, because it is the only entry script on the sub-pages', () => {
+    // A top-level call — not one nested in a function. The sub-pages load
+    // chrome.ts directly and nothing else would ever call initChrome(),
+    // which silently leaves the mobile menu dead on twelve pages.
+    expect(chromeSource).toMatch(/\ninitChrome\(\);\n/);
+    expect(chromeSource).toContain('if (initialized) return;');
+  });
+
+  it('is reached by the entry script of every page', () => {
+    const pages = [
+      'apps/web/index.html',
+      'apps/web/ar/index.html',
+      'apps/web/privacy.html',
+      'apps/web/ar/privacy.html',
+      'apps/web/terms.html',
+      'apps/web/ar/terms.html',
+      'apps/web/custom-t-shirt-printing.html',
+      'apps/web/ar/custom-t-shirt-printing.html',
+      'apps/web/screen-printing.html',
+      'apps/web/ar/screen-printing.html',
+      'apps/web/color-separation.html',
+      'apps/web/ar/color-separation.html',
+      'apps/web/shop.html',
+      'apps/web/ar/shop.html',
+      'apps/web/printing-guide.html',
+      'apps/web/ar/printing-guide.html',
+    ];
+    for (const file of pages) {
+      const entries = entryScripts(file);
+      expect(entries.length, file).toBeGreaterThan(0);
+      for (const entry of entries) {
+        expect(reachesChrome(entry), `${file}: ${entry}`).toBe(true);
+      }
+    }
+  });
+});
+
 describe('international sales copy on the three sales pages', () => {
   const enShop = readSiteFile('apps/web/shop.html');
   const arShop = readSiteFile('apps/web/ar/shop.html');

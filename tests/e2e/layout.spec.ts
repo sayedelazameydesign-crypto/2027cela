@@ -61,19 +61,23 @@ for (const { path, lang, home, hero } of PAGES) {
   });
 }
 
-test('the mobile disclosure works on a sub-page too', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/shop');
-  const toggle = page.locator('.nav-toggle');
-  await expect(toggle).toBeVisible();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('#primary-nav')).toHaveClass(/is-open/);
-  // The floating WhatsApp pill is replaced by the fixed mobile bar.
-  await expect(page.locator('.mobile-cta')).toBeVisible();
-  await expect(page.locator('.wa-float')).toBeHidden();
-});
+// The shared chrome is the only entry script on the sub-pages, so it has to
+// initialize itself; this is the behavioural guard for that.
+for (const path of ['/shop', '/custom-t-shirt-printing', '/printing-guide', '/ar/shop']) {
+  test(`the mobile disclosure works on ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    const toggle = page.locator('.nav-toggle');
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#primary-nav')).toHaveClass(/is-open/);
+    // The floating WhatsApp pill is replaced by the fixed mobile bar.
+    await expect(page.locator('.mobile-cta')).toBeVisible();
+    await expect(page.locator('.wa-float')).toBeHidden();
+  });
+}
 
 test('the Arabic sub-page is RTL and keeps its own anchors', async ({ page }) => {
   await page.goto('/ar/shop');

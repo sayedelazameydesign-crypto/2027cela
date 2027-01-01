@@ -17,8 +17,10 @@ import { dictFor, t, type Dict, type Lang } from './lib/i18n';
 import { CONTACT_EMAIL, initChrome, WHATSAPP_NUMBER } from './chrome';
 
 // Shared header/reveal/contact behaviour — the same module the sub-pages load.
-// The effective contact values live with it, so the form and the static
-// anchors can never disagree about a disabled channel.
+// It initializes itself on import; this call keeps the intent explicit and is
+// a no-op when the module already ran. The effective contact values live with
+// it, so the form and the static anchors can never disagree about a disabled
+// channel.
 initChrome();
 
 const lang: Lang = document.documentElement.lang.startsWith('ar') ? 'ar' : 'en';

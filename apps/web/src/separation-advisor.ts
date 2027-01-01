@@ -15,6 +15,7 @@ import { initChrome } from './chrome';
 import siteConfig from '../site.config.json';
 
 // Shared header/reveal/contact behaviour — the same module every page loads.
+// It initializes itself on import; this call is a no-op when it already ran.
 initChrome();
 
 const artworkSelect = document.getElementById('sep-artwork') as HTMLSelectElement | null;
