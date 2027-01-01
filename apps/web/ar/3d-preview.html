@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>معاينة طباعة ثلاثية الأبعاد (إثبات مفهوم) | سيليا برنت</title>
+    <meta
+      name="description"
+      content="إثبات مفهوم أولي: عاين طبعتك على تيشيرت ثلاثي الأبعاد داخل متصفحك، اختر لون القطعة والتقنية، واحفظ صورة المعاينة. توضيحية فقط — تُؤكَّد التفاصيل في عرض السعر."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#0e2a3f" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101a16" />
+    <link
+      rel="preload"
+      href="/fonts/readex-pro-arabic-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/pages.css" />
+    <link rel="stylesheet" href="/src/3d-poc.css" />
+  </head>
+  <body>
+    <!--include:header-->
+    <main id="main">
+      <section class="page-hero">
+        <div class="wrap">
+          <div class="page-hero-inner">
+            <p class="eyebrow">معاينة ثلاثية الأبعاد · إثبات مفهوم</p>
+            <h1>شاهد طبعتك على القطعة قبل أن تطلب</h1>
+            <p class="lead">
+              معاينة أولية تعمل من استوديو ثلاثي الأبعاد المخطط لهذا الموقع: دوّر التيشيرت، واختر
+              اللون والتقنية، واحفظ الصورة لترفقها بطلب عرض السعر.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-body">
+        <div class="wrap">
+          <section class="page-section" aria-labelledby="studio-heading">
+            <span class="section-num" dir="ltr" aria-hidden="true">3D PREVIEW / 01</span>
+            <h2 id="studio-heading">المعاينة</h2>
+            <div class="prose">
+              <p>
+                هذه معاينة ثلاثية الأبعاد أولية: اختر لون القطعة وتقنية الطباعة، واسحب التيشيرت
+                لتدويره، ثم احفظ صورة المعاينة وأرفقها برسالة واتساب أو بريد. لا يُرفع شيء إلى أي
+                خادم — المعاينة تُبنى داخل متصفحك.
+              </p>
+            </div>
+
+            <div class="studio">
+              <div
+                class="studio-stage"
+                id="studio-stage"
+                tabindex="0"
+                role="group"
+                aria-label="معاينة القطعة ثلاثية الأبعاد"
+                aria-describedby="studio-hint"
+              >
+                <img
+                  class="studio-poster"
+                  src="/work/work-amaretto-coffee-tee.avif"
+                  width="1037"
+                  height="633"
+                  alt="تيشيرت مطبوع، بصورة ثابتة تظهر أثناء تحميل المعاينة ثلاثية الأبعاد"
+                />
+              </div>
+              <p class="studio-state" id="studio-state">
+                المعاينة: تيشيرت أوفر سايز، أبيض ورقي، تقنية سلك سكرين، موضع الطبعة: أمام.
+              </p>
+              <p class="studio-hint" id="studio-hint">
+                اسحب للتدوير · تعمل مفاتيح الأسهم أيضًا عند تركيز المعاينة
+              </p>
+              <p class="sr-only" id="studio-live" role="status" aria-live="polite"></p>
+              <button type="button" class="btn btn-accent studio-load" id="studio-load">
+                حمّل المعاينة ثلاثية الأبعاد
+              </button>
+
+              <fieldset class="studio-controls" id="studio-controls" disabled>
+                <legend>أدوات التحكم في المعاينة</legend>
+
+                <div>
+                  <label class="studio-field-label" for="studio-garment">القطعة</label>
+                  <select id="studio-garment" name="garment">
+                    <option value="tshirt" selected>تيشيرت أوفر سايز</option>
+                    <option value="hoodie">هودي</option>
+                    <option value="tank">تانك توب</option>
+                    <option value="kids">طقم أطفال قطعتين</option>
+                  </select>
+                </div>
+
+                <div>
+                  <span class="studio-field-label" id="studio-color-label">لون القطعة</span>
+                  <div class="studio-swatches" role="group" aria-labelledby="studio-color-label">
+                    <button
+                      type="button"
+                      class="studio-swatch sw-paper"
+                      data-color="paper"
+                      aria-pressed="true"
+                    >
+                      <span class="sr-only">أبيض ورقي</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="studio-swatch sw-ink"
+                      data-color="ink"
+                      aria-pressed="false"
+                    >
+                      <span class="sr-only">أسود حبري</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="studio-swatch sw-brand"
+                      data-color="brand"
+                      aria-pressed="false"
+                    >
+                      <span class="sr-only">أخضر سيليا</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="studio-swatch sw-accent"
+                      data-color="accent"
+                      aria-pressed="false"
+                    >
+                      <span class="sr-only">برتقالي محروق</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="studio-swatch sw-navy"
+                      data-color="navy"
+                      aria-pressed="false"
+                    >
+                      <span class="sr-only">كحلي عميق</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="studio-field-label" for="studio-technique">تقنية الطباعة</label>
+                  <select id="studio-technique" name="technique">
+                    <option value="screen" selected>سلك سكرين</option>
+                    <option value="foam">فوم</option>
+                    <option value="rubber">رابر</option>
+                    <option value="waterbased">طباعة مائية</option>
+                    <option value="plastisol">بلاستيزول</option>
+                    <option value="vinyl">فينيل</option>
+                    <option value="dtf">DTF</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="studio-field-label" for="studio-position">موضع الطبعة</label>
+                  <select id="studio-position" name="position">
+                    <option value="front" selected>أمام</option>
+                    <option value="back">خلف</option>
+                    <option value="chest">الصدر الأيسر</option>
+                    <option value="sleeve">الكم</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="studio-field-label" for="studio-size">حجم الطبعة</label>
+                  <input
+                    type="range"
+                    id="studio-size"
+                    name="print-size"
+                    min="60"
+                    max="130"
+                    step="5"
+                    value="100"
+                  />
+                </div>
+
+                <div>
+                  <span class="studio-field-label" id="studio-view-label">العرض</span>
+                  <div class="studio-view-row" role="group" aria-labelledby="studio-view-label">
+                    <button
+                      type="button"
+                      class="btn secondary studio-view-btn"
+                      id="studio-front"
+                      aria-pressed="true"
+                    >
+                      الوجه الأمامي
+                    </button>
+                    <button
+                      type="button"
+                      class="btn secondary studio-view-btn"
+                      id="studio-back"
+                      aria-pressed="false"
+                    >
+                      الوجه الخلفي
+                    </button>
+                  </div>
+                </div>
+
+                <div class="studio-export-row">
+                  <button type="button" class="btn btn-accent" id="studio-export">
+                    احفظ صورة المعاينة (PNG)
+                  </button>
+                </div>
+              </fieldset>
+
+              <p class="studio-note">
+                معاينة توضيحية فقط: اللمعان والارتفاع والموضع تقريبية. حجم الطبعة النهائي والتقنية
+                والسعر يُؤكَّد كتابةً في عرض السعر.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="page-cta">
+        <div class="wrap page-cta-inner">
+          <div>
+            <h2>أعجبتك المعاينة؟</h2>
+            <p>أرسل القطعة والرسمة والكمية التقريبية — ويُؤكَّد السعر والمدة كتابةً قبل بدء الإنتاج.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="/ar/?from=3d-preview#quote">اطلب عرض سعر</a>
+            <a class="btn secondary" href="__WHATSAPP_URL__" data-whatsapp-link>واتساب</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!--include:float-->
+    <!--include:footer-->
+    <script type="module" src="/src/3d/studio-ui.ts"></script>
+  </body>
+</html>
