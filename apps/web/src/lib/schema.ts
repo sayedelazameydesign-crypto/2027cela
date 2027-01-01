@@ -89,7 +89,9 @@ function shopSchema(ctx: SchemaContext): Json {
         '@type': 'Product',
         '@id': `${ctx.origin}${ctx.route}#${product.id}`,
         name: product.title[ctx.lang],
-        description: product.description[ctx.lang],
+        // The outcome leads, the technical detail follows: the structured
+        // data says the same thing the product card says.
+        description: `${product.outcome[ctx.lang]} ${product.description[ctx.lang]}`,
         category: product.tag[ctx.lang],
         productType: ctx.lang === 'ar' ? 'تنزيل رقمي' : 'Digital download',
         brand: { '@id': organizationId(ctx) },

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { chromeTokens } from '../../apps/web/src/lib/layout';
 import { llmsCatalogSection } from '../../apps/web/src/lib/llms';
+import { separationPricesMarkup, shopProductsMarkup } from '../../apps/web/src/lib/render';
 import { pageSchema } from '../../apps/web/src/lib/schema';
 import {
   orderMessage,
@@ -39,6 +40,9 @@ function page(rel: string): Page {
   const lang: Lang = chrome.isAr ? 'ar' : 'en';
   const blocks = pageSchema({ origin: ORIGIN, route: chrome.route, lang });
   const html = readSource(rel)
+    // The visible catalog cards are generated from the same catalog.
+    .replace('<!--include:products-->', () => shopProductsMarkup(lang))
+    .replace('<!--include:prices-->', () => separationPricesMarkup(lang))
     .replaceAll('__WHATSAPP_URL__', `https://wa.me/${siteConfig.whatsappNumber}`)
     .replace(/__ORDER_MSG_[A-Z0-9_]+__/g, (token) => orderTokens()[token] ?? token)
     .replace('<!--include:schema-->', () =>
@@ -110,13 +114,111 @@ describe('shop catalog: visible prices and structured data agree', () => {
         expect(entry.position, rel).toBe(index + 1);
         expect(entry.item['@type'], rel).toBe('Product');
         expect(entry.item.name, rel).toBe(product!.title[shop.lang]);
-        expect(entry.item.description, rel).toBe(product!.description[shop.lang]);
+        expect(entry.item.description, rel).toContain(product!.description[shop.lang]);
+        expect(entry.item.description, rel).toContain(product!.outcome[shop.lang]);
         expect(entry.item.category, rel).toBe(product!.tag[shop.lang]);
         expect(entry.item.offers.price, rel).toBe(product!.price);
         expect(entry.item.offers.priceCurrency, rel).toBe('USD');
       });
     });
   }
+});
+
+describe('pre-order clarity: the shop states what the buyer receives', () => {
+  for (const rel of ['apps/web/shop.html', 'apps/web/ar/shop.html']) {
+    const shop = page(rel);
+    const text = visibleText(shop.html);
+
+    it(`${rel} leads every product card with the outcome the buyer gets`, () => {
+      for (const product of shopCatalog) {
+        expect(text, `${rel}: ${product.id} outcome`).toContain(product.outcome[shop.lang]);
+      }
+    });
+
+    it(`${rel} lists the formats, screens, resolution, and license of every product`, () => {
+      for (const product of shopCatalog) {
+        for (const deliverable of product.deliverables) {
+          expect(text, `${rel}: ${product.id} ${deliverable.label.en}`).toContain(
+            deliverable.label[shop.lang],
+          );
+          expect(text, `${rel}: ${product.id} ${deliverable.label.en} value`).toContain(
+            deliverable.value[shop.lang],
+          );
+        }
+      }
+    });
+
+    it(`${rel} repeats the "what you receive" block on every product card`, () => {
+      const heading = shop.lang === 'ar' ? 'ما الذي تستلمه' : 'What you receive';
+      expect(text.split(heading).length - 1, rel).toBe(shopCatalog.length);
+    });
+
+    it(`${rel} states the commercial-license terms next to the products`, () => {
+      expect(text, rel).toMatch(shop.lang === 'ar' ? /ترخيص تجاري/ : /commercial license/i);
+      expect(text, rel).toMatch(shop.lang === 'ar' ? /بلا اشتراك/ : /no subscription/i);
+    });
+  }
+});
+
+describe('pre-order clarity: the separation cards state what the buyer receives', () => {
+  for (const rel of ['apps/web/color-separation.html', 'apps/web/ar/color-separation.html']) {
+    const sep = page(rel);
+    const text = visibleText(sep.html);
+
+    it(`${rel} lists the formats, resolution, channels, underbase, and proof of every price`, () => {
+      for (const price of separationPrices) {
+        for (const deliverable of price.deliverables) {
+          expect(text, `${rel}: ${price.id} ${deliverable.label.en}`).toContain(
+            deliverable.label[sep.lang],
+          );
+          expect(text, `${rel}: ${price.id} ${deliverable.label.en} value`).toContain(
+            deliverable.value[sep.lang],
+          );
+        }
+      }
+    });
+
+    it(`${rel} names the screen count, the resolution, and the proof`, () => {
+      expect(text, rel).toContain(
+        sep.lang === 'ar' ? 'قنوات سبوت Pantone' : 'Pantone spot channels',
+      );
+      expect(text, rel).toContain(sep.lang === 'ar' ? 'PSD بدقة 300 DPI' : '300 DPI PSD');
+      expect(text, rel).toContain(
+        sep.lang === 'ar' ? 'معاينة PDF لكل شاشة' : 'Per-screen PDF proof',
+      );
+    });
+  }
+});
+
+describe('the sales pages never publish garment prices, minimums, or timelines', () => {
+  const SCOPED = [
+    'apps/web/shop.html',
+    'apps/web/ar/shop.html',
+    'apps/web/color-separation.html',
+    'apps/web/ar/color-separation.html',
+    'apps/web/custom-t-shirt-printing.html',
+    'apps/web/ar/custom-t-shirt-printing.html',
+  ] as const;
+
+  it('publishes only the fixed digital prices', () => {
+    for (const rel of SCOPED) {
+      const text = visibleText(page(rel).html);
+      const allowed = new Set(['9', '15', '19', '20', '25', '39']);
+      for (const [, price] of text.matchAll(/\$(\d+)/g)) {
+        expect(allowed, `${rel}: unexpected price $${price}`).toContain(price);
+      }
+    }
+  });
+
+  it('states no garment minimum quantity and no production timeline', () => {
+    for (const rel of SCOPED) {
+      const text = visibleText(page(rel).html);
+      expect(text, rel).not.toMatch(/minimum quantity of \d+/i);
+      expect(text, rel).not.toMatch(/\b\d+\s*(?:pieces|units|pcs)\b/i);
+      expect(text, rel).not.toMatch(/\b\d+\s*(?:business|working)?\s*days?\b/i);
+      expect(text, rel).not.toMatch(/\b\d+\s*weeks?\b/i);
+    }
+  });
 });
 
 describe('color separation: published prices and Service offers agree', () => {

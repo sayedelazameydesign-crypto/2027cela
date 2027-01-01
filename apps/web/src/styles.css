@@ -2557,9 +2557,64 @@ dl.quote-meta dd {
   font-size: 0.93rem;
   color: var(--text-soft);
 }
+.product-card .product-outcome {
+  color: var(--text);
+  font-size: 0.97rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.product-card .product-note {
+  margin-top: -0.3rem;
+  color: var(--accent-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
 .product-card .btn {
   margin-top: auto;
   align-self: flex-start;
+}
+
+/* "What you receive" spec rows — the shop cards and the separation price
+   cards list the file formats, screen count, resolution, and license that
+   ship with every item, so a buyer knows what they get before ordering. */
+.deliverables-title {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+[dir='rtl'] .deliverables-title {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.82rem;
+}
+.deliverables {
+  margin: 0;
+  padding: 0.7rem 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.35rem;
+}
+.deliverables > div {
+  display: grid;
+  grid-template-columns: minmax(84px, 34%) 1fr;
+  gap: 0.55rem;
+  align-items: baseline;
+}
+.deliverables dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.deliverables dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 /* Closing call-to-action band */

@@ -70,6 +70,10 @@ const ALLOWED_MARKERS = [
   '<!--include:footer-->',
   '<!--include:schema-->',
   '<!--include:catalog-->',
+  // The visible shop cards and separation price cards are rendered from the
+  // shared catalog (apps/web/src/lib/render.ts).
+  '<!--include:products-->',
+  '<!--include:prices-->',
   '<!--ORG_JSONLD-->',
 ];
 

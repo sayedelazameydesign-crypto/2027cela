@@ -5,6 +5,7 @@ import { validateLead } from '../../apps/web/src/lib/lead';
 import { t } from '../../apps/web/src/lib/i18n';
 import { orderTokens } from '../../apps/web/src/lib/catalog';
 import { chromeTokens } from '../../apps/web/src/lib/layout';
+import { separationPricesMarkup, shopProductsMarkup } from '../../apps/web/src/lib/render';
 import { pageSchema } from '../../apps/web/src/lib/schema';
 import en from '../../apps/web/src/i18n/en.json';
 import siteConfig from '../../apps/web/site.config.json';
@@ -111,7 +112,13 @@ function resolvePartials(content: string, file: string): string {
     .replace('<!--include:header-->', () => set.header)
     .replace('<!--include:float-->', () => set.float)
     .replace('<!--include:footer-->', () => set.footer);
-  return injectSchema(withChrome, chrome);
+  // The shop catalog and the separation price cards are rendered from the
+  // shared catalog at build time, so the fixture resolves them the same way.
+  const lang = chrome.isAr ? 'ar' : 'en';
+  const withCatalog = withChrome
+    .replace('<!--include:products-->', () => shopProductsMarkup(lang))
+    .replace('<!--include:prices-->', () => separationPricesMarkup(lang));
+  return injectSchema(withCatalog, chrome);
 }
 
 /** The JSON-LD blocks the build injects through the <!--include:schema--> marker. */
@@ -985,5 +992,72 @@ describe('digital color separation and shop (merged Sayed Elazamy Design offer)'
       expect(content, file).toContain(separationHref);
       expect(content, file).toContain(shopHref);
     }
+  });
+});
+
+describe('international sales copy on the three sales pages', () => {
+  const enShop = readSiteFile('apps/web/shop.html');
+  const arShop = readSiteFile('apps/web/ar/shop.html');
+  const enSeparation = readSiteFile('apps/web/color-separation.html');
+  const arSeparation = readSiteFile('apps/web/ar/color-separation.html');
+  const enApparel = readSiteFile('apps/web/custom-t-shirt-printing.html');
+  const arApparel = readSiteFile('apps/web/ar/custom-t-shirt-printing.html');
+
+  it('leads the shop with the outcome the buyer gets', () => {
+    expect(enShop).toContain('Press-ready designs that print right the first time');
+    expect(enShop).toContain('What lands in your inbox');
+    expect(enShop).toContain('named Pantone spot screens');
+  });
+
+  it('states the shop formats, channels, resolution, and license before ordering', () => {
+    for (const phrase of [
+      'Open, editable source files',
+      'Named spot channels',
+      'Print-ready resolution',
+      'A commercial license',
+      'no per-print fee',
+    ]) {
+      expect(enShop, phrase).toContain(phrase);
+    }
+  });
+
+  it('leads the separation page with the press outcome and the screen count', () => {
+    expect(enSeparation).toContain('Separations that burn clean and print right the first time');
+    expect(enSeparation).toContain('One screen per layer');
+    expect(enSeparation).toContain('300 DPI PSD');
+    expect(enSeparation).toContain('True Pantone spot channels, one per screen');
+    expect(enSeparation).toContain('Per-screen PDF proof');
+  });
+
+  it('tells the garment customer exactly what to send for an accurate quote', () => {
+    expect(enApparel).toContain('Your design, printed right');
+    expect(enApparel).toContain('What we need from you to quote accurately');
+    expect(enApparel).toContain('300 DPI at the final print size');
+    for (const phrase of ['Your artwork', 'Your colors', 'Print positions', 'Quantity']) {
+      expect(enApparel, phrase).toContain(phrase);
+    }
+  });
+
+  it('states what the garment customer receives, with the price confirmed in writing', () => {
+    expect(enApparel).toContain('What you get');
+    expect(enApparel).toContain('Approval before production');
+    expect(enApparel).toContain('A written price and timeline');
+    expect(enApparel).not.toContain('$');
+  });
+
+  it('keeps the Arabic pages in step with the English copy', () => {
+    expect(arShop).toContain('ما الذي يصل إلى بريدك');
+    expect(arShop).toContain('ترخيص تجاري');
+    expect(arSeparation).toContain('عدد قنوات الألوان');
+    expect(arApparel).toContain('ما الذي نطلبه منك لنعطيك عرضًا دقيقًا');
+    expect(arApparel).toContain('ما الذي تستلمه');
+  });
+
+  it('keeps the same section structure in both languages', () => {
+    const sections = (content: string): number =>
+      content.match(/<section class="page-section">/g)?.length ?? 0;
+    expect(sections(enShop)).toBe(sections(arShop));
+    expect(sections(enSeparation)).toBe(sections(arSeparation));
+    expect(sections(enApparel)).toBe(sections(arApparel));
   });
 });

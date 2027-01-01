@@ -20,7 +20,10 @@ function productsSection(): string {
     (product) =>
       `- ${product.title.en} / ${product.title.ar} — $${product.price} (${product.tag.en} / ${product.tag.ar}) — ${
         product.priceNote ? `${product.priceNote.en} / ${product.priceNote.ar}; ` : ''
-      }${product.description.en}`,
+      }${product.outcome.en} / ${product.outcome.ar} — ${product.description.en} — includes: ${deliverables(
+        product.deliverables,
+        'en',
+      )} — يشمل: ${deliverables(product.deliverables, 'ar')}`,
   );
   return lines.join('\n');
 }
@@ -29,9 +32,20 @@ function productsSection(): string {
 function separationSection(): string {
   const lines = separationPrices.map(
     (price) =>
-      `- ${price.title.en} / ${price.title.ar} — ${price.price.en} — ${price.note.en} / ${price.note.ar}`,
+      `- ${price.title.en} / ${price.title.ar} — ${price.price.en} — ${price.note.en} / ${price.note.ar} — includes: ${deliverables(
+        price.deliverables,
+        'en',
+      )} — يشمل: ${deliverables(price.deliverables, 'ar')}`,
   );
   return lines.join('\n');
+}
+
+/** The "what you receive" specs of one entry, as a single line. */
+function deliverables(
+  rows: { label: { en: string; ar: string }; value: { en: string; ar: string } }[],
+  lang: Lang,
+): string {
+  return rows.map((row) => `${row.label[lang]}: ${row.value[lang]}`).join('; ');
 }
 
 /** The service descriptions, taken from the Service schema metadata. */
@@ -76,6 +90,8 @@ export function llmsCatalogSection(): string {
     '## Fixed-price digital items',
     '',
     'These are the only published prices on the website. Every item is a digital download with a commercial license; ordering and payment are arranged manually over WhatsApp or email.',
+    '',
+    'What a buyer receives with every item: open, editable source files (AI, EPS, SVG, or PDF), named Pantone spot screens with the white underbase already built, print-ready resolution, and a commercial license — one payment, no subscription, no per-print fee. The "includes" list under each item below is the same list the product cards show.',
     '',
     productsSection(),
     '',

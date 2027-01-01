@@ -5,6 +5,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { orderTokens } from './src/lib/catalog.ts';
 import { llmsCatalogSection } from './src/lib/llms.ts';
 import { chromeTokens } from './src/lib/layout.ts';
+import { separationPricesMarkup, shopProductsMarkup } from './src/lib/render.ts';
 import { pageSchema } from './src/lib/schema.ts';
 
 interface SiteConfigFile {
@@ -58,7 +59,8 @@ function injectPartial(html: string, marker: string, markup: string): string {
     markup
       .trimEnd()
       .split('\n')
-      .map((line) => pad + line)
+      // Blank separator lines stay blank instead of collecting trailing spaces.
+      .map((line) => (line.trim() === '' ? '' : pad + line))
       .join('\n'),
   );
 }
@@ -175,7 +177,19 @@ function siteConfigPlugin(env: Record<string, string>): Plugin {
       const withPartial = withPartials.replace('<!--ORG_JSONLD-->', () =>
         organizationJsonLd.trimEnd(),
       );
-      return render(withPartial, 'HTML', {
+      // The shop catalog and the color-separation price cards are rendered
+      // from the shared catalog, so the visible prices, the "what you
+      // receive" specs, and the structured data can never drift apart.
+      const withCatalog = injectPartial(
+        injectPartial(
+          withPartial,
+          '<!--include:products-->',
+          shopProductsMarkup(isAr ? 'ar' : 'en'),
+        ),
+        '<!--include:prices-->',
+        separationPricesMarkup(isAr ? 'ar' : 'en'),
+      );
+      return render(withCatalog, 'HTML', {
         __ROOT__: chrome.root,
         __HOME__: chrome.home,
         __LANG_HREF__: chrome.langHref,
