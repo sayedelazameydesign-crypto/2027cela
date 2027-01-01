@@ -88,10 +88,10 @@ pnpm build         # type-check + build the site into apps/web/dist
 pnpm web:preview   # serve the built site on 0.0.0.0:4173
 ```
 
-The site origin is the free Cloudflare Pages subdomain `https://2027cela.pages.dev`
+The site origin is the free Cloudflare Pages subdomain `https://celiaprint.pages.dev`
 across the canonical, Open Graph, `sitemap.xml`, and `robots.txt` URLs — the owner chose not to buy a
-paid domain for now, so there is no registrar/DNS step; a paid custom domain can be attached to the same
-Pages project later (only the origin strings in code would change). Public contact values come from
+paid domain, so there is no registrar/DNS step; a paid custom domain can be attached to the same
+Pages project later (only the origin in `apps/web/site.config.json` would change). Public contact values come from
 `VITE_WHATSAPP_NUMBER` / `VITE_CONTACT_EMAIL` (see `.env.example`) and are embedded in the bundle, so
 never put secrets there. Hosting is decided: Cloudflare Pages (free subdomain); the repo already carries
 the Pages `_headers`/`_redirects` config, and the manual `deploy.yml` workflow ensures the project and

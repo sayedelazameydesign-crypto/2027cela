@@ -10,7 +10,14 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 const DIST = resolve(dirname(fileURLToPath(import.meta.url)), '../apps/web/dist');
-const ORIGIN = 'https://2027cela.pages.dev';
+// The origin is read from the one place it is configured, so this check
+// follows the launch origin instead of pinning a copy of it.
+const ORIGIN = JSON.parse(
+  readFileSync(
+    resolve(dirname(fileURLToPath(import.meta.url)), '../apps/web/site.config.json'),
+    'utf8',
+  ),
+).origin.replace(/\/+$/, '');
 const problems = [];
 
 function walk(dir) {

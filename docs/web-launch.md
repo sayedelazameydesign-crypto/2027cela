@@ -65,8 +65,9 @@
 
 ## قائمة ما قبل الإطلاق المتبقية
 
-1. **الأصل والنطاق (تم في الكود):** `https://2027cela.pages.dev` موحّد في canonical وhreflang
-   وOpen Graph و`sitemap.xml` و`robots.txt` للصفحات الأربع.
+1. **الأصل والنطاق (تم في الكود):** `https://celiaprint.pages.dev` موحّد في canonical وhreflang
+   وOpen Graph و`sitemap.xml` و`robots.txt` للصفحات الأربع. المتبقي هو **إعادة تسمية
+   مشروع Pages في Cloudflare** فقط — انظر 9.2.
 2. **التواصل (تم):** `VITE_WHATSAPP_NUMBER=201126212452` و`VITE_CONTACT_EMAIL=sayedelazameydesign@gmail.com`
    في `.env.example` وكقيم افتراضية عامة في `main.ts`؛ قيم عامة تظهر في المنشور، لا أسرار فيها.
 3. **بيانات المشغّل (تم):** صفحتا الخصوصية تذكران «سيليا برنت» (طباعة ملابس وتصميم جرافيك) —
@@ -312,7 +313,10 @@ FAQ المهيكلة (`FAQPage`) المطابقة للمحتوى المرئي ح
    يصبح النطاق `https://celiaprint.pages.dev`، ويحوّل Cloudflare النطاق القديم
    `2027cela.pages.dev` إلى **301** على الجديد تلقائيًا (لا تكرار محتوى، ولا
    إعداد يدوي).
-2. في هذا المستودع: `origin` → `https://celiaprint.pages.dev`، ثم بناء ونشر.
+2. في هذا المستودع: **تم** — `origin` في `apps/web/site.config.json` هو
+   `https://celiaprint.pages.dev`، والبناء المنشور يحمل canonical و`sitemap.xml`
+   و`robots.txt` و`llms.txt` وكل `@id` على هذا الأصل (يتحقق منه
+   `scripts/check-launch-origin.mjs`).
 3. `gh workflow run deploy.yml --ref main --field project_name=celiaprint`
    (اسم المشروع مدخل في `deploy.yml`؛ الإنتاج مثبّت على `main`).
 
