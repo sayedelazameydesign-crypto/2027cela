@@ -309,19 +309,32 @@ FAQ المهيكلة (`FAQPage`) المطابقة للمحتوى المرئي ح
 نطاق Cloudflare Pages المجاني هو `<اسم المشروع>.pages.dev`، وهو قابل للفهرسة
 عاديًا لدى Google وBing. المسار الأقوى بلا أي تكلفة:
 
-1. في Cloudflare: Pages → المشروع `2027cela` → **Rename** إلى `celiaprint`.
-   يصبح النطاق `https://celiaprint.pages.dev`، ويحوّل Cloudflare النطاق القديم
-   `2027cela.pages.dev` إلى **301** على الجديد تلقائيًا (لا تكرار محتوى، ولا
-   إعداد يدوي).
-2. في هذا المستودع: **تم** — `origin` في `apps/web/site.config.json` هو
+1. **في هذا المستودع: تم** — `origin` في `apps/web/site.config.json` هو
    `https://celiaprint.pages.dev`، والبناء المنشور يحمل canonical و`sitemap.xml`
    و`robots.txt` و`llms.txt` وكل `@id` على هذا الأصل (يتحقق منه
    `scripts/check-launch-origin.mjs`).
-3. `gh workflow run deploy.yml --ref main --field project_name=celiaprint`
-   (اسم المشروع مدخل في `deploy.yml`؛ الإنتاج مثبّت على `main`).
+2. **إعادة التسمية والنشر — من GitHub Actions، بأمر واحد.** `deploy.yml` يقبل
+   مدخلين: `project_name` و`rename_from`. عند تمرير `rename_from` يعيد الـ
+   workflow تسمية مشروع Pages **قبل** النشر، ويتأكد أن المضيف الجديد يردّ 200
+   وأن المضيف القديم صار 301، ثم ينشر:
 
-> **الترتيب مهم:** اربط النطاق أو غيّر اسم المشروع في Cloudflare **قبل** نشر
-> بناء يحمل canonical على نطاق غير موجود، وإلا خدم الموقع canonical إلى ميت.
+   ```bash
+   gh workflow run deploy.yml --ref main \
+     --field project_name=celiaprint \
+     --field rename_from=2027cela
+   ```
+
+   يحوّل Cloudflare النطاق القديم `2027cela.pages.dev` إلى **301** على الجديد
+   تلقائيًا (لا تكرار محتوى، ولا إعداد يدوي). إن كان المشروع الجديد موجودًا
+   مسبقًا، تُتخطى إعادة التسمية تلقائيًا؛ وإن لم يوجد اسم `rename_from`، يفشل
+   الـ workflow بوضوح بدل أن ينشر موقعًا ثانيًا على نفس الحساب.
+
+3. **لا تنشر قبل** أن يردّ `https://celiaprint.pages.dev` بـ 200. الـ workflow
+   يتحقق من ذلك بنفسه قبل النشر ويتوقف إن لم يردّ.
+
+> **الترتيب مهم:** إعادة التسمية (أو ربط النطاق) يجب أن تسبق نشر بناء يحمل
+> canonical على نطاق غير موجود، وإلا خدم الموقع canonical إلى ميت. لهذا
+> ينفّذ الـ workflow إعادة التسمية أولًا ثم ينتظر المضيف الجديد ثم ينشر.
 
 ### 9.3 المسار المدفوع: نطاق مخصّص
 
@@ -343,8 +356,11 @@ FAQ المهيكلة (`FAQPage`) المطابقة للمحتوى المرئي ح
       ثم `node scripts/check-direction2.mjs && node scripts/check-launch-origin.mjs`.
 - [ ] **C. الدمج** — ادمج PR #47 إلى `main` بعد نجاح `CI / checks` (يشغّل
       Playwright + axe + Lighthouse على Chromium — لا يُشغَّل محليًا).
-- [ ] **D. النشر** — `gh workflow run deploy.yml --ref main` (أو من تبويب
-      Actions). البوابة المعتمدة هي `production` وبها أسرار Cloudflare.
+- [ ] **D. النشر** — `gh workflow run deploy.yml --ref main --field
+project_name=celiaprint --field rename_from=2027cela` (أو من تبويب
+      Actions بنفس المدخلين). الـ workflow يعيد تسمية المشروع أولًا، ثم
+      يتحقق من المضيف الجديد والـ 301 القديم، ثم ينشر. البوابة المعتمدة هي
+      `production` وبها أسرار Cloudflare.
 - [ ] **E. الفحص الحيّ** — على النطاق النهائي: ١٦ صفحة + `404` ترجع 200/404
       صحيحًا، و`/sitemap.xml` و`/robots.txt` و`/llms.txt` ترجع 200،
       و`curl -I` على النطاق القديم يعيد 301 إلى الجديد.

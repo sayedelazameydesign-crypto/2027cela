@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { extractPdfText } from '../../scripts/lib/pdf-text.mjs';
 import { chromeTokens } from '../../apps/web/src/lib/layout';
 import { llmsCatalogSection } from '../../apps/web/src/lib/llms';
 import { separationPricesMarkup, shopProductsMarkup } from '../../apps/web/src/lib/render';
@@ -206,16 +207,22 @@ describe('the sales pages never publish garment prices, minimums, or timelines',
    * timelines. The PDF is generated from the guide's source, so both are
    * checked — the PDF's text is stored uncompressed and can be read back.
    */
-  const GUIDE_SOURCE = 'apps/web/public/guide/guide-content.html';
-  const GUIDE_PDF = 'apps/web/public/guide/printing-guide.pdf';
+  const GUIDES = [
+    {
+      id: 'english',
+      source: 'apps/web/public/guide/guide-content.html',
+      pdf: 'apps/web/public/guide/printing-guide.pdf',
+    },
+    {
+      id: 'arabic',
+      source: 'apps/web/public/guide/guide-content.ar.html',
+      pdf: 'apps/web/public/guide/printing-guide.ar.pdf',
+    },
+  ] as const;
 
   /** The visible text of the PDF: the strings it draws on each page. */
   function pdfText(rel: string): string {
-    const raw = readFileSync(new URL(`../../${rel}`, import.meta.url)).toString('latin1');
-    return [...raw.matchAll(/\((.*?)\) Tj/g)]
-      .map((match) => match[1] ?? '')
-      .join(' ')
-      .replace(/\\([()\\])/g, '$1');
+    return extractPdfText(readFileSync(new URL(`../../${rel}`, import.meta.url)));
   }
 
   it('publishes only the fixed digital prices', () => {
@@ -226,10 +233,12 @@ describe('the sales pages never publish garment prices, minimums, or timelines',
         expect(allowed, `${rel}: unexpected price $${price}`).toContain(price);
       }
     }
-    for (const text of [visibleText(readSource(GUIDE_SOURCE)), pdfText(GUIDE_PDF)]) {
-      const allowed = new Set(['9', '15', '19', '20', '25', '39']);
-      for (const [, price] of text.matchAll(/\$(\d+)/g)) {
-        expect(allowed, `guide: unexpected price $${price}`).toContain(price);
+    for (const guide of GUIDES) {
+      for (const text of [visibleText(readSource(guide.source)), pdfText(guide.pdf)]) {
+        const allowed = new Set(['9', '15', '19', '20', '25', '39']);
+        for (const [, price] of text.matchAll(/\$(\d+)/g)) {
+          expect(allowed, `${guide.id} guide: unexpected price $${price}`).toContain(price);
+        }
       }
     }
   });
@@ -242,11 +251,27 @@ describe('the sales pages never publish garment prices, minimums, or timelines',
       expect(text, rel).not.toMatch(/\b\d+\s*(?:business|working)?\s*days?\b/i);
       expect(text, rel).not.toMatch(/\b\d+\s*weeks?\b/i);
     }
-    for (const text of [visibleText(readSource(GUIDE_SOURCE)), pdfText(GUIDE_PDF)]) {
-      expect(text, 'guide').not.toMatch(/minimum quantity of \d+/i);
-      expect(text, 'guide').not.toMatch(/\b\d+\s*(?:pieces|units|pcs)\b/i);
-      expect(text, 'guide').not.toMatch(/\b\d+\s*(?:business|working)?\s*days?\b/i);
-      expect(text, 'guide').not.toMatch(/\b\d+\s*weeks?\b/i);
+    for (const guide of GUIDES) {
+      for (const text of [visibleText(readSource(guide.source)), pdfText(guide.pdf)]) {
+        expect(text, `${guide.id} guide`).not.toMatch(/minimum quantity of \d+/i);
+        expect(text, `${guide.id} guide`).not.toMatch(/\b\d+\s*(?:pieces|units|pcs)\b/i);
+        expect(text, `${guide.id} guide`).not.toMatch(/\b\d+\s*(?:business|working)?\s*days?\b/i);
+        expect(text, `${guide.id} guide`).not.toMatch(/\b\d+\s*weeks?\b/i);
+      }
+    }
+  });
+
+  it('states no minimum quantity and no timeline in Arabic either', () => {
+    // The Arabic guide says the same things in Arabic, so the same rules
+    // have to hold in Arabic: no minimum quantity, no quantity of pieces,
+    // no delivery days, no weeks.
+    const arabic = GUIDES.find((guide) => guide.id === 'arabic');
+    if (!arabic) throw new Error('the Arabic guide is missing');
+    for (const text of [visibleText(readSource(arabic.source)), pdfText(arabic.pdf)]) {
+      expect(text, 'arabic guide').not.toMatch(/الحد الأدنى[^0-9]{0,12}\d/);
+      expect(text, 'arabic guide').not.toMatch(
+        /\d+\s*(?:قطعة|قطع|وحدة|وحدات|يوم|أيام|أسبوع|أسابيع)(?![؀-ۿ])/,
+      );
     }
   });
 });

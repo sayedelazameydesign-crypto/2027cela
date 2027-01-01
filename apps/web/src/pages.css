@@ -464,6 +464,14 @@
   min-height: 54px;
   font-size: 1rem;
 }
+.download-alt {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.download-alt a {
+  color: var(--accent);
+}
 .preview-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

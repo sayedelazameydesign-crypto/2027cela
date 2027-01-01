@@ -23,6 +23,19 @@ on:
         description: Cloudflare Pages project name
         required: false
         default: '2027cela'
+      rename_from:
+        description: >
+          Rename an existing Pages project to project_name before deploying
+          (one-time migration; leave empty to deploy as-is). Cloudflare then
+          serves the new hostname and 301s the old one on its own.
+        required: false
+        default: ''
+      allow_create:
+        description: >
+          Create the project if it does not exist (a first deploy). Leave
+          false so a mistyped name cannot publish a second live site.
+        required: false
+        default: 'false'
 
 permissions:
   contents: read
@@ -79,15 +92,77 @@ jobs:
       - name: Build production bundle
         run: pnpm build:prod
 
+      - name: Rename the Pages project (one-time migration)
+        if: inputs.rename_from != '' && inputs.rename_from != inputs.project_name
+        env:
+          FROM: ${{ inputs.rename_from }}
+          TO: ${{ inputs.project_name }}
+        run: |
+          set -euo pipefail
+          projects="$(pnpm wrangler pages project list --json)"
+          if jq -e --arg name "$TO" 'any(.[]; .["Project Name"] == $name)' <<<"$projects" >/dev/null; then
+            echo "::notice title=Pages project::$TO already exists — the rename is skipped."
+            exit 0
+          fi
+          if ! jq -e --arg name "$FROM" 'any(.[]; .["Project Name"] == $name)' <<<"$projects" >/dev/null; then
+            echo "::error title=Pages project::There is no project named $FROM — check the name."
+            exit 1
+          fi
+          response="$(curl -sS -X PATCH \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data "{\"name\":\"$TO\"}" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$FROM")"
+          echo "$response" > rename-response.json
+          if ! jq -e '.success == true' <<<"$response" >/dev/null; then
+            echo "::error title=Pages project::The rename API call did not succeed."
+            jq -r '.errors[]? | "::error title=Pages project::\(.message)"' <<<"$response" || true
+            exit 1
+          fi
+          echo "::notice title=Pages project::Renamed $FROM to $TO."
+
+      - name: Wait for the new hostname and check the old one
+        if: inputs.rename_from != '' && inputs.rename_from != inputs.project_name
+        env:
+          FROM: ${{ inputs.rename_from }}
+          TO: ${{ inputs.project_name }}
+        run: |
+          set -euo pipefail
+          code="000"
+          for _ in $(seq 1 30); do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "https://$TO.pages.dev/" || echo 000)"
+            if [ "$code" = "200" ]; then break; fi
+            sleep 10
+          done
+          echo "::notice title=Pages project::https://$TO.pages.dev/ answers $code."
+          if [ "$code" != "200" ]; then
+            echo "::error title=Pages project::The new hostname does not answer yet — not deploying over it."
+            exit 1
+          fi
+          old_code="$(curl -s -o /dev/null -w '%{http_code}' "https://$FROM.pages.dev/" || echo 000)"
+          old_target="$(curl -s -o /dev/null -w '%{redirect_url}' "https://$FROM.pages.dev/" || true)"
+          echo "::notice title=Pages project::https://$FROM.pages.dev/ answers $old_code -> ${old_target:-no redirect target}"
+
       - name: Ensure Cloudflare Pages project exists
         env:
           PROJECT_NAME: ${{ inputs.project_name }}
+          ALLOW_CREATE: ${{ inputs.allow_create }}
         run: |
+          set -euo pipefail
           projects="$(pnpm wrangler pages project list --json)"
-          if ! jq -e --arg name "$PROJECT_NAME" 'any(.[]; .["Project Name"] == $name)' <<<"$projects" >/dev/null; then
-            pnpm wrangler pages project create "$PROJECT_NAME" \
-              --production-branch="main"
+          if jq -e --arg name "$PROJECT_NAME" 'any(.[]; .["Project Name"] == $name)' <<<"$projects" >/dev/null; then
+            exit 0
           fi
+          # Creating a project that does not exist publishes a second live
+          # site under a second hostname — duplicate content on the same
+          # account. That has to be asked for, not assumed.
+          if [ "$ALLOW_CREATE" != "true" ]; then
+            echo "::error title=Pages project::There is no project named $PROJECT_NAME. Pass allow_create=true to create it (a first deploy), or use rename_from to rename the existing project instead."
+            exit 1
+          fi
+          pnpm wrangler pages project create "$PROJECT_NAME" \
+            --production-branch="main"
+          echo "::notice title=Pages project::Created $PROJECT_NAME."
 
       - name: Deploy to Cloudflare Pages
         env:

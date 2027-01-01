@@ -4,6 +4,8 @@ import { dirname, join, resolve } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
+import { extractPdfLinks, extractPdfText } from './lib/pdf-text.mjs';
+
 // Production launch guard. `pnpm build:prod` runs this before building and
 // fails if any launch placeholder remains in the shipped site sources.
 // Scope is deliberately narrow (the six launch text files plus the single
@@ -53,6 +55,8 @@ const TEXT_FILES = [
 const SITE_CONFIG_REL = 'apps/web/site.config.json';
 const ALLOWED_TOKENS = new Set([
   '__SITE_ORIGIN__',
+  // Resolved from the build clock at build time (see vite.config.ts).
+  '__BUILD_YEAR__',
   '__CONTACT_EMAIL__',
   '__WHATSAPP_NUMBER__',
   '__WHATSAPP_DISPLAY__',
@@ -176,38 +180,98 @@ function checkTextFiles(root, config) {
  * said so in as many words, on a page that promises a four-page guide — so
  * the guard checks that the file is a real four-page PDF with the guide's
  * own content in it.
+ *
+ * There are two guides: the English one and the Arabic one. The Arabic file
+ * stores its words as glyph ids, so it is checked through the text it draws
+ * rather than by looking for its wording in the raw bytes.
+ *
+ * The links in a guide are checked as annotations, not as text: a guide whose
+ * links only look like links in its body text has no links at all. Every
+ * anchor of the guide source must be a clickable area in the finished PDF,
+ * pointing at the page of the site it names, and no link may point anywhere
+ * else.
  */
-function checkGuideAssets(root) {
-  const pdfRel = 'apps/web/public/guide/printing-guide.pdf';
-  const sourceRel = 'apps/web/public/guide/guide-content.html';
-  const full = join(root, pdfRel);
-  if (!existsSync(full)) {
-    findings.push(`${pdfRel}: missing the downloadable guide`);
-    return;
-  }
-  const raw = readFileSync(full).toString('latin1');
-  if (!raw.startsWith('%PDF-')) {
-    findings.push(`${pdfRel}: not a PDF file`);
-    return;
-  }
-  const pages = raw.match(/\/Type \/Page /g)?.length ?? 0;
-  if (pages !== 4) {
-    findings.push(`${pdfRel}: expected a 4-page guide, found ${pages} page(s)`);
-  }
-  if (raw.toLowerCase().includes('placeholder')) {
-    findings.push(`${pdfRel}: still the placeholder file — run: pnpm guide:pdf`);
-  }
-  if (raw.length < 10_000) {
-    findings.push(`${pdfRel}: too small to be the guide (${raw.length} bytes)`);
-  }
-  for (const phrase of ['Free T-Shirt Printing Guide', 'Comparison Table']) {
-    if (!raw.includes(phrase)) {
-      findings.push(`${pdfRel}: does not contain "${phrase}"`);
+const GUIDES = [
+  {
+    pdf: 'apps/web/public/guide/printing-guide.pdf',
+    source: 'apps/web/public/guide/guide-content.html',
+    phrases: ['Free T-Shirt Printing Guide', 'Comparison Table'],
+    links: ['/color-separation', '/shop'],
+    minBytes: 10_000,
+  },
+  {
+    pdf: 'apps/web/public/guide/printing-guide.ar.pdf',
+    source: 'apps/web/public/guide/guide-content.ar.html',
+    phrases: ['دليل طباعة التيشيرت المجاني', 'جدول المقارنة'],
+    links: ['/ar/color-separation', '/ar/shop'],
+    minBytes: 100_000,
+  },
+];
+
+/** The links a guide source declares, in the order they appear. */
+function sourceLinks(source) {
+  return [...source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => match[1] ?? '');
+}
+
+function checkGuideAssets(root, config) {
+  const origin = String(config?.origin ?? '').replace(/\/+$/, '');
+  for (const guide of GUIDES) {
+    const full = join(root, guide.pdf);
+    if (!existsSync(full)) {
+      findings.push(`${guide.pdf}: missing the downloadable guide`);
+      continue;
     }
-  }
-  const source = join(root, sourceRel);
-  if (!existsSync(source)) {
-    findings.push(`${sourceRel}: missing the guide source`);
+    const raw = readFileSync(full).toString('latin1');
+    if (!raw.startsWith('%PDF-')) {
+      findings.push(`${guide.pdf}: not a PDF file`);
+      continue;
+    }
+    const pages = raw.match(/\/Type \/Page /g)?.length ?? 0;
+    if (pages !== 4) {
+      findings.push(`${guide.pdf}: expected a 4-page guide, found ${pages} page(s)`);
+    }
+    if (raw.toLowerCase().includes('placeholder')) {
+      findings.push(`${guide.pdf}: still the placeholder file — run: pnpm guide:pdf`);
+    }
+    if (raw.length < guide.minBytes) {
+      findings.push(`${guide.pdf}: too small to be the guide (${raw.length} bytes)`);
+    }
+    const text = extractPdfText(readFileSync(full));
+    for (const phrase of guide.phrases) {
+      if (!text.includes(phrase)) {
+        findings.push(`${guide.pdf}: does not contain "${phrase}"`);
+      }
+    }
+
+    // The links of the guide: every anchor of the source is a clickable area
+    // of the PDF, and every clickable area opens a page of the site.
+    const sourceFile = join(root, guide.source);
+    if (!existsSync(sourceFile)) {
+      findings.push(`${guide.source}: missing the guide source`);
+      continue;
+    }
+    const declared = sourceLinks(readFileSync(sourceFile, 'utf8'));
+    const links = extractPdfLinks(readFileSync(full));
+    const opened = new Set(links.map((link) => link.uri));
+    for (const href of declared) {
+      if (!opened.has(`${origin}${href}`)) {
+        findings.push(`${guide.pdf}: no clickable link to "${href}"`);
+      }
+    }
+    for (const href of guide.links) {
+      if (!declared.includes(href)) {
+        findings.push(`${guide.source}: does not link to "${href}"`);
+      }
+    }
+    for (const link of links) {
+      if (!link.uri.startsWith(`${origin}/`)) {
+        findings.push(`${guide.pdf}: a link points outside the site (${link.uri})`);
+      }
+      const [x0, y0, x1, y1] = link.rect;
+      if (!(x1 > x0) || !(y1 > y0) || x0 < 0 || y0 < 0 || x1 > 595.28 || y1 > 841.89) {
+        findings.push(`${guide.pdf}: a link sits outside the page (${link.rect.join(' ')})`);
+      }
+    }
   }
 }
 
@@ -217,7 +281,7 @@ const root = process.argv[2]
 
 const siteConfig = checkSiteConfig(root);
 checkTextFiles(root, siteConfig);
-checkGuideAssets(root);
+checkGuideAssets(root, siteConfig);
 
 if (findings.length > 0) {
   error(`Launch guard BLOCKED the production build (${findings.length} finding(s)):`);
