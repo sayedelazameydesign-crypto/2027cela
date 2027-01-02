@@ -62,6 +62,13 @@ module.exports = tseslint.config(
     },
   },
   {
+    // Cloudflare Worker code: web-standard fetch APIs, no Node runtime.
+    files: ['workers/**/src/**/*.ts'],
+    languageOptions: {
+      globals: { ...globals.serviceworker },
+    },
+  },
+  {
     // Standalone Node scripts (plain Node, no tsconfig project).
     files: ['.github/scripts/**/*.mjs', 'scripts/**/*.mjs'],
     languageOptions: {

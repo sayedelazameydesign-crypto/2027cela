@@ -11,7 +11,7 @@
     "build": "tsc -p tsconfig.json && pnpm --filter @repo/web build",
     "build:prod": "node scripts/check-launch-ready.mjs && pnpm guide:pdf && pnpm build",
     "guide:pdf": "node scripts/build-guide-pdf.mjs",
-    "typecheck": "tsc -p tsconfig.json && pnpm --filter @repo/web typecheck",
+    "typecheck": "tsc -p tsconfig.json && pnpm --filter @repo/web typecheck && pnpm --filter @repo/worker-assistant typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
@@ -22,7 +22,8 @@
     "lint:fix": "eslint . --fix",
     "web:dev": "pnpm --filter @repo/web dev",
     "web:preview": "pnpm --filter @repo/web preview",
-    "run:demo": "tsx apps/cli/src/index.ts --workflow workflows/demo.ts"
+    "run:demo": "tsx apps/cli/src/index.ts --workflow workflows/demo.ts",
+    "mcp": "tsx tools/mcp/src/index.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

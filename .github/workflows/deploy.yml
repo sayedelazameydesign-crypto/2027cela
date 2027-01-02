@@ -80,6 +80,11 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Public endpoint of the AI assistant Worker (repo variable, e.g.
+      # https://celia-mcp.<account>.workers.dev/api/assistant). Empty when
+      # unset: the on-page assistant then answers locally and sends nothing.
+      # See docs/ai-assistant.md. This is a public URL, never a secret.
+      VITE_ASSISTANT_ENDPOINT: ${{ vars.ASSISTANT_ENDPOINT }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

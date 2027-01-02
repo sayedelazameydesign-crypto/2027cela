@@ -57,7 +57,7 @@ Deployment is a **separate, manual** workflow, so CI still never deploys:
 
 - Trigger: `workflow_dispatch` only, restricted in code to `refs/heads/main` (Actions tab, or
   `gh workflow run deploy.yml --ref main`); dispatching from another ref fails before deploy.
-- Inputs: `project_name` (default `2027cela`), `rename_from` (the project that serves the site
+- Inputs: `project_name` (default `celiaprint`), `rename_from` (the project that serves the site
   today), `allow_create` (whether the target project may be created) and `retire_old` (whether the
   old project is deleted once the new hostname is verified). The Pages production branch is fixed
   to `main` in the workflow.
@@ -74,7 +74,13 @@ Deployment is a **separate, manual** workflow, so CI still never deploys:
   the move is: free the new name, create the project that carries it, deploy to it, verify the
   new hostname, and retire the old project. See `docs/web-launch.md` §9.2.
 - Secrets used (environment `production`): `CLOUDFLARE_API_TOKEN` (Pages:Edit and
-  Account:Read) and `CLOUDFLARE_ACCOUNT_ID`. Nothing else is needed; the public contact values are
+  Account:Read) and `CLOUDFLARE_ACCOUNT_ID`.
+- Worker deploy (`.github/workflows/deploy-worker.yml`, manual, `main` only): deploys
+  `workers/assistant/` (hosted MCP `/mcp` + AI assistant `/api/assistant`) after re-running the
+  quality gates. It needs the same token to also carry **Workers Scripts: Edit**; the optional
+  `MCP_AUTH_TOKEN` secret, when set, is uploaded as the Worker's bearer-token secret. After the
+  first deploy, set the repo **variable** `ASSISTANT_ENDPOINT=https://<worker>/api/assistant` and
+  re-run the Pages deploy so the widget uses the AI (see `docs/ai-assistant.md`). Nothing else is needed; the public contact values are
   sourced from `apps/web/site.config.json` (optional `VITE_*` build overrides aside).
 - Approvals: add required reviewers on the `production` environment if deploys should need
   a second pair of eyes (Settings -> Environments -> production).
