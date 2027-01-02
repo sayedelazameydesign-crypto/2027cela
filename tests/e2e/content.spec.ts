@@ -2,9 +2,10 @@ import { test, expect } from '@playwright/test';
 
 test('techniques guide lists each technique with a one-liner', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.tech-defs dt')).toHaveCount(7);
+  await expect(page.locator('.tech-defs dt')).toHaveCount(8);
   await expect(page.locator('.tech-defs').getByText('Screen printing')).toBeVisible();
   await expect(page.locator('.tech-defs').getByText(/photo-like artwork/)).toBeVisible();
+  await expect(page.locator('.tech-defs').getByText('DTG')).toBeVisible();
   await expect(page.locator('.tech-defs').getByText(/vintage look/)).toBeVisible();
 });
 
@@ -24,9 +25,10 @@ test('FAQPage structured data mirrors the visible FAQ (EN)', async ({ page }) =>
 
 test('Arabic techniques guide and FAQ schema render', async ({ page }) => {
   await page.goto('/ar/');
-  await expect(page.locator('.tech-defs dt')).toHaveCount(7);
+  await expect(page.locator('.tech-defs dt')).toHaveCount(8);
   await expect(page.locator('.tech-defs').getByText('سلك سكرين')).toBeVisible();
   await expect(page.locator('.tech-defs').getByText(/من تصميم واحد/)).toBeVisible();
+  await expect(page.locator('.tech-defs').getByText('DTG')).toBeVisible();
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
   const faqBlocks = blocks.filter((t) => t.includes('FAQPage'));
   expect(faqBlocks).toHaveLength(1);
@@ -47,6 +49,7 @@ test('discovery metadata: og:site_name, hero preload, enriched Organization', as
   const org = blocks.find((t) => t.includes('LocalBusiness')) ?? '';
   expect(org).toContain('"knowsAbout"');
   expect(org).toContain('Screen printing');
+  expect(org).toContain('DTG');
   expect(org).toContain('Garment graphic design');
 });
 
