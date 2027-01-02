@@ -17,6 +17,14 @@ name: Deploy worker
 # Optional:
 #   MCP_AUTH_TOKEN         - when set, /mcp requires this bearer token and
 #                            the value is uploaded as a Worker secret here
+#   AI_API_KEY             - API key for an external OpenAI-compatible AI
+#                            provider (see vars below); uploaded as a Worker
+#                            secret. Never put it in repo code or the bundle.
+# Optional repo variables:
+#   AI_BASE_URL            - e.g. https://generativelanguage.googleapis.com/v1beta/openai
+#                            (Gemini), https://api.groq.com/openai/v1 (Groq), or
+#                            https://openrouter.ai/api/v1 (OpenRouter)
+#   AI_MODEL               - model id on that provider (else Workers AI model)
 #
 # After the first successful run, copy the workers.dev URL from the deploy
 # log, set the repo variable ASSISTANT_ENDPOINT=https://<url>/api/assistant,
@@ -42,6 +50,9 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Optional external AI provider (OpenAI-compatible). Empty = Workers AI.
+      AI_MODEL: ${{ vars.AI_MODEL }}
+      AI_BASE_URL: ${{ vars.AI_BASE_URL }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -80,7 +91,10 @@ jobs:
       - name: Deploy to Cloudflare Workers
         run: |
           set -euo pipefail
-          out="$(pnpm wrangler deploy --config workers/assistant/wrangler.toml)"
+          var_args=()
+          if [ -n "${AI_MODEL:-}" ]; then var_args+=(--var "AI_MODEL:$AI_MODEL"); fi
+          if [ -n "${AI_BASE_URL:-}" ]; then var_args+=(--var "AI_BASE_URL:$AI_BASE_URL"); fi
+          out="$(pnpm wrangler deploy --config workers/assistant/wrangler.toml "${var_args[@]}")"
           echo "$out"
           # Surface the workers.dev URL as a job annotation + step summary so
           # it can be read back via the API (raw step logs are not always
@@ -97,16 +111,20 @@ jobs:
             echo "::warning title=Worker URL::wrangler did not print a workers.dev URL — copy it from the deploy output above."
           fi
 
-      - name: Set optional MCP auth token
+      - name: Set optional Worker secrets
         env:
           MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
         run: |
-          if [ -n "$MCP_AUTH_TOKEN" ]; then
-            printf '%s' "$MCP_AUTH_TOKEN" | pnpm wrangler secret put MCP_AUTH_TOKEN --config workers/assistant/wrangler.toml
-            echo "::notice title=MCP auth::MCP_AUTH_TOKEN uploaded — /mcp now requires the bearer token."
-          else
-            echo "::notice title=MCP auth::No MCP_AUTH_TOKEN secret set — /mcp is public (read-only)."
-          fi
+          for name in MCP_AUTH_TOKEN AI_API_KEY; do
+            value="${!name:-}"
+            if [ -n "$value" ]; then
+              printf '%s' "$value" | pnpm wrangler secret put "$name" --config workers/assistant/wrangler.toml
+              echo "::notice title=Worker secret::$name uploaded."
+            else
+              echo "::notice title=Worker secret::$name not set — skipped."
+            fi
+          done
 
       - name: Activation reminder
         run: |

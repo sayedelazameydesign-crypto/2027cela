@@ -9,6 +9,13 @@ workers_dev = true
 
 # Cloudflare Workers AI (no external API key; billed per neuron with a free
 # daily allocation). Override the model with the AI_MODEL var if needed.
+#
+# Optional provider #1: any OpenAI-compatible endpoint (Google Gemini, Groq,
+# OpenRouter, ...). When the AI_API_KEY Worker secret is set, requests go to
+# AI_BASE_URL/chat/completions with AI_MODEL instead of the binding below.
+# Set AI_BASE_URL + AI_MODEL as repo variables (deploy-worker.yml passes them
+# via --var) and AI_API_KEY as a production secret — see docs/ai-assistant.md.
+# AI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
 [ai]
 binding = "AI"
 

@@ -95,14 +95,15 @@
               <p>
                 The optional assistant on this site answers questions about our services. When the
                 assistant is connected to our AI service, the messages you type (and the page
-                language) are sent to a Cloudflare Worker we operate, which uses Cloudflare Workers
-                AI to generate the reply. We do not store your chat messages, and the assistant
-                cannot receive file uploads — please do not type personal details, addresses, or
-                design files into the chat. Use the quote form, WhatsApp, or email for order details
-                instead. If the AI service is unavailable, the assistant answers from the site's
-                published information entirely in your browser, and nothing is sent. The quote form
-                itself is unaffected: it still never sends anything automatically, as described
-                above.
+                language) are sent to a Cloudflare Worker we operate, which uses the AI provider
+                configured for the site (Cloudflare Workers AI by default, or an OpenAI-compatible
+                provider such as Google Gemini, Groq, or OpenRouter) to generate the reply. We do
+                not store your chat messages, and the assistant cannot receive file uploads — please
+                do not type personal details, addresses, or design files into the chat. Use the
+                quote form, WhatsApp, or email for order details instead. If the AI service is
+                unavailable, the assistant answers from the site's published information entirely in
+                your browser, and nothing is sent. The quote form itself is unaffected: it still
+                never sends anything automatically, as described above.
               </p>
             </div>
           </section>
