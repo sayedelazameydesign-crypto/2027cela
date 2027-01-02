@@ -64,7 +64,7 @@ describe('answerWithAi provider chain', () => {
       const headers = init?.headers as Record<string, string>;
       expect(headers.Authorization).toBe('Bearer test-key');
       const body = JSON.parse(String(init?.body)) as { model: string };
-      expect(body.model).toBe('gemini-2.0-flash');
+      expect(body.model).toBe('gemini-flash-latest');
       return {
         ok: true,
         json: async () => ({ choices: [{ message: { content: '  external hello  ' } }] }),

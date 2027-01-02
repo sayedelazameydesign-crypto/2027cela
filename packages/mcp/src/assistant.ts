@@ -50,7 +50,7 @@ export interface AssistantEnv {
   /**
    * Model id for whichever provider answers: a Workers AI model
    * (e.g. "@cf/meta/llama-3.3-70b-instruct-fp8-fast") or an external
-   * provider's model name (e.g. "gemini-2.0-flash").
+   * provider's model name (e.g. "gemini-flash-latest").
    */
   AI_MODEL?: string;
   /** OpenAI-compatible API base URL (provider #1), e.g. "https://api.groq.com/openai/v1". */
@@ -131,7 +131,9 @@ export async function answerWithWorkersAi(
 
 /** Sensible default model ids per well-known free OpenAI-compatible bases. */
 function defaultExternalModel(baseUrl: string): string {
-  if (baseUrl.includes('generativelanguage')) return 'gemini-2.0-flash';
+  // Google-maintained alias: always the current Flash release, so this
+  // default does not rot when a dated model id is retired.
+  if (baseUrl.includes('generativelanguage')) return 'gemini-flash-latest';
   if (baseUrl.includes('groq')) return 'llama-3.3-70b-versatile';
   if (baseUrl.includes('openrouter')) return 'openrouter/free';
   if (baseUrl.includes('api.cloudflare.com')) return DEFAULT_AI_MODEL;
