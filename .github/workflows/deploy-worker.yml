@@ -1,0 +1,96 @@
+name: Deploy worker
+
+# Deploys the Cloudflare Worker in workers/assistant — the hosted MCP
+# endpoint (/mcp) and the AI assistant API (/api/assistant) on one Worker.
+# Manual only, restricted to main, same protected `production` environment
+# as the Pages deploy (see docs/ci-and-github-setup.md). It re-runs the
+# quality gates on the exact commit it deploys before touching Cloudflare.
+#
+# Run it from the Actions tab or via:
+#   gh workflow run deploy-worker.yml --ref main
+#
+# Required secrets in the `production` environment:
+#   CLOUDFLARE_API_TOKEN   - token with Workers Scripts: Edit (the Pages
+#                            token scope alone is NOT enough for `wrangler
+#                            deploy`; extend the token if this step 403s)
+#   CLOUDFLARE_ACCOUNT_ID  - the target Cloudflare account id
+# Optional:
+#   MCP_AUTH_TOKEN         - when set, /mcp requires this bearer token and
+#                            the value is uploaded as a Worker secret here
+#
+# After the first successful run, copy the workers.dev URL from the deploy
+# log, set the repo variable ASSISTANT_ENDPOINT=https://<url>/api/assistant,
+# and re-run the Pages deploy so the widget uses the AI. Full sequence:
+# docs/ai-assistant.md.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-worker-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy worker to cloudflare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Require main branch
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "Deploy worker workflow is restricted to refs/heads/main (current: $GITHUB_REF)." >&2
+            exit 1
+          fi
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Dependency audit
+        run: pnpm audit
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit + contract + integration tests
+        run: pnpm test
+
+      - name: Deploy to Cloudflare Workers
+        run: pnpm wrangler deploy --config workers/assistant/wrangler.toml
+
+      - name: Set optional MCP auth token
+        env:
+          MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
+        run: |
+          if [ -n "$MCP_AUTH_TOKEN" ]; then
+            printf '%s' "$MCP_AUTH_TOKEN" | pnpm wrangler secret put MCP_AUTH_TOKEN --config workers/assistant/wrangler.toml
+            echo "::notice title=MCP auth::MCP_AUTH_TOKEN uploaded — /mcp now requires the bearer token."
+          else
+            echo "::notice title=MCP auth::No MCP_AUTH_TOKEN secret set — /mcp is public (read-only)."
+          fi
+
+      - name: Activation reminder
+        run: |
+          echo "::notice title=Activate the assistant::Copy the workers.dev URL from the deploy log above, set the repo variable ASSISTANT_ENDPOINT=https://<url>/api/assistant (Settings -> Secrets and variables -> Actions -> Variables), then re-run the Deploy (Pages) workflow. Until then the on-page assistant answers locally. See docs/ai-assistant.md."

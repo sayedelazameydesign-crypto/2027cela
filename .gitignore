@@ -9,3 +9,6 @@ coverage/
 .turbo/
 test-results/
 playwright-report/
+
+# Wrangler local dev state (wrangler dev)
+.wrangler/

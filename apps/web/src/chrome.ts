@@ -144,6 +144,39 @@ function initHeader(): void {
   }
 }
 
+/**
+ * Smart-assistant launcher. Only the button ships with the shared chrome;
+ * the panel module (assistant-ui) is dynamic-imported on first click or
+ * during idle time, so pages that never open the assistant never download
+ * it. The panel answers from the hosted AI endpoint when configured, and
+ * from the on-page rule-based engine otherwise (see assistant-ui.ts).
+ */
+function initAssistantLauncher(): void {
+  if (document.getElementById('assistant-launcher')) return;
+  const isArabic = document.documentElement.lang.startsWith('ar');
+  const label = isArabic ? 'المساعد الذكي' : 'Smart assistant';
+  const btn = document.createElement('button');
+  btn.id = 'assistant-launcher';
+  btn.type = 'button';
+  btn.className = 'assistant-launcher';
+  btn.textContent = label;
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('aria-haspopup', 'dialog');
+  btn.addEventListener('click', () => {
+    void import('./assistant-ui').then((m) => m.openAssistant());
+  });
+  document.body.append(btn);
+
+  const preload = (): void => {
+    void import('./assistant-ui').then((m) => m.initAssistant());
+  };
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(preload, { timeout: 5000 });
+  } else {
+    window.setTimeout(preload, 1500);
+  }
+}
+
 /** Initialize the shared chrome. Safe to call more than once per page. */
 let initialized = false;
 
@@ -153,6 +186,7 @@ export function initChrome(): void {
   syncStaticContactLinks();
   initReveal();
   initHeader();
+  initAssistantLauncher();
 }
 
 // This module is the entry script on every page that has no other one — the

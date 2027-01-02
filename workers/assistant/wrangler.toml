@@ -1,0 +1,19 @@
+# Celia Print edge worker: hosted MCP endpoint (/mcp) + AI assistant API
+# (/api/assistant). Deployed by .github/workflows/deploy-worker.yml (manual,
+# production secrets) — see docs/ai-assistant.md for the activation sequence.
+name = "celia-mcp"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# Cloudflare Workers AI (no external API key; billed per neuron with a free
+# daily allocation). Override the model with the AI_MODEL var if needed.
+[ai]
+binding = "AI"
+
+[vars]
+AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+# Browser origins allowed to call /api/assistant (comma-separated).
+# Add preview/localhost origins here only while developing.
+ALLOWED_ORIGINS = "https://celiaprint.pages.dev"
