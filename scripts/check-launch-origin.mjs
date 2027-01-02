@@ -31,6 +31,8 @@ const ALLOWED_HOSTS = new Set([
   'formbold.com',
   'www.sitemaps.org',
   'www.w3.org',
+  // Official Celia Print YouTube channel, listed in Organization sameAs.
+  'www.youtube.com',
 ]);
 
 const problems = [];
