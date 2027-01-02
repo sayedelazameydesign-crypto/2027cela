@@ -40,7 +40,7 @@ on:
       project_name:
         description: Cloudflare Pages project name
         required: false
-        default: '2027cela'
+        default: 'celiaprint'
       rename_from:
         description: >
           The Pages project that serves the site today. When it differs from
