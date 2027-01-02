@@ -22,6 +22,7 @@
           "addressLocality": "Cairo",
           "addressCountry": "EG"
         },
+        "sameAs": ["https://www.youtube.com/@sayedelazameydesigner1119"],
         "areaServed": { "@type": "City", "name": "Cairo" },
         "contactPoint": {
           "@type": "ContactPoint",

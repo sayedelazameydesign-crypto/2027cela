@@ -55,9 +55,9 @@ test('shop: every card states the outcome and what the buyer receives', async ({
   await expect(page.locator('h1')).toHaveText(
     'Press-ready designs that print right the first time',
   );
-  await expect(page.locator('.product-card')).toHaveCount(9);
-  await expect(page.locator('.product-card .product-outcome')).toHaveCount(9);
-  await expect(page.locator('.product-card .deliverables')).toHaveCount(9);
+  await expect(page.locator('.product-card')).toHaveCount(6);
+  await expect(page.locator('.product-card .product-outcome')).toHaveCount(6);
+  await expect(page.locator('.product-card .deliverables')).toHaveCount(6);
   // The first card lists the formats, the spot colors, the underbase, and the license.
   const first = page.locator('.product-card').first();
   await expect(first.locator('.deliverables dt')).toHaveText([
@@ -107,8 +107,8 @@ test('custom t-shirt printing: the quote inputs and the deliverables are visible
 
 test('Arabic sales pages mirror the English structure', async ({ page }) => {
   await page.goto('/ar/shop');
-  await expect(page.locator('.product-card')).toHaveCount(9);
-  await expect(page.locator('.product-card .deliverables')).toHaveCount(9);
+  await expect(page.locator('.product-card')).toHaveCount(6);
+  await expect(page.locator('.product-card .deliverables')).toHaveCount(6);
   await page.goto('/ar/custom-t-shirt-printing');
   await expect(page.getByRole('heading', { name: 'ما الذي تستلمه' })).toBeVisible();
 });

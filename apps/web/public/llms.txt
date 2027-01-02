@@ -57,4 +57,4 @@ Every page publishes schema.org JSON-LD: `Organization`/`LocalBusiness` on the h
 - Digital items have no automated checkout and nothing is uploaded through the website: ordering, payment (Vodafone Cash/InstaPay in Egypt; PayPal, card, or bank transfer worldwide), and file delivery are arranged manually via WhatsApp or email after the customer confirms.
 - The website does not receive uploaded files and stores nothing on its servers. Customers prepare a quote message on the site and send it themselves via WhatsApp or email, attaching any design file there.
 - No customer testimonials are published.
-- Portfolio pieces are garment graphic designs and printed-garment presentations; the cartoon artwork in them was redrawn and re-designed in-house.
+- Portfolio pieces are garment graphic designs and printed-garment presentations.

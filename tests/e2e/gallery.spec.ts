@@ -9,15 +9,15 @@ test.beforeEach(async ({ page }) => {
 
 test('garment filter narrows the gallery and reports the count', async ({ page }) => {
   const cards = page.locator('.work-card');
-  await expect(cards).toHaveCount(7);
-  await expect(page.locator('#work-status')).toHaveText('Showing 7 of 7 works');
+  await expect(cards).toHaveCount(4);
+  await expect(page.locator('#work-status')).toHaveText('Showing 4 of 4 works');
 
-  await page.getByRole('button', { name: 'Kids', exact: true }).click();
-  await expect(page.locator('.work-card[data-category="kids"]')).toHaveCount(3);
-  await expect(page.locator('.work-card[data-category="kids"]').first()).toBeVisible();
+  await page.getByRole('button', { name: 'T-shirts', exact: true }).click();
   await expect(page.locator('.work-card[data-category="tshirts"]')).toHaveCount(3);
-  await expect(page.locator('.work-card[data-category="tshirts"]').first()).toBeHidden();
-  await expect(page.getByRole('button', { name: 'Kids', exact: true })).toHaveAttribute(
+  await expect(page.locator('.work-card[data-category="tshirts"]').first()).toBeVisible();
+  await expect(page.locator('.work-card[data-category="tank"]')).toHaveCount(1);
+  await expect(page.locator('.work-card[data-category="tank"]').first()).toBeHidden();
+  await expect(page.getByRole('button', { name: 'T-shirts', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
@@ -25,15 +25,15 @@ test('garment filter narrows the gallery and reports the count', async ({ page }
     'aria-pressed',
     'false',
   );
-  await expect(page.locator('#work-status')).toHaveText('Showing 3 of 7 works');
+  await expect(page.locator('#work-status')).toHaveText('Showing 3 of 4 works');
 
   await page.getByRole('button', { name: 'Tank top', exact: true }).click();
   await expect(page.locator('.work-card[data-category="tank"]')).toBeVisible();
-  await expect(page.locator('#work-status')).toHaveText('Showing 1 of 7 works');
+  await expect(page.locator('#work-status')).toHaveText('Showing 1 of 4 works');
 
   await page.getByRole('button', { name: 'All works', exact: true }).click();
-  await expect(page.locator('.work-card:visible')).toHaveCount(7);
-  await expect(page.locator('#work-status')).toHaveText('Showing 7 of 7 works');
+  await expect(page.locator('.work-card:visible')).toHaveCount(4);
+  await expect(page.locator('#work-status')).toHaveText('Showing 4 of 4 works');
 });
 
 test('zoom button opens the lightbox and Escape closes it', async ({ page }) => {
@@ -64,11 +64,11 @@ test('no WCAG AA violations with the lightbox open', async ({ page }) => {
 
 test('Arabic gallery filters and status text work', async ({ page }) => {
   await page.goto('/ar/');
-  await page.getByRole('button', { name: 'أطفال', exact: true }).click();
-  await expect(page.locator('.work-card[data-category="kids"]')).toHaveCount(3);
-  await expect(page.locator('.work-card[data-category="kids"]').first()).toBeVisible();
-  await expect(page.locator('#work-status')).toHaveText('عرض 3 من 7 من الأعمال');
-  await expect(page.getByRole('button', { name: 'أطفال', exact: true })).toHaveAttribute(
+  await page.getByRole('button', { name: 'تيشيرتات', exact: true }).click();
+  await expect(page.locator('.work-card[data-category="tshirts"]')).toHaveCount(3);
+  await expect(page.locator('.work-card[data-category="tshirts"]').first()).toBeVisible();
+  await expect(page.locator('#work-status')).toHaveText('عرض 3 من 4 من الأعمال');
+  await expect(page.getByRole('button', { name: 'تيشيرتات', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
