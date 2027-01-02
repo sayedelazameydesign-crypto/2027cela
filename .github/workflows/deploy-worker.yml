@@ -20,6 +20,13 @@ name: Deploy worker
 #   AI_API_KEY             - API key for an external OpenAI-compatible AI
 #                            provider (see vars below); uploaded as a Worker
 #                            secret. Never put it in repo code or the bundle.
+#   GEMINI_API_KEY         - alias for a Gemini key. Accepted either as a
+#                            secret in the `production` environment or in the
+#                            dedicated `GEMINI_API_KEY` environment (read by
+#                            the resolve job below); uploaded to the Worker
+#                            as AI_API_KEY. When no AI_BASE_URL variable is
+#                            set, the deploy defaults to Gemini's
+#                            OpenAI-compatible base + gemini-flash-latest.
 # Optional repo variables:
 #   AI_BASE_URL            - e.g. https://generativelanguage.googleapis.com/v1beta/openai
 #                            (Gemini), https://api.groq.com/openai/v1 (Groq), or
@@ -42,8 +49,47 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gemini-key:
+    name: resolve Gemini key (dedicated environment)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: GEMINI_API_KEY
+    outputs:
+      key: ${{ steps.resolve.outputs.key }}
+      present: ${{ steps.resolve.outputs.present }}
+    steps:
+      - id: resolve
+        name: Look for a Gemini key in the GEMINI_API_KEY environment
+        env:
+          SECRET_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SECRET_AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          SECRET_GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          SECRET_GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          SECRET_API_KEY: ${{ secrets.API_KEY }}
+        run: |
+          key=""
+          for value in "$SECRET_GEMINI_API_KEY" "$SECRET_AI_API_KEY" "$SECRET_GOOGLE_API_KEY" "$SECRET_GEMINI_KEY" "$SECRET_API_KEY"; do
+            if [ -n "$value" ]; then
+              key="$value"
+              break
+            fi
+          done
+          if [ -n "$key" ]; then
+            {
+              echo "key<<GEMINI_KEY_EOF"
+              printf '%s\n' "$key"
+              echo "GEMINI_KEY_EOF"
+              echo "present=true"
+            } >> "$GITHUB_OUTPUT"
+            echo "::notice title=Gemini key::Found a key in the GEMINI_API_KEY environment — the deploy job uploads it to the Worker as AI_API_KEY."
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Gemini key::No key in the GEMINI_API_KEY environment — relying on the production environment secrets."
+          fi
+
   deploy:
     name: deploy worker to cloudflare
+    needs: gemini-key
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: production
@@ -53,6 +99,11 @@ jobs:
       # Optional external AI provider (OpenAI-compatible). Empty = Workers AI.
       AI_MODEL: ${{ vars.AI_MODEL }}
       AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      # Gemini alias: production secret, or the dedicated-environment key
+      # resolved by the gemini-key job above.
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_KEY_DEDICATED: ${{ needs.gemini-key.outputs.key }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -91,6 +142,22 @@ jobs:
       - name: Deploy to Cloudflare Workers
         run: |
           set -euo pipefail
+          # A Gemini-sourced key (production GEMINI_API_KEY or the dedicated
+          # GEMINI_API_KEY environment) with no explicit repo vars defaults to
+          # Gemini's OpenAI-compatible base and the flash-latest alias.
+          # Explicit AI_BASE_URL / AI_MODEL repo variables always win, and a
+          # generic production AI_API_KEY keeps its var-driven provider.
+          gemini_key_present=""
+          if [ -n "${GEMINI_API_KEY:-}" ] || [ -n "${GEMINI_KEY_DEDICATED:-}" ]; then
+            gemini_key_present="1"
+          fi
+          if [ -z "${AI_API_KEY:-}" ] && [ -n "$gemini_key_present" ] && [ -z "${AI_BASE_URL:-}" ]; then
+            AI_BASE_URL="https://generativelanguage.googleapis.com/v1beta/openai"
+            echo "::notice title=AI provider::No AI_BASE_URL repo variable set — defaulting to the Google Gemini OpenAI-compatible endpoint for the GEMINI_API_KEY key."
+          fi
+          if [ -z "${AI_MODEL:-}" ] && [ -n "$gemini_key_present" ] && [ "${AI_BASE_URL:-}" = "https://generativelanguage.googleapis.com/v1beta/openai" ]; then
+            AI_MODEL="gemini-flash-latest"
+          fi
           var_args=()
           if [ -n "${AI_MODEL:-}" ]; then var_args+=(--var "AI_MODEL:$AI_MODEL"); fi
           if [ -n "${AI_BASE_URL:-}" ]; then var_args+=(--var "AI_BASE_URL:$AI_BASE_URL"); fi
@@ -115,16 +182,35 @@ jobs:
         env:
           MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_KEY_DEDICATED: ${{ needs.gemini-key.outputs.key }}
         run: |
-          for name in MCP_AUTH_TOKEN AI_API_KEY; do
-            value="${!name:-}"
-            if [ -n "$value" ]; then
-              printf '%s' "$value" | pnpm wrangler secret put "$name" --config workers/assistant/wrangler.toml
-              echo "::notice title=Worker secret::$name uploaded."
-            else
-              echo "::notice title=Worker secret::$name not set — skipped."
-            fi
-          done
+          if [ -n "${MCP_AUTH_TOKEN:-}" ]; then
+            printf '%s' "$MCP_AUTH_TOKEN" | pnpm wrangler secret put MCP_AUTH_TOKEN --config workers/assistant/wrangler.toml
+            echo "::notice title=Worker secret::MCP_AUTH_TOKEN uploaded."
+          else
+            echo "::notice title=Worker secret::MCP_AUTH_TOKEN not set — skipped."
+          fi
+          # Precedence: generic production AI_API_KEY, then the production
+          # GEMINI_API_KEY alias, then the dedicated GEMINI_API_KEY
+          # environment. Whichever wins is stored on the Worker as AI_API_KEY.
+          effective_ai_key="${AI_API_KEY:-}"
+          ai_key_source=""
+          if [ -n "$effective_ai_key" ]; then
+            ai_key_source="production AI_API_KEY secret"
+          elif [ -n "${GEMINI_API_KEY:-}" ]; then
+            effective_ai_key="$GEMINI_API_KEY"
+            ai_key_source="production GEMINI_API_KEY secret"
+          elif [ -n "${GEMINI_KEY_DEDICATED:-}" ]; then
+            effective_ai_key="$GEMINI_KEY_DEDICATED"
+            ai_key_source="dedicated GEMINI_API_KEY environment"
+          fi
+          if [ -n "$effective_ai_key" ]; then
+            printf '%s' "$effective_ai_key" | pnpm wrangler secret put AI_API_KEY --config workers/assistant/wrangler.toml
+            echo "::notice title=Worker secret::AI_API_KEY uploaded (source: $ai_key_source)."
+          else
+            echo "::notice title=Worker secret::AI_API_KEY not set — skipped (the Workers AI binding will be used)."
+          fi
 
       - name: Activation reminder
         run: |
