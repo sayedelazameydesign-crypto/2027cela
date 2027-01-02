@@ -82,13 +82,13 @@ for (const [rel, types] of Object.entries(expected)) {
 
 // The visible order messages carry the published price.
 const shop = readFileSync(join(DIST, 'shop.html'), 'utf8');
-const prices = [15, 15, 15, 15, 19, 15, 19, 9, 39];
+const prices = [15, 15, 15, 15, 9, 39];
 const messages = [...shop.matchAll(/wa\.me\/\d+\?text=([^"]+)"/g)].map((m) =>
   decodeURIComponent(m[1]),
 );
 const orderMessages = messages.filter((m) => m.startsWith('Hello, I would like to order'));
-if (orderMessages.length !== 9)
-  problems.push(`shop.html: expected 9 order messages, got ${orderMessages.length}`);
+if (orderMessages.length !== 6)
+  problems.push(`shop.html: expected 6 order messages, got ${orderMessages.length}`);
 orderMessages.forEach((message, index) => {
   if (!message.includes(`($${prices[index]})`)) {
     problems.push(`shop.html: message ${index} does not carry $${prices[index]}: ${message}`);
@@ -134,8 +134,8 @@ if (!llms.includes('What a buyer receives with every item')) {
 
 // The "what you receive" rows are rendered on every card in both languages.
 for (const [rel, heading, cards] of [
-  ['shop.html', 'What you receive', 9],
-  ['ar/shop.html', 'ما الذي تستلمه', 9],
+  ['shop.html', 'What you receive', 6],
+  ['ar/shop.html', 'ما الذي تستلمه', 6],
   ['color-separation.html', 'What you receive', 4],
   ['ar/color-separation.html', 'ما الذي تستلمه', 4],
 ]) {

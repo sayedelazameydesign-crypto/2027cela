@@ -84,11 +84,8 @@ const OPERATOR_WHATSAPP_DISPLAY = siteConfig.whatsappDisplay;
 
 const WORK_FILES = [
   'work-cartoon-tee-design.jpg',
-  'work-kids-cartoon-tee.jpg',
   'work-oversized-back-print.jpg',
   'work-stay-golden-tank.jpg',
-  'work-kids-design-sheet.jpg',
-  'work-boys-shorts-set.jpg',
   'work-amaretto-coffee-tee.jpg',
 ] as const;
 
@@ -362,10 +359,9 @@ describe('garment-printing offer (both languages)', () => {
     expect(arHome).toContain('من أعمالنا');
   });
 
-  it('states that the cartoon artwork was redrawn and re-designed by the owner', () => {
-    expect(enHome).toContain('redrawn and');
-    expect(enHome).toContain('re-designed by us');
-    expect(arHome).toContain('أُعيد رسمها وتصميمها من جديد');
+  it('does not claim the portfolio artwork was redrawn or re-designed', () => {
+    expect(enHome).not.toContain('redrawn and');
+    expect(arHome).not.toContain('أُعيد رسمها');
   });
 
   it('ships the conversion extras: hero visual, sticky header CTA, WhatsApp float, and mobile bar', () => {
@@ -760,9 +756,9 @@ describe('Phase 2 accessibility, form reliability, and assets', () => {
   it('serves AVIF/WebP via <picture> with the JPEG fallback kept, and tuned hero loading', () => {
     for (const file of HOME_PAGES) {
       const content = readRawFile(file);
-      // Hero + three service cards + the team-orders card + the seven work pieces
-      // + the about image.
-      expect(content.match(/<picture>/g)?.length, file).toBe(14);
+      // Hero + three service cards + the team-orders card + the four remaining
+      // work pieces + the about image.
+      expect(content.match(/<picture>/g)?.length, file).toBe(10);
       expect(content, file).toContain('type="image/avif"');
       expect(content, file).toContain('type="image/webp"');
       expect(content, file).toContain('fetchpriority="high"');
@@ -858,9 +854,6 @@ describe('digital color separation and shop (merged Sayed Elazamy Design offer)'
               'Dog Dad',
               'But First, Coffee',
               'Teachers Plant Seeds',
-              'Summer of Football 2026',
-              'NEXT 2',
-              'OSPIUMO / SNKIMO',
               'Halftone Pattern Pack Vol.1',
             ]
           : [
@@ -868,9 +861,6 @@ describe('digital color separation and shop (merged Sayed Elazamy Design offer)'
               'Dog Dad',
               'But First, Coffee',
               'Teachers Plant Seeds',
-              'Summer of Football 2026',
-              'NEXT 2',
-              'OSPIUMO / SNKIMO',
               'حزمة أنماط الهالفتون',
             ];
       for (const product of products) {
@@ -879,7 +869,7 @@ describe('digital color separation and shop (merged Sayed Elazamy Design offer)'
       for (const price of ['$15', '$19', '$9', '$39']) {
         expect(content, `${name}: ${price}`).toContain(price);
       }
-      // 8 products + the white-label bundle, each with its own order link.
+      // 5 products + the white-label bundle, each with its own order link.
       expect(
         content.match(new RegExp(`https://wa\\.me/${OPERATOR_WHATSAPP_DIGITS}`, 'g'))?.length ?? 0,
         name,
@@ -938,7 +928,7 @@ describe('digital color separation and shop (merged Sayed Elazamy Design offer)'
       expect(service!.offers[2]?.price).toBe(15);
     }
 
-    const shopPrices = [15, 15, 15, 15, 19, 15, 19, 9, 39];
+    const shopPrices = [15, 15, 15, 15, 9, 39];
     for (const [name, content, lang] of [
       ['en', enShop, 'en'],
       ['ar', arShop, 'ar'],
@@ -946,7 +936,7 @@ describe('digital color separation and shop (merged Sayed Elazamy Design offer)'
       const list = ldBlocks(content).find((b) => b['@type'] === 'ItemList') as
         ItemListLd | undefined;
       expect(list, name).toBeDefined();
-      expect(list!.itemListElement).toHaveLength(9);
+      expect(list!.itemListElement).toHaveLength(6);
       expect(list!.itemListElement.map((li) => li.item.offers.price)).toEqual(shopPrices);
       for (const li of list!.itemListElement) {
         expect(li.item['@type']).toBe('Product');
