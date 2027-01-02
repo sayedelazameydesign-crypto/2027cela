@@ -93,15 +93,15 @@ assistant cannot drift from what visitors read.
 
 ## Configuration reference
 
-| Name                      | Kind                                                     | Meaning                                                                                                                                                                              |
-| ------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ASSISTANT_ENDPOINT`      | Repo variable                                            | Worker `/api/assistant` URL baked into the Pages build. Empty = local-only assistant.                                                                                                |
-| `VITE_ASSISTANT_ENDPOINT` | Build env                                                | Same value inside Vite (`apps/web/.env` for local dev). Never a secret.                                                                                                              |
-| `AI_MODEL`                | Worker var (`wrangler.toml`)                             | Model id for the active provider; default Workers AI `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. When an external provider is used, set this repo variable to that provider's model. |
-| `AI_BASE_URL`             | Repo variable                                            | OpenAI-compatible base URL of the external provider (see provider table). Empty = Workers AI binding.                                                                                |
-| `AI_API_KEY`              | Secret (`production` env, or `GEMINI_API_KEY` env/alias) | API key for `AI_BASE_URL`, uploaded to the Worker as a secret by the deploy workflow. Never in code or bundle. A `GEMINI_API_KEY` secret works as an alias (see below).              |
-| `ALLOWED_ORIGINS`         | Worker var                                               | Comma-separated browser origins allowed to call `/api/assistant`.                                                                                                                    |
-| `MCP_AUTH_TOKEN`          | Worker secret (optional)                                 | When set, `/mcp` requires `Authorization: Bearer …`.                                                                                                                                 |
+| Name                      | Kind                                                       | Meaning                                                                                                                                                                              |
+| ------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ASSISTANT_ENDPOINT`      | Repo variable                                              | Worker `/api/assistant` URL baked into the Pages build. Empty = local-only assistant.                                                                                                |
+| `VITE_ASSISTANT_ENDPOINT` | Build env                                                  | Same value inside Vite (`apps/web/.env` for local dev). Never a secret.                                                                                                              |
+| `AI_MODEL`                | Worker var (`wrangler.toml`)                               | Model id for the active provider; default Workers AI `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. When an external provider is used, set this repo variable to that provider's model. |
+| `AI_BASE_URL`             | Repo variable                                              | OpenAI-compatible base URL of the external provider (see provider table). Empty = Workers AI binding.                                                                                |
+| `AI_API_KEY`              | Secret (`production` env; `GEMINI_API_KEY` alias accepted) | API key for `AI_BASE_URL`, uploaded to the Worker as a secret by the deploy workflow. Never in code or bundle. A `GEMINI_API_KEY` secret works as an alias (see below).              |
+| `ALLOWED_ORIGINS`         | Worker var                                                 | Comma-separated browser origins allowed to call `/api/assistant`.                                                                                                                    |
+| `MCP_AUTH_TOKEN`          | Worker secret (optional)                                   | When set, `/mcp` requires `Authorization: Bearer …`.                                                                                                                                 |
 
 ## AI provider chain
 
@@ -135,16 +135,18 @@ To use an external provider: create a key at the provider, add it as the
 The key must never go into repo code, `.env` files for the browser, or any
 `VITE_*` value — those ship in the public bundle.
 
-**Gemini shortcut:** a `GEMINI_API_KEY` secret is accepted as an alias —
-either in the `production` environment or in a dedicated environment named
-`GEMINI_API_KEY` (the deploy workflow's first job resolves it from there,
-trying the secret names `GEMINI_API_KEY`, `AI_API_KEY`, `GOOGLE_API_KEY`,
-`GEMINI_KEY`, `API_KEY` in that order). It is uploaded to the Worker as
-`AI_API_KEY`. When no `AI_BASE_URL` repo variable is set, the deploy then
-defaults to `https://generativelanguage.googleapis.com/v1beta/openai`
-with `gemini-flash-latest` (Google's rolling Flash alias) unless
-`AI_MODEL` is set — so a Gemini key alone is enough to activate Gemini.
-Explicit repo variables still win over these defaults.
+**Gemini shortcut:** a `GEMINI_API_KEY` secret in the `production`
+environment is accepted as an alias for `AI_API_KEY` and uploaded to the
+Worker under that name. When no `AI_BASE_URL` repo variable is set, the
+deploy then defaults to
+`https://generativelanguage.googleapis.com/v1beta/openai` with
+`gemini-flash-latest` (Google's rolling Flash alias) unless `AI_MODEL` is
+set — so a Gemini key alone is enough to activate Gemini. Explicit repo
+variables still win over these defaults. Note the key must live in the
+`production` environment itself: GitHub blocks passing secrets between
+jobs running in different environments (job outputs containing a secret
+are skipped), so a separate `GEMINI_API_KEY` environment cannot feed the
+deploy job — copy the key into `production` instead.
 
 ## Cost notes
 
