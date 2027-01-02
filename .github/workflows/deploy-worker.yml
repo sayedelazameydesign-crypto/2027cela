@@ -78,7 +78,24 @@ jobs:
         run: pnpm test
 
       - name: Deploy to Cloudflare Workers
-        run: pnpm wrangler deploy --config workers/assistant/wrangler.toml
+        run: |
+          set -euo pipefail
+          out="$(pnpm wrangler deploy --config workers/assistant/wrangler.toml)"
+          echo "$out"
+          # Surface the workers.dev URL as a job annotation + step summary so
+          # it can be read back via the API (raw step logs are not always
+          # reachable from every environment). It is the value to store in
+          # the ASSISTANT_ENDPOINT repo variable (docs/ai-assistant.md).
+          url="$(printf '%s' "$out" | grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' | head -1 || true)"
+          if [ -n "$url" ]; then
+            echo "::notice title=Worker URL::$url"
+            {
+              echo "### Worker URL"
+              echo "$url"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=Worker URL::wrangler did not print a workers.dev URL — copy it from the deploy output above."
+          fi
 
       - name: Set optional MCP auth token
         env:
