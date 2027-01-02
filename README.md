@@ -68,7 +68,7 @@ GitHub steps (branch protection, secrets).
 Bilingual static site (English `/`, Arabic `/ar/`) for Celia Print — garment printing and graphic
 design in Cairo: one page per service (`/graphic-design`, `/garment-design`,
 `/custom-t-shirt-printing`), confirmed print techniques (screen printing, foam, rubber,
-water-based, plastisol, vinyl, DTF), a work portfolio, how we work, about, a short quote-request
+water-based, plastisol, vinyl, DTF, DTG), a work portfolio, how we work, about, a short quote-request
 form, and FAQ.
 The form builds a request summary (garment, approximate quantity, needed-by date, design status,
 plus the page it came from) that the visitor previews and sends manually via WhatsApp/email after

@@ -18,7 +18,7 @@ import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export type TechniqueId =
-  'screen' | 'foam' | 'rubber' | 'waterbased' | 'plastisol' | 'vinyl' | 'dtf';
+  'screen' | 'foam' | 'rubber' | 'waterbased' | 'plastisol' | 'vinyl' | 'dtf' | 'dtg';
 export type GarmentId = 'tshirt' | 'hoodie' | 'tank' | 'kids';
 export type PrintPositionId = 'front' | 'back' | 'chest' | 'sleeve';
 
@@ -62,6 +62,7 @@ const TECHNIQUES: Record<TechniqueId, TechniquePreset> = {
   plastisol: { roughness: 0.38, opacity: 1, lift: 0.006, bump: 0.006 },
   vinyl: { roughness: 0.18, opacity: 1, lift: 0.008, bump: 0.002 },
   dtf: { roughness: 0.5, opacity: 1, lift: 0.005, bump: 0.004 },
+  dtg: { roughness: 0.88, opacity: 0.9, lift: 0.002, bump: 0.002 },
 };
 
 const PRINT_BASE_LIFT = 0.012;

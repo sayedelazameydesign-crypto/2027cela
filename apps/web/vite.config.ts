@@ -205,6 +205,7 @@ function siteConfigPlugin(env: Record<string, string>): Plugin {
             ? [
                 'سلك سكرين',
                 'DTF',
+                'DTG',
                 'فينيل',
                 'بلاستيزول',
                 'فوم',
@@ -215,6 +216,7 @@ function siteConfigPlugin(env: Record<string, string>): Plugin {
             : [
                 'Screen printing',
                 'DTF',
+                'DTG',
                 'Vinyl',
                 'Plastisol',
                 'Foam',
