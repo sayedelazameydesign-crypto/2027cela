@@ -189,8 +189,16 @@ export function initAssistant(): void {
   waLink.target = '_blank';
   waLink.rel = 'noopener';
   waLink.hidden = true;
+  // The anchor carries a plain wa.me href from the start (refined with the
+  // visitor's question on first send): an <a> without href fails the
+  // crawlable-anchors SEO audit. With no configured number the link is
+  // simply not appended.
+  const waDigits = siteConfig.whatsappNumber.replace(/\D/g, '');
+  const waReady = waDigits.length >= 7;
+  if (waReady) waLink.href = `https://wa.me/${waDigits}`;
 
-  dialog.append(head, disclosure, messagesEl, chips, form, statusEl, waLink);
+  dialog.append(head, disclosure, messagesEl, chips, form, statusEl);
+  if (waReady) dialog.append(waLink);
   document.body.append(dialog);
 
   const welcome = t(dict, 'assistant.welcome');
