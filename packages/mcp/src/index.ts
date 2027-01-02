@@ -1,5 +1,6 @@
 export { createCeliaMcpServer, registerCeliaMcpTools } from './server';
 export {
+  answerWithAi,
   answerWithWorkersAi,
   buildSystemPrompt,
   DEFAULT_AI_MODEL,

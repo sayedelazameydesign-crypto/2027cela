@@ -98,13 +98,13 @@ transport: `npx @modelcontextprotocol/inspector` → Streamable HTTP →
 
 ## Code map
 
-| File                             | Role                                                                      |
-| -------------------------------- | ------------------------------------------------------------------------- |
-| `packages/mcp/src/data.ts`       | Shapes site data for tools/resources (single source: the web modules)     |
-| `packages/mcp/src/server.ts`     | `registerCeliaMcpTools()` + `createCeliaMcpServer()`                      |
-| `packages/mcp/src/assistant.ts`  | AI-assistant system prompt (shares `data.ts`)                             |
-| `tools/mcp/src/index.ts`         | Local stdio entry point (`pnpm mcp`)                                      |
-| `workers/assistant/src/index.ts` | Hosted `/mcp` (web-standard streamable HTTP transport) + `/api/assistant` |
+| File                             | Role                                                                         |
+| -------------------------------- | ---------------------------------------------------------------------------- |
+| `packages/mcp/src/data.ts`       | Shapes site data for tools/resources (single source: the web modules)        |
+| `packages/mcp/src/server.ts`     | `registerCeliaMcpTools()` + `createCeliaMcpServer()`                         |
+| `packages/mcp/src/assistant.ts`  | AI-assistant system prompt + provider chain (OpenAI-compatible → Workers AI) |
+| `tools/mcp/src/index.ts`         | Local stdio entry point (`pnpm mcp`)                                         |
+| `workers/assistant/src/index.ts` | Hosted `/mcp` (web-standard streamable HTTP transport) + `/api/assistant`    |
 
 ## Development
 

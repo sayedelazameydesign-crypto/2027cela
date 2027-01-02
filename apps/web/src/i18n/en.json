@@ -100,7 +100,7 @@
   "assistant.send": "Send",
   "assistant.close": "Close assistant",
   "assistant.welcome": "Hello! I can help with print techniques, digital prices, minimum quantities, and how to order. Garment prices are confirmed with you in writing for every order.",
-  "assistant.disclosureCloud": "Your messages are sent to our AI service (Cloudflare Workers AI) to generate a reply. We do not store them — please don't type personal details or design files here.",
+  "assistant.disclosureCloud": "Your messages are sent to our AI service provider (Cloudflare Workers AI by default, or another OpenAI-compatible provider the site operator configured) to generate a reply. We do not store them — please don't type personal details or design files here.",
   "assistant.disclosureLocal": "This chat stays in your browser — nothing is sent or stored. For an order, use the quote form, WhatsApp, or email.",
   "assistant.thinking": "Assistant is replying…",
   "assistant.chip.prices": "What are the prices?",

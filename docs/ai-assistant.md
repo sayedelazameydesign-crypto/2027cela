@@ -68,7 +68,8 @@ assistant cannot drift from what visitors read.
   add a Cloudflare WAF rate-limit rule on `/api/assistant` in the dashboard.
 - **No secrets in the bundle.** The endpoint URL is public configuration
   (a repo _variable_, not a secret). Workers AI needs no API key — it is
-  the account binding.
+  the account binding. (An external provider's key, if used, is a Worker
+  secret only — see the provider chain below.)
 
 ## Activation sequence (one time)
 
@@ -92,18 +93,53 @@ assistant cannot drift from what visitors read.
 
 ## Configuration reference
 
-| Name                      | Kind                         | Meaning                                                                               |
-| ------------------------- | ---------------------------- | ------------------------------------------------------------------------------------- |
-| `ASSISTANT_ENDPOINT`      | Repo variable                | Worker `/api/assistant` URL baked into the Pages build. Empty = local-only assistant. |
-| `VITE_ASSISTANT_ENDPOINT` | Build env                    | Same value inside Vite (`apps/web/.env` for local dev). Never a secret.               |
-| `AI_MODEL`                | Worker var (`wrangler.toml`) | Workers AI model id; default `@cf/meta/llama-3.3-70b-instruct-fp8-fast`.              |
-| `ALLOWED_ORIGINS`         | Worker var                   | Comma-separated browser origins allowed to call `/api/assistant`.                     |
-| `MCP_AUTH_TOKEN`          | Worker secret (optional)     | When set, `/mcp` requires `Authorization: Bearer …`.                                  |
+| Name                      | Kind                         | Meaning                                                                                                                                                                              |
+| ------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ASSISTANT_ENDPOINT`      | Repo variable                | Worker `/api/assistant` URL baked into the Pages build. Empty = local-only assistant.                                                                                                |
+| `VITE_ASSISTANT_ENDPOINT` | Build env                    | Same value inside Vite (`apps/web/.env` for local dev). Never a secret.                                                                                                              |
+| `AI_MODEL`                | Worker var (`wrangler.toml`) | Model id for the active provider; default Workers AI `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. When an external provider is used, set this repo variable to that provider's model. |
+| `AI_BASE_URL`             | Repo variable                | OpenAI-compatible base URL of the external provider (see provider table). Empty = Workers AI binding.                                                                                |
+| `AI_API_KEY`              | Secret (`production` env)    | API key for `AI_BASE_URL`, uploaded to the Worker as a secret by the deploy workflow. Never in code or bundle.                                                                       |
+| `ALLOWED_ORIGINS`         | Worker var                   | Comma-separated browser origins allowed to call `/api/assistant`.                                                                                                                    |
+| `MCP_AUTH_TOKEN`          | Worker secret (optional)     | When set, `/mcp` requires `Authorization: Bearer …`.                                                                                                                                 |
+
+## AI provider chain
+
+`answerWithAi()` (`packages/mcp/src/assistant.ts`) tries, in order:
+
+1. **External OpenAI-compatible API** — only when the `AI_API_KEY` Worker
+   secret **and** the `AI_BASE_URL` var are both set. Calls
+   `POST {AI_BASE_URL}/chat/completions` with `AI_MODEL`. Switching
+   providers is then just base URL + key + model — no code change.
+2. **Cloudflare Workers AI** binding (`AI`) — the default when no external
+   key is configured; no external API key needed.
+3. **Local fallback** — the rule-based engine answers (in the widget, or in
+   the Worker response as `source: "local"`).
+
+Well-known free-tier bases (verify current model ids and data-use terms on
+the provider's site before enabling — some free tiers may use prompts to
+improve their products, which is exactly why the panel disclosure tells
+visitors not to type personal details into the chat):
+
+| Provider              | `AI_BASE_URL`                                             | Sample `AI_MODEL`                          | Key from                               |
+| --------------------- | --------------------------------------------------------- | ------------------------------------------ | -------------------------------------- |
+| Google Gemini         | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.0-flash`                         | Google AI Studio (free tier, no card)  |
+| Groq                  | `https://api.groq.com/openai/v1`                          | `llama-3.3-70b-versatile`                  | Groq Console (free tier limits)        |
+| OpenRouter            | `https://openrouter.ai/api/v1`                            | `openrouter/free`                          | OpenRouter (free router models)        |
+| Cloudflare Workers AI | _(binding, no base URL)_                                  | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | Cloudflare account (neuron allocation) |
+
+To use an external provider: create a key at the provider, add it as the
+`AI_API_KEY` secret in the `production` environment, set repo variables
+`AI_BASE_URL` + `AI_MODEL`, and re-run the **Deploy worker** workflow
+(it uploads the secret and passes the vars via `wrangler deploy --var`).
+The key must never go into repo code, `.env` files for the browser, or any
+`VITE_*` value — those ship in the public bundle.
 
 ## Cost notes
 
 Workers AI is billed per neuron with a free daily allocation on every
-account. Typical short answers cost very little, and the code caps output
+account; the external providers above have their own free-tier limits
+(check each provider's pricing/rate-limit page — they change over time). Typical short answers cost very little, and the code caps output
 tokens and request sizes. Watch the first days of usage in the dashboard
 (Workers AI → usage) and lower `max_tokens` in
 `packages/mcp/src/assistant.ts` if needed.

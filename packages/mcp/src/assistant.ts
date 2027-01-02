@@ -1,14 +1,22 @@
 /**
  * Server-side brain of the website's AI assistant: it builds the system
  * prompt from the same site data modules the pages render (catalog prices,
- * services, techniques, contact), and calls Cloudflare Workers AI through
- * the binding injected by the Worker entry (workers/assistant).
+ * services, techniques, contact), and asks the configured AI provider.
  *
- * This module has no provider SDK and no secrets: the AI binding and the
- * model id come from the environment. When the binding is missing or the
- * model call fails, answerWithWorkersAi returns null and the caller falls
- * back to the on-page rule-based assistant (apps/web/src/lib/assistant.ts),
- * which answers from the same published data without sending anything.
+ * Provider chain (first success wins):
+ * 1. An external OpenAI-compatible endpoint, when AI_BASE_URL (var) and
+ *    AI_API_KEY (Worker secret) are both set — e.g. Google Gemini
+ *    (https://generativelanguage.googleapis.com/v1beta/openai), Groq
+ *    (https://api.groq.com/openai/v1), or OpenRouter
+ *    (https://openrouter.ai/api/v1). Switching providers is then only a
+ *    base URL + key + model change, no code change. The key lives solely
+ *    in the Worker secret store — never in the repo or the web bundle.
+ *    Note free tiers differ: review each provider's data-use terms (some
+ *    free tiers may use prompts to improve their products).
+ * 2. Cloudflare Workers AI through the `AI` binding (no external key).
+ * 3. Null — the caller (workers/assistant) falls back to the on-page
+ *    rule-based assistant (apps/web/src/lib/assistant.ts), which answers
+ *    from the same published data without sending anything.
  *
  * Hard rules baked into the prompt (mirroring the site copy):
  * - Garment-printing prices, minimum quantities, and timelines are NEVER
@@ -37,8 +45,18 @@ export interface AiBindingLike {
 }
 
 export interface AssistantEnv {
+  /** Cloudflare Workers AI binding (provider #2). */
   AI?: AiBindingLike;
+  /**
+   * Model id for whichever provider answers: a Workers AI model
+   * (e.g. "@cf/meta/llama-3.3-70b-instruct-fp8-fast") or an external
+   * provider's model name (e.g. "gemini-2.0-flash").
+   */
   AI_MODEL?: string;
+  /** OpenAI-compatible API base URL (provider #1), e.g. "https://api.groq.com/openai/v1". */
+  AI_BASE_URL?: string;
+  /** API key for AI_BASE_URL. Worker secret only — never committed or bundled. */
+  AI_API_KEY?: string;
 }
 
 export const DEFAULT_AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
@@ -86,16 +104,20 @@ export function buildSystemPrompt(lang: Lang): string {
 
 /**
  * Ask Workers AI with the given messages. Returns the reply text, or null
- * when the binding is absent or the call fails (the caller then falls back
- * to the local rule-based assistant).
+ * when the binding is absent or the call fails.
  */
 export async function answerWithWorkersAi(
   env: AssistantEnv,
   messages: ChatMessage[],
 ): Promise<string | null> {
+  // An external model id in AI_MODEL must not be passed to Workers AI:
+  // when an external provider is configured its model wins there, and this
+  // fallback only runs with a Workers AI model (or the default).
+  const configured = env.AI_MODEL?.trim() ?? '';
+  const model = configured.startsWith('@cf/') ? configured : DEFAULT_AI_MODEL;
   if (!env.AI) return null;
   try {
-    const out = await env.AI.run(env.AI_MODEL?.trim() || DEFAULT_AI_MODEL, {
+    const out = await env.AI.run(model, {
       messages,
       max_tokens: 500,
       temperature: 0.4,
@@ -105,4 +127,75 @@ export async function answerWithWorkersAi(
   } catch {
     return null;
   }
+}
+
+/** Sensible default model ids per well-known free OpenAI-compatible bases. */
+function defaultExternalModel(baseUrl: string): string {
+  if (baseUrl.includes('generativelanguage')) return 'gemini-2.0-flash';
+  if (baseUrl.includes('groq')) return 'llama-3.3-70b-versatile';
+  if (baseUrl.includes('openrouter')) return 'openrouter/free';
+  if (baseUrl.includes('api.cloudflare.com')) return DEFAULT_AI_MODEL;
+  return '';
+}
+
+function extractChatContent(data: unknown): string | null {
+  const choices = (data as { choices?: { message?: { content?: unknown } }[] } | null)?.choices;
+  const content = choices?.[0]?.message?.content;
+  if (typeof content === 'string') return content.trim() || null;
+  if (Array.isArray(content)) {
+    const text = content
+      .map((part) => (part as { text?: unknown } | null)?.text)
+      .filter((part): part is string => typeof part === 'string')
+      .join('');
+    return text.trim() || null;
+  }
+  return null;
+}
+
+/**
+ * Ask an external OpenAI-compatible chat/completions endpoint.
+ * Returns the reply text, or null on any failure (HTTP error, timeout,
+ * malformed body) so the caller can fall through the provider chain.
+ */
+async function answerWithOpenAiCompatible(
+  baseUrl: string,
+  apiKey: string,
+  model: string,
+  messages: ChatMessage[],
+): Promise<string | null> {
+  try {
+    const res = await fetch(`${baseUrl.replace(/\/+$/, '')}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({ model, messages, max_tokens: 500, temperature: 0.4 }),
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!res.ok) return null;
+    return extractChatContent(await res.json());
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Ask the configured AI provider chain (see the module header):
+ * external OpenAI-compatible endpoint → Workers AI → null (local fallback).
+ */
+export async function answerWithAi(
+  env: AssistantEnv,
+  messages: ChatMessage[],
+): Promise<string | null> {
+  const baseUrl = env.AI_BASE_URL?.trim() ?? '';
+  const apiKey = env.AI_API_KEY?.trim() ?? '';
+  if (baseUrl !== '' && apiKey !== '') {
+    const model = env.AI_MODEL?.trim() || defaultExternalModel(baseUrl);
+    if (model !== '') {
+      const reply = await answerWithOpenAiCompatible(baseUrl, apiKey, model, messages);
+      if (reply !== null) return reply;
+    }
+  }
+  return answerWithWorkersAi(env, messages);
 }
