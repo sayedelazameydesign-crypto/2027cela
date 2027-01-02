@@ -20,20 +20,21 @@ const base: AdvisorInput = {
 };
 
 describe('recommendTechniques', () => {
-  it('ranks DTF/vinyl first for small runs (setup-free techniques)', () => {
+  it('ranks DTF/DTG first for small runs (setup-free techniques)', () => {
     expect(recommendTechniques({ ...base, quantity: '5' }).techniques).toEqual([
       'dtf',
+      'dtg',
       'vinyl',
-      'screen',
     ]);
     expect(recommendTechniques({ ...base, quantity: '9' }).techniques[0]).toBe('dtf');
+    expect(recommendTechniques({ ...base, quantity: '25' }).techniques).toContain('dtg');
   });
 
   it('ranks screen printing first once the quantity amortizes the setup', () => {
     expect(recommendTechniques({ ...base, quantity: '50' }).techniques).toEqual([
       'screen',
       'dtf',
-      'plastisol',
+      'dtg',
     ]);
     expect(recommendTechniques({ ...base, quantity: '300' }).techniques[0]).toBe('screen');
   });

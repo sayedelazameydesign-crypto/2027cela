@@ -11,7 +11,7 @@ Garment-printing prices, minimum quantities, and production timelines are never 
 
 ## Print techniques
 
-The available techniques are screen printing (سلك سكرين), DTF, vinyl (فينيل), plastisol (بلاستيزول), foam (فوم), rubber (رابر), and water-based printing (طباعة مائية). The right technique depends on the garment, fabric, artwork, number of colors, and quantity, and is confirmed with the customer when they request a quote.
+The available techniques are screen printing (سلك سكرين), DTF, DTG (direct-to-garment), vinyl (فينيل), plastisol (بلاستيزول), foam (فوم), rubber (رابر), and water-based printing (طباعة مائية). The right technique depends on the garment, fabric, artwork, number of colors, and quantity, and is confirmed with the customer when they request a quote.
 
 ## How ordering works
 

@@ -42,6 +42,8 @@
   "technique.screen.why": "durable and economical at larger quantities",
   "technique.dtf": "DTF",
   "technique.dtf.why": "full-color detail with no screen setup, well suited to small runs",
+  "technique.dtg": "DTG",
+  "technique.dtg.why": "direct-to-garment full-color printing with a soft feel, well suited to small runs and detailed artwork on cotton",
   "technique.vinyl": "Vinyl",
   "technique.vinyl.why": "crisp text and logos, tough on workwear",
   "technique.plastisol": "Plastisol",

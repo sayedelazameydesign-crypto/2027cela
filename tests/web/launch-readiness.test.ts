@@ -284,10 +284,20 @@ describe('garment-printing offer (both languages)', () => {
       'Plastisol',
       'Vinyl',
       'DTF',
+      'DTG',
     ]) {
       expect(enHome, technique).toContain(technique);
     }
-    for (const technique of ['سلك سكرين', 'فوم', 'رابر', 'مائي', 'بلاستيزول', 'فينيل', 'DTF']) {
+    for (const technique of [
+      'سلك سكرين',
+      'فوم',
+      'رابر',
+      'مائي',
+      'بلاستيزول',
+      'فينيل',
+      'DTF',
+      'DTG',
+    ]) {
       expect(arHome, technique).toContain(technique);
     }
   });
@@ -580,6 +590,7 @@ describe('Organization structured data', () => {
               ? [
                   'سلك سكرين',
                   'DTF',
+                  'DTG',
                   'فينيل',
                   'بلاستيزول',
                   'فوم',
@@ -590,6 +601,7 @@ describe('Organization structured data', () => {
               : [
                   'Screen printing',
                   'DTF',
+                  'DTG',
                   'Vinyl',
                   'Plastisol',
                   'Foam',

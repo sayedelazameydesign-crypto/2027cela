@@ -12,6 +12,7 @@ import { parseQuantityNumbers, type DesignStatusId, type GarmentId } from './lea
 export const TECHNIQUE_IDS = [
   'screen',
   'dtf',
+  'dtg',
   'vinyl',
   'plastisol',
   'foam',
@@ -43,12 +44,12 @@ export const MAX_SUGGESTIONS = 3;
  */
 function baseRanking(minQuantity: number): TechniqueId[] {
   if (minQuantity < 10) {
-    return ['dtf', 'vinyl', 'screen', 'plastisol', 'waterbased', 'foam', 'rubber'];
+    return ['dtf', 'dtg', 'vinyl', 'screen', 'plastisol', 'waterbased', 'foam', 'rubber'];
   }
   if (minQuantity < 50) {
-    return ['dtf', 'screen', 'plastisol', 'vinyl', 'waterbased', 'foam', 'rubber'];
+    return ['dtf', 'dtg', 'screen', 'plastisol', 'vinyl', 'waterbased', 'foam', 'rubber'];
   }
-  return ['screen', 'dtf', 'plastisol', 'vinyl', 'waterbased', 'foam', 'rubber'];
+  return ['screen', 'dtf', 'dtg', 'plastisol', 'vinyl', 'waterbased', 'foam', 'rubber'];
 }
 
 /**
